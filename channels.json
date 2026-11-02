@@ -1,6 +1,38 @@
-[
-  {
-    "name": "Google Japan",
-    "target": "@GoogleJapan"
+{
+  "channels": [
+    {
+      "name": "麻酔 (崩壊スターレイル配信)",
+      "target": "@masui99",
+      "tabs": ["streams"],
+      "includeKeywords": ["スターレイル", "スタレ", "Star Rail"]
+    },
+    {
+      "name": "けんつめし",
+      "target": "@KENTSUMESHI1030",
+      "tabs": ["videos", "streams"]
+    },
+    {
+      "name": "けんつめしと飯田けんつ【ストグラ】",
+      "target": "@けんつめしストグラ",
+      "tabs": ["videos"]
+    },
+    {
+      "name": "日常組",
+      "target": "@Nichijo_Gumi",
+      "tabs": ["videos"]
+    },
+    {
+      "name": "ごちゃマイの日常(切り抜きch)",
+      "target": "@ごちゃマイの日常切り抜きch",
+      "tabs": ["videos"],
+      "includeKeywords": ["ストグラ"]
+    }
+  ],
+  "discovery": {
+    "enabled": true,
+    "name": "崩壊スターレイル 人気配信検知",
+    "query": "崩壊スターレイル",
+    "minViewers": 50,
+    "webhookEnv": "DISCORD_WEBHOOK_STAR_RAIL"
   }
-]
+}

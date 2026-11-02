@@ -29,6 +29,7 @@ jobs:
       - name: Run notifier
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_STAR_RAIL: ${{ secrets.DISCORD_WEBHOOK_STAR_RAIL }}
         run: node src/index.mjs
 
       - name: Commit and push if seen_videos.json changed
