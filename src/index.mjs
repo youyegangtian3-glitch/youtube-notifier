@@ -14,6 +14,29 @@ const DEFAULT_WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL;
 const isDryRun = process.argv.includes('--dry-run');
 
 /**
+ * 動画が直近（24〜48時間以内）のものかを判定する
+ * "5 か月前 に配信済み", "1 年前", "2 週間前" などの過去アーカイブ・動画は通知対象外にして静かに既読化する
+ */
+function isRecentVideo(timeText) {
+  if (!timeText) return true;
+
+  // 月前、年前、週間前、週前が含まれるものは完全に過去動画
+  if (/か月前|ヶ月前|年前|週間前|週前/.test(timeText)) {
+    return false;
+  }
+
+  // "○ 日前" の判定 (2日前までは直近扱い、3日以上前は除外)
+  const dayMatch = timeText.match(/(\d+)\s*日前/);
+  if (dayMatch) {
+    const days = parseInt(dayMatch[1], 10);
+    return days <= 2;
+  }
+
+  // "○ 分前", "○ 時間前", "配信中", "ライブ" などはすべて直近
+  return true;
+}
+
+/**
  * 視聴者数（同接）テキストを数値に変換する
  * 例: "1.2万人", "1,450 人が視聴中", "84人が視聴中", "482"
  */
@@ -343,6 +366,13 @@ async function main() {
 
         for (const item of items.slice(0, 8)) {
           if (seenSet.has(item.videoId)) continue;
+
+          // 過去動画・古いアーカイブの掘り起こし防止（数日前〜数ヶ月前のものは通知せず静かに既読化）
+          if (!isRecentVideo(item.timeText)) {
+            console.log(`  └─ [SKIP-OLD] 過去動画のため通知除外 (${item.timeText}): ${item.title}`);
+            seenSet.add(item.videoId);
+            continue;
+          }
 
           // キーワード絞り込み
           if (includeKeywords.length > 0) {
