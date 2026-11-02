@@ -371,6 +371,7 @@ async function main() {
             }
           }
 
+          item.webhookEnv = ch.webhookEnv || null;
           console.log(`  └─ [MATCH] 新着検出: [${chName}] ${item.title}`);
           channelNewVideos.push(item);
           seenSet.add(item.videoId);
@@ -412,9 +413,18 @@ async function main() {
   if (isInitialRun) {
     console.log(`[INFO] 初回初期化完了: ${registeredCount} 件を既読登録しました。次回新着から通知されます。`);
   } else {
-    // チャンネル新着（推し枠）
-    if (channelNewVideos.length > 0) {
-      await sendToDiscord(channelNewVideos, DEFAULT_WEBHOOK_URL, 'お気に入り新着');
+    // チャンネル新着を WebhookEnv ごとにグループ化して送信
+    const grouped = new Map();
+    for (const v of channelNewVideos) {
+      const envKey = v.webhookEnv || 'DEFAULT';
+      if (!grouped.has(envKey)) grouped.set(envKey, []);
+      grouped.get(envKey).push(v);
+    }
+
+    for (const [envKey, list] of grouped.entries()) {
+      const targetWebhook = envKey === 'DEFAULT' ? DEFAULT_WEBHOOK_URL : process.env[envKey] || DEFAULT_WEBHOOK_URL;
+      const label = envKey === 'DISCORD_WEBHOOK_STAR_RAIL' ? '崩壊スターレイル公式・新着' : 'お気に入り新着';
+      await sendToDiscord(list, targetWebhook, label);
     }
 
     // スタレ人気配信枠（場所を分けた専用枠）

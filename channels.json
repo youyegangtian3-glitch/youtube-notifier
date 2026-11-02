@@ -26,6 +26,12 @@
       "target": "@ごちゃマイの日常切り抜きch",
       "tabs": ["videos"],
       "includeKeywords": ["ストグラ"]
+    },
+    {
+      "name": "崩壊：スターレイル 公式",
+      "target": "@Houkaistarrail_jp",
+      "tabs": ["videos", "streams"],
+      "webhookEnv": "DISCORD_WEBHOOK_STAR_RAIL"
     }
   ],
   "discovery": {
