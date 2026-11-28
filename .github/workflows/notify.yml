@@ -2,42 +2,53 @@ name: YouTube New Video Notifier
 
 on:
   schedule:
-    # JST基準のスケジュール (GitHubの混雑遅延を避けるため毎時05分に実行)
-    # 朝 (6:00〜9:00で2回): JST 06:05, 08:05 = UTC 21:05, 23:05
-    # 昼 (12:00〜13:30で2回): JST 12:05, 13:05 = UTC 03:05, 04:05
-    # 夜 (17:00〜24:00 毎時1回): JST 17:05〜24:05 = UTC 08:05〜15:05
-    - cron: '5 3,4,8,9,10,11,12,13,14,15,21,23 * * *'
+    # JST基準のスケジュール（毎時00/05分の最混雑枠を避け19分オフセットで1日6回）
+    # JST 06:19 (UTC 21:19), 12:19 (UTC 03:19), 17:19 (UTC 08:19),
+    #     19:19 (UTC 10:19), 21:19 (UTC 12:19), 23:19 (UTC 14:19)
+    - cron: '19 3,8,10,12,14,21 * * *'
   workflow_dispatch: # GitHub画面から手動実行可能
 
 permissions:
   contents: write
 
+concurrency:
+  group: youtube-notifier
+  cancel-in-progress: false
+
 jobs:
   notify:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
       - name: Run notifier
+        id: run_notifier
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_WEBHOOK_STAR_RAIL: ${{ secrets.DISCORD_WEBHOOK_STAR_RAIL }}
         run: node src/index.mjs
 
       - name: Commit and push if seen_videos.json changed
+        if: ${{ always() }}
         run: |
+          set -euo pipefail
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add seen_videos.json
-          git diff --staged --quiet || (git commit -m "chore: update seen_videos.json [skip ci]" && git push)
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update seen_videos.json [skip ci]"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi

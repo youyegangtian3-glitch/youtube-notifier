@@ -1,89 +1,54 @@
-# YouTube New Video Notifier (Shorts除外 & 1日3回ダイジェスト)
+# YouTube New Video Notifier (Shorts除外 & ライブ配信検知)
 
-YouTubeのおすすめフィードの誘惑や「何を見るか迷う時間」をなくすため、**お気に入りチャンネルの新着（通常動画のみ）を1日3回Discordにダイジェスト通知するGitHub Actions自動化ツール** です。
-
----
+YouTubeのおすすめフィードの誘惑や「何を見るか迷う時間」をなくすため、**お気に入りチャンネルの新着（通常動画・ライブ配信、Shorts除外）と指定ゲームの注目ライブ配信をDiscordに通知するGitHub Actions自動化ツール** です。
 
 ## 特徴
 
-1. **Shorts（ショート動画）を100%自動除外**:
-   * チャンネルの `/videos` タブを直接巡回するため、Shorts（短尺動画）が通知欄を埋め尽くすことがありません。
-2. **生活リズムに合わせた定時ダイジェスト配信**:
-   * 朝（06:05, 08:05）、昼（12:05, 13:05）、夜（17:05〜24:05 毎時1回）にチェックします。
-   * **何もない（新着0件）時は一切通知せず、完全無音で待機します**。
-3. **APIキー不要・完全無料・サーバーレス**:
-   * YouTube Data APIキーの取得や面倒なクォータ制限はありません。
-   * GitHub Actions（無料枠内）で完結し、PCを起動していなくても稼働します。
-4. **初回スパム爆撃ガード**:
-   * 初回実行時は、過去動画を一気に通知せず「最新状態を既読登録するだけ」に自動制御されます。
-5. **チャンネル指定が超簡単**:
-   * `@googlejapan` のような **ハンドル名・チャンネルID・URLのどれでも指定可能** です。
+1. **Shorts（ショート動画）を自動除外**:
+   - `/videos` タブを巡回し、さらに軽量 `HEAD` リクエスト（リダイレクト判定）で Shorts を除外します。
+2. **生活リズムに合わせた定時配信 & 無音待機**:
+   - JST 06:19 / 12:19 / 17:19 / 19:19 / 21:19 / 23:19（混雑しにくい19分オフセット）にチェック。
+   - 新着0件時は無音で終了します。
+3. **複数Webhookルーティング & 人気ライブ検知**:
+   - `channels.json` でチャンネルごとの監視タブ（`videos` / `streams`）、キーワードフィルタ（`includeKeywords`）、送信先Webhook環境変数（`webhookEnv`）を指定可能。
+   - `discovery` 設定で指定クエリの現在進行中のライブ配信（同接閾値以上）を検知します。
+4. **高い配信信頼性**:
+   - Discord 送信に成功した動画 ID だけを `seen_videos.json` へ既読登録（送信失敗時は次回自動リトライ）。
+   - 日英両ロケールの過去動画判定、429/5xx リトライ、メンション無効化、同時実行制御（`concurrency`）を備えます。
 
----
-
-## 導入手順（3ステップ・約5分）
-
-### ステップ 1: DiscordのWebhook URLを取得する
-
-1. Discordで通知を受け取りたいチャンネルの歯車アイコン（チャンネルの編集）を開きます。
-2. **「連携サービス」** → **「ウェブフック」** → **「新しいウェブフック」** をクリック。
-3. 名前（例: `YouTube新着通知`）を設定し、**「ウェブフックURLをコピー」** をクリックします。
-
----
-
-### ステップ 2: 監視したいチャンネルを設定する
-
-`channels.json` を開いて、通知を受け取りたいチャンネルを追加します。
+## 設定例（`channels.json`）
 
 ```json
-[
-  {
-    "name": "Google Japan",
-    "target": "@GoogleJapan"
-  },
-  {
-    "name": "お好きなチャンネル名",
-    "target": "@YouTubeHandle"
-  },
-  {
-    "name": "IDで指定する場合",
-    "target": "UCxxxxxxxxxxxxxxxxxxxxxx"
+{
+  "channels": [
+    {
+      "name": "チャンネル名",
+      "target": "@YouTubeHandle",
+      "tabs": ["videos", "streams"],
+      "includeKeywords": ["任意キーワード"],
+      "webhookEnv": "DISCORD_WEBHOOK_STAR_RAIL"
+    }
+  ],
+  "discovery": {
+    "enabled": true,
+    "name": "注目配信検知",
+    "query": "崩壊スターレイル",
+    "minViewers": 50,
+    "webhookEnv": "DISCORD_WEBHOOK_STAR_RAIL"
   }
-]
+}
 ```
-* `target` には `@ハンドル名`、`UC...` から始まるチャンネルID、またはチャンネルURLのいずれかを記載できます。
 
----
+## ローカル検証・テスト
 
-### ステップ 3: GitHubにプッシュしてSecretを設定する
+```powershell
+npm ci
+npm test          # ユニットテスト (node --test)
+npm run dry-run   # 実サイト巡回のドライラン（Discord送信なし）
+```
 
-1. GitHubで新しいプライベートリポジトリを作成します（例: `youtube-notifier`）。
-2. このフォルダのコードをGitでプッシュします：
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial commit"
-   git branch -M main
-   git remote add origin https://github.com/<あなたのユーザー名>/youtube-notifier.git
-   git push -u origin main
-   ```
-3. GitHubリポジトリの **Settings** > **Secrets and variables** > **Actions** を開きます。
-4. **「New repository secret」** をクリックし、以下を登録します：
-   * **Name**: `DISCORD_WEBHOOK_URL`
-   * **Secret**: ステップ1でコピーしたDiscordのWebhook URL
+## GitHub Actions シークレット設定
 
-4. **GitHub Actionsの権限設定（必須）**:
-   * 同じく **Settings** > **Actions** > **General** を開きます。
-   * ページ下部の **Workflow permissions** で **「Read and write permissions」** を選択して「Save」をクリックします（既読リスト `seen_videos.json` を自動保存するために必要です）。
-
----
-
-## 動作確認（手動実行）
-
-設定完了後、すぐに動作を試したい場合は：
-1. GitHubの **「Actions」** タブを開きます。
-2. 左メニューの **「YouTube New Video Notifier」** を選択します。
-3. **「Run workflow」** ボタンを押すと即座に実行されます。
-   * 初回は「初期化完了（既読登録）」が行われます。
-   * 以降、新着動画が投稿されるとDiscordへ綺麗に通知されます。
-
+- `DISCORD_WEBHOOK_URL`: 既定の通知先 Discord Webhook URL
+- `DISCORD_WEBHOOK_STAR_RAIL`: スターレイル専用チャンネルの Webhook URL（未設定時は既定へフォールバック）
+- **Workflow permissions**: `Read and write permissions`（`seen_videos.json` の自動保存に必要）
