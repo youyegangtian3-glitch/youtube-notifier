@@ -52,6 +52,7 @@
       "tabKey": "vcrstory",
       "name": "VCR STORY 人気横動画検知",
       "query": "VCR STORY",
+      "queries": ["VCR STORY 切り抜き", "VCRSTORY 切り抜き", "VCR STORY", "VCRSTORY"],
       "minViews": 10000,
       "maxPerDay": 50,
       "excludeArchives": true,

@@ -522,41 +522,24 @@ export function isStreamArchiveRenderer(vr) {
 }
 
 /**
- * 指定クエリの人気横動画（通常動画のみ・Shorts/ライブ除外・視聴数閾値以上）を検索検知する
+ * 指定クエリ群の人気横動画（通常動画のみ・Shorts/ライブ/任意でアーカイブ除外・視聴数閾値以上）を検索検知する
  */
 export async function discoverPopularVideos(
   config,
   { fetchFn = fetch, verifyNotShortsFn = verifyNotShorts, maxCandidates = 50 } = {},
 ) {
-  const query = encodeURIComponent(config.query || 'VCR STORY');
-  // 今週の動画・視聴回数順（sp=CAMSBAgDEAE%3D）を優先し、取りこぼし防止に通常動画検索も併用可能
-  const url = `https://www.youtube.com/results?search_query=${query}&sp=CAMSBAgDEAE%253D`;
+  const queries = Array.isArray(config.queries) && config.queries.length > 0
+    ? config.queries
+    : [config.query || 'VCR STORY'];
+  const sortParams = Array.isArray(config.sortParams) && config.sortParams.length > 0
+    ? config.sortParams
+    : ['CAMSBAgDEAE%253D', 'EgIIAw%253D%253D']; // 今週・視聴回数順 ＋ 今週・関連度順
   const minViews = Number(config.minViews || 10000);
   const limit = Math.max(1, Math.min(100, Number(maxCandidates || 50)));
 
   console.log(
-    `[DISCOVERY-VIDEO] 人気横動画を検索中: "${config.query}" (最低視聴数: ${minViews.toLocaleString()}回 / 上限: ${limit}件)`,
+    `[DISCOVERY-VIDEO] 人気横動画を検索中: ${queries.map((q) => `"${q}"`).join(', ')} (最低視聴数: ${minViews.toLocaleString()}回 / 上限: ${limit}件)`,
   );
-
-  const res = await fetchWithRetry(
-    url,
-    {
-      headers: {
-        'User-Agent': USER_AGENT,
-        'Accept-Language': 'ja,en-US;q=0.9,en;q=0.8',
-      },
-    },
-    { fetchFn },
-  );
-
-  if (!res.ok) {
-    console.warn(`[WARN] 横動画検索失敗: ${res.status}`);
-    return [];
-  }
-
-  const html = await res.text();
-  const data = extractYtInitialData(html);
-  if (!data) return [];
 
   const videoRenderers = [];
   function search(node) {
@@ -568,7 +551,34 @@ export async function discoverPopularVideos(
       search(v);
     }
   }
-  search(data);
+
+  for (const q of queries) {
+    const encoded = encodeURIComponent(q);
+    for (const sp of sortParams) {
+      const url = `https://www.youtube.com/results?search_query=${encoded}&sp=${sp}`;
+      try {
+        const res = await fetchWithRetry(
+          url,
+          {
+            headers: {
+              'User-Agent': USER_AGENT,
+              'Accept-Language': 'ja,en-US;q=0.9,en;q=0.8',
+            },
+          },
+          { fetchFn },
+        );
+        if (!res.ok) {
+          console.warn(`[WARN] 横動画検索失敗 (${q} / ${res.status})`);
+          continue;
+        }
+        const html = await res.text();
+        const data = extractYtInitialData(html);
+        if (data) search(data);
+      } catch (err) {
+        console.warn(`[WARN] 横動画検索例外 (${q}): ${err.message}`);
+      }
+    }
+  }
 
   const candidates = [];
   const seenLocal = new Set();
