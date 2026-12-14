@@ -512,6 +512,15 @@ export function isShortsRenderer(vr) {
   return false;
 }
 
+export function isStreamArchiveRenderer(vr) {
+  if (!vr || typeof vr !== 'object') return false;
+  const publishedText =
+    vr.publishedTimeText?.simpleText ||
+    vr.publishedTimeText?.runs?.map((r) => r.text).join('') ||
+    '';
+  return /配信済み|\bStreamed\b/i.test(publishedText);
+}
+
 /**
  * 指定クエリの人気横動画（通常動画のみ・Shorts/ライブ除外・視聴数閾値以上）を検索検知する
  */
@@ -571,8 +580,9 @@ export async function discoverPopularVideos(
     if (!videoId || seenLocal.has(videoId)) continue;
     seenLocal.add(videoId);
 
-    // ライブ中・待機枠・Shorts は事前除外
+    // ライブ中・待機枠・Shorts・（指定時は）配信アーカイブを除外
     if (isActiveLiveRenderer(vr) || vr.upcomingEventData || isShortsRenderer(vr)) continue;
+    if (config.excludeArchives && isStreamArchiveRenderer(vr)) continue;
 
     const title = vr.title?.runs?.[0]?.text || vr.title?.simpleText || '';
     const kwCheck = shouldIncludeByKeywords(title, { includeKeywords, excludeKeywords });

@@ -59,12 +59,30 @@ test('discoverPopularVideos keeps only horizontal videos >= 10,000 views and exc
           navigationEndpoint: { commandMetadata: { webCommandMetadata: { url: '/shorts/VID_SHRT_04' } } },
         },
       },
+      {
+        videoRenderer: {
+          videoId: 'VID_ARCH_05',
+          title: { simpleText: '【VCR STORY】配信アーカイブ日本語' },
+          ownerText: { runs: [{ text: 'Creator5' }] },
+          viewCountText: { simpleText: '30万 回視聴' },
+          publishedTimeText: { simpleText: '18 時間前 に配信済み' },
+        },
+      },
+      {
+        videoRenderer: {
+          videoId: 'VID_ARCH_06',
+          title: { simpleText: '【VCR STORY】Stream Archive EN' },
+          ownerText: { runs: [{ text: 'Creator6' }] },
+          viewCountText: { simpleText: '20万 回視聴' },
+          publishedTimeText: { simpleText: 'Streamed 1 day ago' },
+        },
+      },
     ],
   };
 
   const fakeHtml = `<html><script>var ytInitialData = ${JSON.stringify(mockData)};</script></html>`;
   const results = await discoverPopularVideos(
-    { query: 'VCR STORY', minViews: 10000, includeKeywords: ['VCR STORY'] },
+    { query: 'VCR STORY', minViews: 10000, excludeArchives: true, includeKeywords: ['VCR STORY'] },
     {
       fetchFn: async () => ({ ok: true, status: 200, text: async () => fakeHtml }),
       verifyNotShortsFn: async () => true,

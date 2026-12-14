@@ -54,6 +54,7 @@
       "query": "VCR STORY",
       "minViews": 10000,
       "maxPerDay": 50,
+      "excludeArchives": true,
       "includeKeywords": ["VCRSTORY", "VCR STORY", "VCR"],
       "excludeKeywords": ["クラロワ", "Clash Royale"],
       "webhookEnv": "DISCORD_WEBHOOK_VCR_STORY"
