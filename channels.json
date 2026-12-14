@@ -9,12 +9,14 @@
     {
       "name": "けんつめし",
       "target": "@KENTSUMESHI1030",
-      "tabs": ["videos", "streams"]
+      "tabs": ["videos", "streams"],
+      "excludeKeywords": ["クラロワ", "Clash Royale"]
     },
     {
       "name": "けんつめしと飯田けんつ【ストグラ】",
       "target": "@けんつめしストグラ",
-      "tabs": ["videos"]
+      "tabs": ["videos"],
+      "excludeKeywords": ["クラロワ", "Clash Royale"]
     },
     {
       "name": "日常組",
@@ -25,7 +27,8 @@
       "name": "ごちゃマイの日常(切り抜きch)",
       "target": "@ごちゃマイの日常切り抜きch",
       "tabs": ["videos"],
-      "includeKeywords": ["ストグラ"]
+      "includeKeywords": ["ストグラ", "VCRSTORY", "VCR STORY"],
+      "excludeKeywords": ["クラロワ", "Clash Royale"]
     },
     {
       "name": "崩壊：スターレイル 公式",
@@ -34,11 +37,21 @@
       "webhookEnv": "DISCORD_WEBHOOK_STAR_RAIL"
     }
   ],
-  "discovery": {
-    "enabled": true,
-    "name": "崩壊スターレイル 人気配信検知",
-    "query": "崩壊スターレイル",
-    "minViewers": 50,
-    "webhookEnv": "DISCORD_WEBHOOK_STAR_RAIL"
-  }
+  "discoveries": [
+    {
+      "enabled": true,
+      "name": "崩壊スターレイル 人気配信検知",
+      "query": "崩壊スターレイル",
+      "minViewers": 50,
+      "webhookEnv": "DISCORD_WEBHOOK_STAR_RAIL"
+    },
+    {
+      "enabled": true,
+      "name": "VCR STORY 人気配信検知",
+      "query": "VCR STORY",
+      "minViewers": 50,
+      "includeKeywords": ["VCRSTORY", "VCR STORY", "VCR"],
+      "excludeKeywords": ["クラロワ", "Clash Royale"]
+    }
+  ]
 }

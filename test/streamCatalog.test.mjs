@@ -15,6 +15,40 @@ import {
   writeJsonAtomic,
 } from '../src/streamCatalog.mjs';
 import { createDashboardServer } from '../src/serve.mjs';
+import { normalizeConfig, shouldIncludeByKeywords } from '../src/index.mjs';
+
+test('shouldIncludeByKeywords excludes Clash Royale and matches VCR STORY variants', () => {
+  assert.deepEqual(
+    shouldIncludeByKeywords('【クラロワ】新カード解説', { excludeKeywords: ['クラロワ', 'Clash Royale'] }),
+    { allowed: false, reason: 'excluded' },
+  );
+  assert.deepEqual(
+    shouldIncludeByKeywords('【VCR　STORY】初日配信', {
+      includeKeywords: ['VCRSTORY', 'VCR STORY'],
+      excludeKeywords: ['クラロワ'],
+    }),
+    { allowed: true, reason: null },
+  );
+  assert.deepEqual(
+    shouldIncludeByKeywords('【VCRSTORY】初日にえぐいバグ', {
+      includeKeywords: ['VCRSTORY', 'VCR STORY'],
+      excludeKeywords: ['クラロワ'],
+    }),
+    { allowed: true, reason: null },
+  );
+});
+
+test('normalizeConfig supports multiple discoveries while keeping discoveryConfig compatibility', () => {
+  const res = normalizeConfig({
+    channels: [{ target: '@test', excludeKeywords: ['クラロワ'] }],
+    discoveries: [
+      { enabled: true, query: '崩壊スターレイル', minViewers: 50 },
+      { enabled: true, query: 'VCR STORY', minViewers: 50 },
+    ],
+  });
+  assert.equal(res.discoveryConfigs.length, 2);
+  assert.equal(res.discoveryConfig.query, '崩壊スターレイル');
+});
 
 test('URL and thumbnail sanitizers enforce strict protocol, host, and path', () => {
   assert.equal(sanitizeWatchUrl('dQw4w9WgXcQ'), 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');

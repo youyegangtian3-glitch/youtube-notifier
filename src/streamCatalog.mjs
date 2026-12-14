@@ -18,7 +18,7 @@ const ALLOWED_THUMB_HOSTS = new Set([
   'yt3.ggpht.com',
 ]);
 
-const GAME_KEYWORDS = ['スターレイル', '崩壊', 'ストグラ', 'gta', 'ゲーム', '配信', 'valorant', 'apex', 'minecraft'];
+const GAME_KEYWORDS = ['スターレイル', '崩壊', 'ストグラ', 'vcrstory', 'vcr story', 'gta', 'ゲーム', '配信', 'valorant', 'apex', 'minecraft'];
 const RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
 const LIVE_STALE_MS = 2 * 60 * 60 * 1000;
 

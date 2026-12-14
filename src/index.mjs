@@ -246,11 +246,41 @@ export function normalizeConfig(parsedConfig) {
     if (ch.tabs && !Array.isArray(ch.tabs)) {
       throw new Error(`channels[${idx}].tabs must be an array`);
     }
+    if (ch.excludeKeywords && !Array.isArray(ch.excludeKeywords)) {
+      throw new Error(`channels[${idx}].excludeKeywords must be an array`);
+    }
   }
+  const rawDiscoveries = Array.isArray(parsedConfig)
+    ? []
+    : Array.isArray(parsedConfig?.discoveries)
+      ? parsedConfig.discoveries
+      : Array.isArray(parsedConfig?.discovery)
+        ? parsedConfig.discovery
+        : parsedConfig?.discovery
+          ? [parsedConfig.discovery]
+          : [];
   return {
     channels,
-    discoveryConfig: Array.isArray(parsedConfig) ? null : parsedConfig?.discovery || null,
+    discoveryConfig: rawDiscoveries[0] || null,
+    discoveryConfigs: rawDiscoveries,
   };
+}
+
+export function shouldIncludeByKeywords(title, { includeKeywords = [], excludeKeywords = [] } = {}) {
+  const normalized = String(title || '').toLowerCase().replace(/\u3000/g, ' ');
+  if (excludeKeywords.length > 0) {
+    const excluded = excludeKeywords.some((kw) =>
+      normalized.includes(String(kw || '').toLowerCase().replace(/\u3000/g, ' ')),
+    );
+    if (excluded) return { allowed: false, reason: 'excluded' };
+  }
+  if (includeKeywords.length > 0) {
+    const included = includeKeywords.some((kw) =>
+      normalized.includes(String(kw || '').toLowerCase().replace(/\u3000/g, ' ')),
+    );
+    if (!included) return { allowed: false, reason: 'not_included' };
+  }
+  return { allowed: true, reason: null };
 }
 
 /**
@@ -591,7 +621,7 @@ export async function main() {
   console.log(`=== YouTube Notifier 開始 (${nowJst}) ===`);
 
   const configRaw = await fs.readFile(CHANNELS_FILE, 'utf-8');
-  const { channels, discoveryConfig } = normalizeConfig(JSON.parse(configRaw));
+  const { channels, discoveryConfigs } = normalizeConfig(JSON.parse(configRaw));
 
   let seenVideos = [];
   try {
@@ -611,7 +641,7 @@ export async function main() {
   const seenSet = new Set(seenVideos);
   const queuedIds = new Set();
   const channelNewVideos = [];
-  const discoveryNewVideos = [];
+  const discoveryBatches = [];
   const catalogItems = [];
   const channelStatuses = {};
   let registeredCount = 0;
@@ -622,6 +652,7 @@ export async function main() {
   for (const ch of channels) {
     const tabs = ch.tabs || ['videos'];
     const includeKeywords = ch.includeKeywords || [];
+    const excludeKeywords = ch.excludeKeywords || [];
     const chName = ch.name || ch.target || 'チャンネル';
     const channelKey = ch.target || ch.handle || ch.id || ch.url || chName;
     let channelSucceeded = false;
@@ -634,11 +665,9 @@ export async function main() {
         channelSucceeded = true;
 
         for (const item of items.slice(0, 8)) {
-          const matchesKeyword =
-            includeKeywords.length === 0 ||
-            includeKeywords.some((kw) => item.title.toLowerCase().includes(kw.toLowerCase()));
+          const kwCheck = shouldIncludeByKeywords(item.title, { includeKeywords, excludeKeywords });
 
-          if (matchesKeyword && (item.streamState === 'live' || item.streamState === 'upcoming' || isRecentVideo(item.timeText))) {
+          if (kwCheck.allowed && (item.streamState === 'live' || item.streamState === 'upcoming' || isRecentVideo(item.timeText))) {
             catalogItems.push({
               ...item,
               channelKey,
@@ -655,13 +684,12 @@ export async function main() {
             continue;
           }
 
-          if (includeKeywords.length > 0) {
-            const lowerTitle = item.title.toLowerCase();
-            const hit = includeKeywords.some((kw) => lowerTitle.includes(kw.toLowerCase()));
-            if (!hit) {
-              seenSet.add(item.videoId);
-              continue;
+          if (!kwCheck.allowed) {
+            if (kwCheck.reason === 'excluded') {
+              console.log(`  └─ [SKIP-EXCLUDE] 除外キーワード一致: ${item.title}`);
             }
+            seenSet.add(item.videoId);
+            continue;
           }
 
           if (isInitialRun) {
@@ -695,22 +723,33 @@ export async function main() {
     };
   }
 
-  // 2. 人気ライブ配信ディスカバリー
-  if (discoveryConfig && discoveryConfig.enabled) {
+  // 2. 人気ライブ配信ディスカバリー（複数クエリ対応）
+  for (const disc of discoveryConfigs) {
+    if (!disc || !disc.enabled) continue;
+    const discKey = `__discovery__:${disc.query || disc.name || 'default'}`;
+    const discExclude = Array.isArray(disc.excludeKeywords) ? disc.excludeKeywords : [];
+    const discInclude = Array.isArray(disc.includeKeywords) ? disc.includeKeywords : [];
     try {
-      const lives = await discoverLiveStreams(discoveryConfig);
-      console.log(`  └─ 条件合致の人気配信: ${lives.length} 件`);
-      channelStatuses['__discovery__'] = {
-        name: discoveryConfig.name || '注目配信検知',
+      const lives = await discoverLiveStreams(disc);
+      console.log(`  └─ 条件合致の人気配信 (${disc.name || disc.query}): ${lives.length} 件`);
+      channelStatuses[discKey] = {
+        name: disc.name || disc.query || '注目配信検知',
         status: 'ok',
       };
 
+      const matchedForBatch = [];
       for (const live of lives) {
+        const kwCheck = shouldIncludeByKeywords(live.title, {
+          includeKeywords: discInclude,
+          excludeKeywords: discExclude,
+        });
+        if (!kwCheck.allowed) continue;
+
         catalogItems.push({
           ...live,
-          channelKey: '__discovery__',
+          channelKey: discKey,
           sourceKind: 'discovery',
-          tags: resolveItemTags({ name: discoveryConfig.query || '' }, live.title, 'discovery'),
+          tags: resolveItemTags({ name: disc.query || '' }, live.title, 'discovery'),
         });
 
         if (seenSet.has(live.videoId) || queuedIds.has(live.videoId)) continue;
@@ -722,22 +761,24 @@ export async function main() {
         }
 
         console.log(`  └─ [MATCH-LIVE] 注目配信検出: [${live.channelName}] ${live.title}`);
-        discoveryNewVideos.push(live);
+        matchedForBatch.push(live);
         queuedIds.add(live.videoId);
       }
+
+      if (matchedForBatch.length > 0) {
+        discoveryBatches.push({ config: disc, videos: matchedForBatch });
+      }
     } catch (err) {
-      channelStatuses['__discovery__'] = {
-        name: discoveryConfig.name || '注目配信検知',
+      channelStatuses[discKey] = {
+        name: disc.name || disc.query || '注目配信検知',
         status: 'fetch_error',
       };
-      console.error('[ERROR] ディスカバリー巡回失敗:', err.message);
+      console.error(`[ERROR] ディスカバリー巡回失敗 (${disc.name || disc.query}):`, err.message);
     }
   }
 
   // 3. Discord通知（送信成功したIDだけを既読化する）
   let totalSendFailures = 0;
-  const starRailWebhook =
-    process.env[discoveryConfig?.webhookEnv || 'DISCORD_WEBHOOK_STAR_RAIL'] || defaultWebhookUrl;
 
   if (isInitialRun) {
     console.log(
@@ -763,19 +804,18 @@ export async function main() {
       totalSendFailures += failedCount;
     }
 
-    if (discoveryNewVideos.length > 0) {
-      const title = discoveryConfig?.name || '崩壊スターレイル 注目配信';
-      const { sentIds, failedCount } = await sendToDiscord(
-        discoveryNewVideos,
-        starRailWebhook,
-        title,
-        { isDryRun },
-      );
+    for (const batch of discoveryBatches) {
+      const targetWebhook =
+        (batch.config.webhookEnv && process.env[batch.config.webhookEnv]) || defaultWebhookUrl;
+      const title = batch.config.name || `${batch.config.query || '注目'} 配信`;
+      const { sentIds, failedCount } = await sendToDiscord(batch.videos, targetWebhook, title, {
+        isDryRun,
+      });
       for (const id of sentIds) seenSet.add(id);
       totalSendFailures += failedCount;
     }
 
-    if (channelNewVideos.length === 0 && discoveryNewVideos.length === 0) {
+    if (channelNewVideos.length === 0 && discoveryBatches.length === 0) {
       console.log('[INFO] 今回の実行では新着動画・新規配信はありませんでした。');
     }
   }
