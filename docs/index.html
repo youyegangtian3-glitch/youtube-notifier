@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube 配信＆見逃し専用ページ</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-main">
+      <h1>YouTube 配信＆見逃しボード</h1>
+      <p id="updated-at" class="meta" role="status">読み込み中…</p>
+    </div>
+    <div class="topbar-actions">
+      <button id="reload-btn" type="button" class="btn">再読込</button>
+    </div>
+  </header>
+
+  <nav class="filters" aria-label="表示フィルタ">
+    <div class="chip-group" role="group" aria-label="カテゴリ">
+      <button type="button" class="chip active" data-filter="all">すべて</button>
+      <button type="button" class="chip" data-filter="oshi">推し</button>
+      <button type="button" class="chip" data-filter="game">ゲーム</button>
+      <button type="button" class="chip" data-filter="recommended">推薦</button>
+    </div>
+    <label class="toggle-unwatched">
+      <input id="unwatched-only" type="checkbox">
+      <span>未視聴のみ</span>
+    </label>
+  </nav>
+
+  <main class="container">
+    <p id="error-banner" class="banner warn" hidden></p>
+
+    <section aria-labelledby="heading-live">
+      <div class="section-head">
+        <h2 id="heading-live">配信中</h2>
+        <span id="count-live" class="badge">0</span>
+      </div>
+      <div id="live-list" class="grid"></div>
+    </section>
+
+    <section aria-labelledby="heading-week">
+      <div class="section-head">
+        <h2 id="heading-week">週間表（JST 7日間）</h2>
+        <span id="count-week" class="badge">0</span>
+      </div>
+      <div id="week-list" class="week-groups"></div>
+      <div id="tbd-wrap" hidden>
+        <h3 class="sub-heading">開始時刻未定の予定枠</h3>
+        <div id="tbd-list" class="grid"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="heading-missed">
+      <div class="section-head">
+        <h2 id="heading-missed">見逃し・新着（直近7日間）</h2>
+        <span id="count-missed" class="badge">0</span>
+      </div>
+      <p class="section-note">終了日時が取得できない項目は初回観測日時（firstSeenAt）を基準に7日間保持します。視聴済みチェックはこのブラウザに保存されます。</p>
+      <div id="missed-list" class="grid"></div>
+    </section>
+
+    <details class="status-details">
+      <summary>チャンネル別の巡回状況を確認する</summary>
+      <ul id="channel-status-list" class="status-list"></ul>
+    </details>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

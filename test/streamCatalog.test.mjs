@@ -1,0 +1,176 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {
+  buildStreamCatalog,
+  extractStreamMetaFromRenderer,
+  isWithinJstWeek,
+  resolveItemTags,
+  sanitizeChannelUrl,
+  sanitizeThumbnailUrl,
+  sanitizeWatchUrl,
+  writeJsonAtomic,
+} from '../src/streamCatalog.mjs';
+import { createDashboardServer } from '../src/serve.mjs';
+
+test('URL and thumbnail sanitizers enforce strict protocol, host, and path', () => {
+  assert.equal(sanitizeWatchUrl('dQw4w9WgXcQ'), 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+  assert.equal(sanitizeWatchUrl('../evil'), null);
+  assert.equal(sanitizeChannelUrl('https://www.youtube.com/@masui99'), 'https://www.youtube.com/@masui99');
+  assert.equal(sanitizeChannelUrl('https://evil.example/@masui99'), null);
+  assert.equal(sanitizeChannelUrl('javascript:alert(1)'), null);
+  assert.equal(sanitizeThumbnailUrl('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg'), 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
+  assert.equal(sanitizeThumbnailUrl('https://evil.example/a.jpg'), null);
+  assert.equal(sanitizeThumbnailUrl('http://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg'), null);
+});
+
+test('extractStreamMetaFromRenderer identifies upcoming with startTime, live, and archive', () => {
+  const upcoming = extractStreamMetaFromRenderer({
+    vr: { upcomingEventData: { startTime: '1797253200' } },
+    tabName: 'streams',
+  });
+  assert.equal(upcoming.streamState, 'upcoming');
+  assert.ok(upcoming.scheduledStartAt);
+
+  const live = extractStreamMetaFromRenderer({
+    vr: { viewCountText: { runs: [{ text: '120 人が視聴中' }] } },
+    tabName: 'streams',
+  });
+  assert.equal(live.streamState, 'live');
+
+  const archive = extractStreamMetaFromRenderer({
+    vr: { viewCountText: { simpleText: '1,200 回視聴' } },
+    tabName: 'streams',
+  });
+  assert.equal(archive.streamState, 'archive');
+});
+
+test('resolveItemTags supports non-exclusive oshi + game tags without webhook inference', () => {
+  const tags = resolveItemTags(
+    { name: '推しチャンネル', webhookEnv: 'DISCORD_WEBHOOK_STAR_RAIL' },
+    '崩壊スターレイル雑談配信',
+    'channel',
+  );
+  assert.deepEqual(tags.sort(), ['game', 'oshi']);
+
+  const nonGame = resolveItemTags(
+    { name: '日常組', webhookEnv: 'DISCORD_WEBHOOK_STAR_RAIL' },
+    '料理企画',
+    'channel',
+  );
+  assert.deepEqual(nonGame, ['oshi']);
+});
+
+test('buildStreamCatalog merges multi-source duplicates, transitions states safely, and handles stale/failures', () => {
+  const t1 = new Date('2026-12-14T10:00:00Z');
+  const first = buildStreamCatalog({
+    now: t1,
+    channelStatuses: {
+      '@ch1': { name: 'Ch1', status: 'ok' },
+      '@ch2': { name: 'Ch2', status: 'ok' },
+      __discovery__: { name: 'Discovery', status: 'ok' },
+    },
+    currentItems: [
+      {
+        videoId: 'AAAAAAAAAAA',
+        title: 'スターレイル配信',
+        channelKey: '@ch1',
+        channelName: 'Ch1',
+        streamState: 'upcoming',
+        scheduledStartAt: '2026-12-15T12:00:00Z',
+        tags: ['oshi', 'game'],
+        sourceKind: 'channel',
+      },
+      // Same videoId also discovered as live -> single record promoted to live with both sources
+      {
+        videoId: 'AAAAAAAAAAA',
+        title: 'スターレイル配信',
+        channelKey: '__discovery__',
+        channelName: 'Ch1',
+        streamState: 'live',
+        viewers: 300,
+        tags: ['game'],
+        sourceKind: 'discovery',
+      },
+      {
+        videoId: 'BBBBBBBBBBB',
+        title: '消える予定枠',
+        channelKey: '@ch2',
+        channelName: 'Ch2',
+        streamState: 'upcoming',
+        scheduledStartAt: null,
+        tags: ['oshi'],
+        sourceKind: 'channel',
+      },
+    ],
+  });
+
+  assert.equal(first.items.length, 2);
+  const a1 = first.items.find((i) => i.videoId === 'AAAAAAAAAAA');
+  assert.equal(a1.streamState, 'live');
+  assert.deepEqual(a1.sources.sort(), ['channel', 'discovery']);
+  assert.deepEqual(a1.tags.sort(), ['game', 'oshi']);
+
+  // Second run 3 hours later: A becomes archive, B disappears from successful @ch2 (not guessed as archive!)
+  const t2 = new Date('2026-12-14T13:00:00Z');
+  const second = buildStreamCatalog({
+    previousCatalog: first,
+    now: t2,
+    channelStatuses: {
+      '@ch1': { name: 'Ch1', status: 'ok' },
+      '@ch2': { name: 'Ch2', status: 'ok' },
+    },
+    currentItems: [
+      {
+        videoId: 'AAAAAAAAAAA',
+        title: 'スターレイル配信',
+        channelKey: '@ch1',
+        channelName: 'Ch1',
+        streamState: 'archive',
+        tags: ['oshi', 'game'],
+        sourceKind: 'channel',
+      },
+    ],
+  });
+
+  assert.equal(second.items.length, 1);
+  assert.equal(second.items[0].videoId, 'AAAAAAAAAAA');
+  assert.equal(second.items[0].streamState, 'archive');
+  assert.equal(second.items[0].firstSeenAt, t1.toISOString());
+
+  // JST week boundary check
+  assert.equal(isWithinJstWeek('2026-12-14T15:00:00Z', new Date('2026-12-14T00:00:00Z')), true);
+  assert.equal(isWithinJstWeek('2026-12-30T00:00:00Z', new Date('2026-12-14T00:00:00Z')), false);
+});
+
+test('dashboard server serves docs safely and blocks traversal / non-GET', async (t) => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'yt-dash-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  await fs.writeFile(path.join(dir, 'index.html'), '<h1>ok</h1>', 'utf8');
+  await writeJsonAtomic(path.join(dir, 'data', 'streams.json'), { schemaVersion: 1, items: [] });
+
+  const srv = createDashboardServer(dir);
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  t.after(() => new Promise((r) => srv.close(r)));
+  const { port } = srv.address();
+
+  const req = (reqPath, method = 'GET') =>
+    new Promise((resolve, reject) => {
+      http
+        .request({ hostname: '127.0.0.1', port, path: reqPath, method }, (res) => {
+          const chunks = [];
+          res.on('data', (c) => chunks.push(c));
+          res.on('end', () => resolve({ status: res.statusCode, text: Buffer.concat(chunks).toString('utf8') }));
+        })
+        .on('error', reject)
+        .end();
+    });
+
+  assert.equal((await req('/')).status, 200);
+  assert.equal((await req('/data/streams.json')).status, 200);
+  assert.equal((await req('/../package.json')).status, 403);
+  assert.equal((await req('/', 'POST')).status, 405);
+});

@@ -2,6 +2,13 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
+import {
+  buildStreamCatalog,
+  extractStreamMetaFromRenderer,
+  readCatalogSafe,
+  resolveItemTags,
+  writeJsonAtomic,
+} from './streamCatalog.mjs';
 
 dotenv.config();
 
@@ -9,6 +16,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const CHANNELS_FILE = path.join(ROOT_DIR, 'channels.json');
 const SEEN_FILE = path.join(ROOT_DIR, 'seen_videos.json');
+const CATALOG_FILE = path.join(ROOT_DIR, 'docs', 'data', 'streams.json');
 
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
@@ -310,6 +318,7 @@ export async function fetchChannelTab(channelEntry, tabName = 'videos', { fetchF
       const timeText = parts.length > 1 ? parts[1].text?.content : parts[0]?.text?.content || '';
       const thumbnail = lockup.contentImage?.thumbnailViewModel?.image?.sources?.slice(-1)[0]?.url;
 
+      const meta = extractStreamMetaFromRenderer({ lockup, tabName, timeText });
       items.push({
         videoId: lockup.contentId,
         title,
@@ -318,22 +327,42 @@ export async function fetchChannelTab(channelEntry, tabName = 'videos', { fetchF
         url: `https://www.youtube.com/watch?v=${lockup.contentId}`,
         channelName,
         channelUrl,
-        type: tabName === 'streams' ? 'ライブ配信/アーカイブ' : '通常動画',
+        streamState: meta.streamState,
+        scheduledStartAt: meta.scheduledStartAt,
+        type:
+          meta.streamState === 'live'
+            ? 'ライブ配信中'
+            : meta.streamState === 'upcoming'
+              ? '配信予定'
+              : tabName === 'streams'
+                ? 'ライブ配信/アーカイブ'
+                : '通常動画',
       });
       continue;
     }
 
     const vr = r.content?.videoRenderer;
     if (vr && vr.videoId) {
+      const timeText = vr.publishedTimeText?.simpleText || '';
+      const meta = extractStreamMetaFromRenderer({ vr, tabName, timeText });
       items.push({
         videoId: vr.videoId,
         title: vr.title?.runs?.[0]?.text || vr.title?.simpleText || '無題',
-        timeText: vr.publishedTimeText?.simpleText || '',
+        timeText,
         thumbnail: vr.thumbnail?.thumbnails?.slice(-1)[0]?.url,
         url: `https://www.youtube.com/watch?v=${vr.videoId}`,
         channelName,
         channelUrl,
-        type: tabName === 'streams' ? 'ライブ配信/アーカイブ' : '通常動画',
+        streamState: meta.streamState,
+        scheduledStartAt: meta.scheduledStartAt,
+        type:
+          meta.streamState === 'live'
+            ? 'ライブ配信中'
+            : meta.streamState === 'upcoming'
+              ? '配信予定'
+              : tabName === 'streams'
+                ? 'ライブ配信/アーカイブ'
+                : '通常動画',
       });
     }
   }
@@ -412,6 +441,8 @@ export async function discoverLiveStreams(config, { fetchFn = fetch } = {}) {
         url: `https://www.youtube.com/watch?v=${videoId}`,
         thumbnail,
         viewers,
+        streamState: 'live',
+        scheduledStartAt: null,
         timeText: `🔴 視聴者数: 約 ${viewers.toLocaleString()} 人`,
         type: '注目ライブ配信',
       });
@@ -554,6 +585,7 @@ export async function sendToDiscord(
 
 export async function main() {
   const isDryRun = process.argv.includes('--dry-run');
+  const shouldWriteCatalog = !isDryRun || process.argv.includes('--write-catalog');
   const defaultWebhookUrl = process.env.DISCORD_WEBHOOK_URL;
   const nowJst = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
   console.log(`=== YouTube Notifier 開始 (${nowJst}) ===`);
@@ -580,6 +612,8 @@ export async function main() {
   const queuedIds = new Set();
   const channelNewVideos = [];
   const discoveryNewVideos = [];
+  const catalogItems = [];
+  const channelStatuses = {};
   let registeredCount = 0;
   let totalTabsAttempted = 0;
   let totalTabsFailed = 0;
@@ -589,14 +623,30 @@ export async function main() {
     const tabs = ch.tabs || ['videos'];
     const includeKeywords = ch.includeKeywords || [];
     const chName = ch.name || ch.target || 'チャンネル';
+    const channelKey = ch.target || ch.handle || ch.id || ch.url || chName;
+    let channelSucceeded = false;
 
     for (const tab of tabs) {
       totalTabsAttempted++;
       try {
         console.log(`[CHECK] 巡回中: ${chName} (${tab}タブ)`);
         const { items } = await fetchChannelTab(ch, tab);
+        channelSucceeded = true;
 
         for (const item of items.slice(0, 8)) {
+          const matchesKeyword =
+            includeKeywords.length === 0 ||
+            includeKeywords.some((kw) => item.title.toLowerCase().includes(kw.toLowerCase()));
+
+          if (matchesKeyword && (item.streamState === 'live' || item.streamState === 'upcoming' || isRecentVideo(item.timeText))) {
+            catalogItems.push({
+              ...item,
+              channelKey,
+              sourceKind: 'channel',
+              tags: resolveItemTags(ch, item.title, 'channel'),
+            });
+          }
+
           if (seenSet.has(item.videoId) || queuedIds.has(item.videoId)) continue;
 
           if (!isRecentVideo(item.timeText)) {
@@ -639,6 +689,10 @@ export async function main() {
         console.error(`[ERROR] 巡回失敗 (${chName} - ${tab}):`, err.message);
       }
     }
+    channelStatuses[channelKey] = {
+      name: chName,
+      status: channelSucceeded ? 'ok' : 'fetch_error',
+    };
   }
 
   // 2. 人気ライブ配信ディスカバリー
@@ -646,8 +700,19 @@ export async function main() {
     try {
       const lives = await discoverLiveStreams(discoveryConfig);
       console.log(`  └─ 条件合致の人気配信: ${lives.length} 件`);
+      channelStatuses['__discovery__'] = {
+        name: discoveryConfig.name || '注目配信検知',
+        status: 'ok',
+      };
 
       for (const live of lives) {
+        catalogItems.push({
+          ...live,
+          channelKey: '__discovery__',
+          sourceKind: 'discovery',
+          tags: resolveItemTags({ name: discoveryConfig.query || '' }, live.title, 'discovery'),
+        });
+
         if (seenSet.has(live.videoId) || queuedIds.has(live.videoId)) continue;
 
         if (isInitialRun) {
@@ -661,6 +726,10 @@ export async function main() {
         queuedIds.add(live.videoId);
       }
     } catch (err) {
+      channelStatuses['__discovery__'] = {
+        name: discoveryConfig.name || '注目配信検知',
+        status: 'fetch_error',
+      };
       console.error('[ERROR] ディスカバリー巡回失敗:', err.message);
     }
   }
@@ -716,6 +785,21 @@ export async function main() {
   if (!isDryRun) {
     await fs.writeFile(SEEN_FILE, JSON.stringify(updatedSeen, null, 2) + '\n', 'utf-8');
     console.log(`[INFO] seen_videos.json を更新しました（既読総数: ${updatedSeen.length}）`);
+  }
+
+  // 5. 専用ページ用カタログ（docs/data/streams.json）の原子的更新
+  if (shouldWriteCatalog) {
+    const previousCatalog = await readCatalogSafe(CATALOG_FILE);
+    const catalog = buildStreamCatalog({
+      previousCatalog,
+      currentItems: catalogItems,
+      channelStatuses,
+      now: new Date(),
+    });
+    await writeJsonAtomic(CATALOG_FILE, catalog);
+    console.log(
+      `[INFO] docs/data/streams.json を更新しました（配信中: ${catalog.counts.live} / 予定: ${catalog.counts.upcoming} / 見逃し: ${catalog.counts.missed}）`,
+    );
   }
 
   if (totalTabsAttempted > 0 && totalTabsFailed === totalTabsAttempted) {
