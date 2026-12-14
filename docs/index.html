@@ -25,10 +25,19 @@
       <button type="button" class="chip" data-filter="recommended">推薦</button>
       <button type="button" class="chip" data-filter="vcrstory" id="chip-vcrstory">VCR STORY</button>
     </div>
-    <label class="toggle-unwatched">
-      <input id="unwatched-only" type="checkbox">
-      <span>未視聴のみ</span>
-    </label>
+    <div class="filter-right">
+      <label class="sort-control">
+        <span>並び替え</span>
+        <select id="sort-select" class="select">
+          <option value="recent">新着順</option>
+          <option value="views">視聴数順</option>
+        </select>
+      </label>
+      <label class="toggle-unwatched">
+        <input id="unwatched-only" type="checkbox">
+        <span>未視聴のみ</span>
+      </label>
+    </div>
   </nav>
 
   <main class="container">

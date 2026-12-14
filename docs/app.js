@@ -6,6 +6,7 @@ const ALLOWED_THUMB_HOSTS = new Set([
 const state = {
   catalog: null,
   filter: 'all',
+  sortBy: 'recent',
   unwatchedOnly: false,
   watchedIds: loadWatchedIds(),
 };
@@ -205,6 +206,13 @@ function render() {
   const upcomingItems = items.filter((i) => i.streamState === 'upcoming');
   const missedItems = items.filter((i) => i.streamState === 'archive' || i.streamState === 'video');
 
+  if (state.sortBy === 'views') {
+    liveItems.sort((a, b) => (b.viewers ?? -1) - (a.viewers ?? -1));
+    missedItems.sort((a, b) => (b.views ?? -1) - (a.views ?? -1) || Date.parse(b.firstSeenAt || 0) - Date.parse(a.firstSeenAt || 0));
+  } else {
+    missedItems.sort((a, b) => Date.parse(b.firstSeenAt || 0) - Date.parse(a.firstSeenAt || 0) || (b.views ?? -1) - (a.views ?? -1));
+  }
+
   // 配信中
   const liveList = document.getElementById('live-list');
   document.getElementById('count-live').textContent = String(liveItems.length);
@@ -302,8 +310,19 @@ document.querySelectorAll('.chip').forEach((btn) => {
     document.querySelectorAll('.chip').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     state.filter = btn.dataset.filter || 'all';
+    // VCR STORY タブ切替時は視聴数順をデフォルト適用
+    if (state.filter === 'vcrstory') {
+      state.sortBy = 'views';
+      const sel = document.getElementById('sort-select');
+      if (sel) sel.value = 'views';
+    }
     render();
   });
+});
+
+document.getElementById('sort-select').addEventListener('change', (e) => {
+  state.sortBy = e.target.value === 'views' ? 'views' : 'recent';
+  render();
 });
 
 document.getElementById('unwatched-only').addEventListener('change', (e) => {

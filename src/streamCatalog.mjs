@@ -302,7 +302,9 @@ export function buildStreamCatalog({
       if (a.scheduledStartAt) return -1;
       if (b.scheduledStartAt) return 1;
     }
-    return Date.parse(b.firstSeenAt || 0) - Date.parse(a.firstSeenAt || 0);
+    const timeDiff = Date.parse(b.firstSeenAt || 0) - Date.parse(a.firstSeenAt || 0);
+    if (timeDiff !== 0) return timeDiff;
+    return (b.views ?? -1) - (a.views ?? -1);
   });
 
   const normalizedStatuses = {};
