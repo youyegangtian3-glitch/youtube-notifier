@@ -198,6 +198,8 @@ export function buildStreamCatalog({
         scheduledStartAt,
         timeText: String(raw.timeText || '').slice(0, 120),
         viewers: typeof raw.viewers === 'number' && Number.isFinite(raw.viewers) ? raw.viewers : null,
+        views: typeof raw.views === 'number' && Number.isFinite(raw.views) ? raw.views : null,
+        tabKey: typeof raw.tabKey === 'string' && raw.tabKey.trim() ? raw.tabKey.trim() : null,
         tags: [...new Set(tags)],
         sources: [sourceKind],
         firstSeenAt: nowIso,
@@ -214,6 +216,12 @@ export function buildStreamCatalog({
       }
       if (typeof raw.viewers === 'number' && (existing.viewers === null || raw.viewers > existing.viewers)) {
         existing.viewers = raw.viewers;
+      }
+      if (typeof raw.views === 'number' && (existing.views === null || raw.views > existing.views)) {
+        existing.views = raw.views;
+      }
+      if (!existing.tabKey && typeof raw.tabKey === 'string' && raw.tabKey.trim()) {
+        existing.tabKey = raw.tabKey.trim();
       }
       if (!existing.channelKey && raw.channelKey) existing.channelKey = raw.channelKey;
       if (!existing.thumbnail) existing.thumbnail = sanitizeThumbnailUrl(raw.thumbnail);

@@ -82,6 +82,11 @@ function jstDayLabel(iso) {
 
 function matchesFilter(item) {
   if (state.unwatchedOnly && state.watchedIds.has(item.videoId)) return false;
+  if (state.filter === 'vcrstory') {
+    return item.tabKey === 'vcrstory';
+  }
+  // 別タブ（VCR STORY）専用の大容量枠は他タブを埋めないよう分離する
+  if (item.tabKey === 'vcrstory') return false;
   if (state.filter === 'all') return true;
   if (state.filter === 'recommended') return Array.isArray(item.sources) && item.sources.includes('discovery');
   return Array.isArray(item.tags) && item.tags.includes(state.filter);
@@ -140,7 +145,8 @@ function buildCard(item, { showWatchedToggle = false } = {}) {
   meta.className = 'card-meta';
   const details = [item.channelName || 'YouTube'];
   if (typeof item.viewers === 'number') details.push(`約${item.viewers.toLocaleString()}人`);
-  if (item.timeText && item.streamState !== 'live') details.push(item.timeText);
+  if (typeof item.views === 'number') details.push(`${item.views.toLocaleString()}回視聴`);
+  if (item.timeText && item.streamState !== 'live' && typeof item.views !== 'number') details.push(item.timeText);
   if (item.observedAt) details.push(`確認 ${fmtJst(item.observedAt)}`);
   meta.textContent = details.join(' · ');
   body.append(meta);
@@ -189,7 +195,12 @@ function render() {
   const updatedEl = document.getElementById('updated-at');
   updatedEl.textContent = `最終巡回: ${fmtJst(data.generatedAt)} JST`;
 
-  const items = (Array.isArray(data.items) ? data.items : []).filter(matchesFilter);
+  const allItems = Array.isArray(data.items) ? data.items : [];
+  const vcrCount = allItems.filter((i) => i.tabKey === 'vcrstory').length;
+  const vcrChip = document.getElementById('chip-vcrstory');
+  if (vcrChip) vcrChip.textContent = `VCR STORY (${vcrCount})`;
+
+  const items = allItems.filter(matchesFilter);
   const liveItems = items.filter((i) => i.streamState === 'live');
   const upcomingItems = items.filter((i) => i.streamState === 'upcoming');
   const missedItems = items.filter((i) => i.streamState === 'archive' || i.streamState === 'video');

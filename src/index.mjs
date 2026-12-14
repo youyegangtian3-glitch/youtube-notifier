@@ -16,6 +16,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const CHANNELS_FILE = path.join(ROOT_DIR, 'channels.json');
 const SEEN_FILE = path.join(ROOT_DIR, 'seen_videos.json');
+const QUOTA_FILE = path.join(ROOT_DIR, 'discovery_quota.json');
 const CATALOG_FILE = path.join(ROOT_DIR, 'docs', 'data', 'streams.json');
 
 const USER_AGENT =
@@ -482,6 +483,155 @@ export async function discoverLiveStreams(config, { fetchFn = fetch } = {}) {
   return Array.from(matchedMap.values()).sort((a, b) => b.viewers - a.viewers);
 }
 
+export function getJstYmd(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  const pick = (t) => parts.find((p) => p.type === t)?.value || '';
+  return `${pick('year')}-${pick('month')}-${pick('day')}`;
+}
+
+export function isShortsRenderer(vr) {
+  if (!vr || typeof vr !== 'object') return false;
+  const navUrl = vr.navigationEndpoint?.commandMetadata?.webCommandMetadata?.url || '';
+  if (String(navUrl).includes('/shorts/')) return true;
+  if (vr.navigationEndpoint?.reelWatchEndpoint) return true;
+  const overlays = vr.thumbnailOverlays || [];
+  if (
+    overlays.some(
+      (o) =>
+        o?.thumbnailOverlayTimeStatusRenderer?.style === 'SHORTS' ||
+        /SHORTS/i.test(String(o?.thumbnailOverlayTimeStatusRenderer?.text?.simpleText || '')),
+    )
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * 指定クエリの人気横動画（通常動画のみ・Shorts/ライブ除外・視聴数閾値以上）を検索検知する
+ */
+export async function discoverPopularVideos(
+  config,
+  { fetchFn = fetch, verifyNotShortsFn = verifyNotShorts, maxCandidates = 50 } = {},
+) {
+  const query = encodeURIComponent(config.query || 'VCR STORY');
+  // 今週の動画・視聴回数順（sp=CAMSBAgDEAE%3D）を優先し、取りこぼし防止に通常動画検索も併用可能
+  const url = `https://www.youtube.com/results?search_query=${query}&sp=CAMSBAgDEAE%253D`;
+  const minViews = Number(config.minViews || 10000);
+  const limit = Math.max(1, Math.min(100, Number(maxCandidates || 50)));
+
+  console.log(
+    `[DISCOVERY-VIDEO] 人気横動画を検索中: "${config.query}" (最低視聴数: ${minViews.toLocaleString()}回 / 上限: ${limit}件)`,
+  );
+
+  const res = await fetchWithRetry(
+    url,
+    {
+      headers: {
+        'User-Agent': USER_AGENT,
+        'Accept-Language': 'ja,en-US;q=0.9,en;q=0.8',
+      },
+    },
+    { fetchFn },
+  );
+
+  if (!res.ok) {
+    console.warn(`[WARN] 横動画検索失敗: ${res.status}`);
+    return [];
+  }
+
+  const html = await res.text();
+  const data = extractYtInitialData(html);
+  if (!data) return [];
+
+  const videoRenderers = [];
+  function search(node) {
+    if (!node || typeof node !== 'object') return;
+    if (node.videoRenderer) {
+      videoRenderers.push(node.videoRenderer);
+    }
+    for (const v of Object.values(node)) {
+      search(v);
+    }
+  }
+  search(data);
+
+  const candidates = [];
+  const seenLocal = new Set();
+  const includeKeywords = Array.isArray(config.includeKeywords) ? config.includeKeywords : [];
+  const excludeKeywords = Array.isArray(config.excludeKeywords) ? config.excludeKeywords : [];
+
+  for (const vr of videoRenderers) {
+    const videoId = vr.videoId;
+    if (!videoId || seenLocal.has(videoId)) continue;
+    seenLocal.add(videoId);
+
+    // ライブ中・待機枠・Shorts は事前除外
+    if (isActiveLiveRenderer(vr) || vr.upcomingEventData || isShortsRenderer(vr)) continue;
+
+    const title = vr.title?.runs?.[0]?.text || vr.title?.simpleText || '';
+    const kwCheck = shouldIncludeByKeywords(title, { includeKeywords, excludeKeywords });
+    if (!kwCheck.allowed) continue;
+
+    const viewCountRaw =
+      vr.viewCountText?.runs?.map((r) => r.text).join('') || vr.viewCountText?.simpleText || '';
+    if (/視聴中|watching|待機|予定|waiting|upcoming/i.test(viewCountRaw)) continue;
+    const views = parseViewerCount(viewCountRaw);
+    if (views < minViews) continue;
+
+    const publishedText = vr.publishedTimeText?.simpleText || '';
+    const channelName = vr.ownerText?.runs?.[0]?.text || 'YouTube Channel';
+    const navUrl =
+      vr.ownerText?.runs?.[0]?.navigationEndpoint?.commandMetadata?.webCommandMetadata?.url;
+    const channelUrl = navUrl ? `https://www.youtube.com${navUrl}` : undefined;
+    const thumbnail = vr.thumbnail?.thumbnails?.slice(-1)[0]?.url;
+
+    candidates.push({
+      videoId,
+      title,
+      channelName,
+      channelUrl,
+      url: `https://www.youtube.com/watch?v=${videoId}`,
+      thumbnail,
+      views,
+      streamState: 'video',
+      scheduledStartAt: null,
+      timeText: `👁️ ${views.toLocaleString()} 回視聴${publishedText ? ` · ${publishedText}` : ''}`,
+      type: '人気横動画',
+    });
+  }
+
+  candidates.sort((a, b) => b.views - a.views);
+
+  // Shorts 除外の最終確認（HEADチェック）
+  const verified = [];
+  for (const item of candidates) {
+    if (verified.length >= limit) break;
+    const isNormal = await verifyNotShortsFn(item.videoId, { fetchFn });
+    if (!isNormal) continue;
+    verified.push(item);
+  }
+
+  return verified;
+}
+
+export function applyDailyDiscoveryCap(items, { quotaMap = {}, key, ymd, maxPerDay = 50 }) {
+  const cap = Math.max(1, Number(maxPerDay || 50));
+  const used = Number(quotaMap?.[key]?.[ymd] || 0);
+  const remaining = Math.max(0, cap - used);
+  const selected = items.slice(0, remaining);
+  return {
+    selected,
+    remainingBefore: remaining,
+    nextCount: used + selected.length,
+  };
+}
+
 /**
  * Shorts動画の除外確認（軽量HEAD + redirect:manual 優先、非対応時のみGETフォールバック）
  */
@@ -631,6 +781,18 @@ export async function main() {
     seenVideos = [];
   }
 
+  let quotaMap = {};
+  try {
+    const quotaRaw = await fs.readFile(QUOTA_FILE, 'utf-8');
+    const parsedQuota = JSON.parse(quotaRaw);
+    if (parsedQuota && typeof parsedQuota === 'object' && !Array.isArray(parsedQuota)) {
+      quotaMap = parsedQuota;
+    }
+  } catch {
+    quotaMap = {};
+  }
+  const todayYmd = getJstYmd(new Date());
+
   const isInitialRun = seenVideos.length === 0;
   if (isInitialRun) {
     console.log(
@@ -723,54 +885,83 @@ export async function main() {
     };
   }
 
-  // 2. 人気ライブ配信ディスカバリー（複数クエリ対応）
+  // 2. ディスカバリー巡回（ライブ配信 / 人気横動画の両対応・日次上限キャップ付き）
   for (const disc of discoveryConfigs) {
     if (!disc || !disc.enabled) continue;
-    const discKey = `__discovery__:${disc.query || disc.name || 'default'}`;
+    const mode = disc.mode === 'video' ? 'video' : 'live';
+    const discKey = `__discovery__:${disc.tabKey || disc.query || disc.name || 'default'}`;
     const discExclude = Array.isArray(disc.excludeKeywords) ? disc.excludeKeywords : [];
     const discInclude = Array.isArray(disc.includeKeywords) ? disc.includeKeywords : [];
+    const maxPerDay = Number(disc.maxPerDay || 50);
+
     try {
-      const lives = await discoverLiveStreams(disc);
-      console.log(`  └─ 条件合致の人気配信 (${disc.name || disc.query}): ${lives.length} 件`);
+      const discovered =
+        mode === 'video'
+          ? await discoverPopularVideos(disc, { maxCandidates: maxPerDay })
+          : await discoverLiveStreams(disc);
+      console.log(`  └─ 条件合致 (${disc.name || disc.query}): ${discovered.length} 件`);
       channelStatuses[discKey] = {
-        name: disc.name || disc.query || '注目配信検知',
+        name: disc.name || disc.query || '注目検知',
         status: 'ok',
       };
 
-      const matchedForBatch = [];
-      for (const live of lives) {
-        const kwCheck = shouldIncludeByKeywords(live.title, {
+      const filtered = [];
+      for (const item of discovered) {
+        const kwCheck = shouldIncludeByKeywords(item.title, {
           includeKeywords: discInclude,
           excludeKeywords: discExclude,
         });
         if (!kwCheck.allowed) continue;
+        filtered.push(item);
+      }
 
+      // カタログには最大 maxPerDay 件まで反映
+      for (const item of filtered.slice(0, maxPerDay)) {
         catalogItems.push({
-          ...live,
+          ...item,
           channelKey: discKey,
           sourceKind: 'discovery',
-          tags: resolveItemTags({ name: disc.query || '' }, live.title, 'discovery'),
+          tabKey: disc.tabKey || null,
+          tags: resolveItemTags({ name: disc.query || '' }, item.title, 'discovery'),
         });
+      }
 
-        if (seenSet.has(live.videoId) || queuedIds.has(live.videoId)) continue;
+      const unseenCandidates = filtered.filter(
+        (item) => !seenSet.has(item.videoId) && !queuedIds.has(item.videoId),
+      );
+      const { selected: capped, remainingBefore } = applyDailyDiscoveryCap(unseenCandidates, {
+        quotaMap,
+        key: discKey,
+        ymd: todayYmd,
+        maxPerDay,
+      });
 
+      if (unseenCandidates.length > capped.length) {
+        console.log(
+          `  └─ [CAP] 本日の上限（残り ${remainingBefore} / ${maxPerDay} 件）により ${capped.length} 件に制限`,
+        );
+      }
+
+      const matchedForBatch = [];
+      for (const item of capped) {
         if (isInitialRun) {
-          seenSet.add(live.videoId);
+          seenSet.add(item.videoId);
           registeredCount++;
           continue;
         }
-
-        console.log(`  └─ [MATCH-LIVE] 注目配信検出: [${live.channelName}] ${live.title}`);
-        matchedForBatch.push(live);
-        queuedIds.add(live.videoId);
+        console.log(
+          `  └─ [MATCH-${mode.toUpperCase()}] 検出: [${item.channelName}] ${item.title}`,
+        );
+        matchedForBatch.push(item);
+        queuedIds.add(item.videoId);
       }
 
       if (matchedForBatch.length > 0) {
-        discoveryBatches.push({ config: disc, videos: matchedForBatch });
+        discoveryBatches.push({ config: disc, key: discKey, videos: matchedForBatch });
       }
     } catch (err) {
       channelStatuses[discKey] = {
-        name: disc.name || disc.query || '注目配信検知',
+        name: disc.name || disc.query || '注目検知',
         status: 'fetch_error',
       };
       console.error(`[ERROR] ディスカバリー巡回失敗 (${disc.name || disc.query}):`, err.message);
@@ -812,6 +1003,9 @@ export async function main() {
         isDryRun,
       });
       for (const id of sentIds) seenSet.add(id);
+      if (sentIds.length > 0 && batch.key) {
+        quotaMap[batch.key] = { [todayYmd]: Number(quotaMap?.[batch.key]?.[todayYmd] || 0) + sentIds.length };
+      }
       totalSendFailures += failedCount;
     }
 
@@ -820,10 +1014,11 @@ export async function main() {
     }
   }
 
-  // 4. seen_videos.json の保存（送信成功分・フィルタ除外分のみ確定反映）
+  // 4. seen_videos.json・日次クォータの保存（送信成功分・フィルタ除外分のみ確定反映）
   const updatedSeen = Array.from(seenSet).slice(-MAX_SEEN_IDS);
   if (!isDryRun) {
     await fs.writeFile(SEEN_FILE, JSON.stringify(updatedSeen, null, 2) + '\n', 'utf-8');
+    await writeJsonAtomic(QUOTA_FILE, quotaMap);
     console.log(`[INFO] seen_videos.json を更新しました（既読総数: ${updatedSeen.length}）`);
   }
 

@@ -15,7 +15,82 @@ import {
   writeJsonAtomic,
 } from '../src/streamCatalog.mjs';
 import { createDashboardServer } from '../src/serve.mjs';
-import { normalizeConfig, shouldIncludeByKeywords } from '../src/index.mjs';
+import {
+  applyDailyDiscoveryCap,
+  discoverPopularVideos,
+  normalizeConfig,
+  shouldIncludeByKeywords,
+} from '../src/index.mjs';
+
+test('discoverPopularVideos keeps only horizontal videos >= 10,000 views and excludes live/shorts', async () => {
+  const mockData = {
+    contents: [
+      {
+        videoRenderer: {
+          videoId: 'VID_OK_0001',
+          title: { simpleText: '【VCR STORY】神回まとめ' },
+          ownerText: { runs: [{ text: 'Creator1' }] },
+          viewCountText: { simpleText: '2.5万 回視聴' },
+          publishedTimeText: { simpleText: '1 日前' },
+        },
+      },
+      {
+        videoRenderer: {
+          videoId: 'VID_LOW_002',
+          title: { simpleText: '【VCR STORY】再生数少なめ' },
+          ownerText: { runs: [{ text: 'Creator2' }] },
+          viewCountText: { simpleText: '9,999 回視聴' },
+        },
+      },
+      {
+        videoRenderer: {
+          videoId: 'VID_LIVE_03',
+          title: { simpleText: '【VCR STORY】生配信中' },
+          ownerText: { runs: [{ text: 'Creator3' }] },
+          viewCountText: { runs: [{ text: '1.2万人 が視聴中' }] },
+        },
+      },
+      {
+        videoRenderer: {
+          videoId: 'VID_SHRT_04',
+          title: { simpleText: '【VCR STORY】ショート動画' },
+          ownerText: { runs: [{ text: 'Creator4' }] },
+          viewCountText: { simpleText: '5万 回視聴' },
+          navigationEndpoint: { commandMetadata: { webCommandMetadata: { url: '/shorts/VID_SHRT_04' } } },
+        },
+      },
+    ],
+  };
+
+  const fakeHtml = `<html><script>var ytInitialData = ${JSON.stringify(mockData)};</script></html>`;
+  const results = await discoverPopularVideos(
+    { query: 'VCR STORY', minViews: 10000, includeKeywords: ['VCR STORY'] },
+    {
+      fetchFn: async () => ({ ok: true, status: 200, text: async () => fakeHtml }),
+      verifyNotShortsFn: async () => true,
+    },
+  );
+  assert.equal(results.length, 1);
+  assert.equal(results[0].videoId, 'VID_OK_0001');
+  assert.equal(results[0].views, 25000);
+  assert.equal(results[0].streamState, 'video');
+});
+
+test('applyDailyDiscoveryCap enforces max 50 per JST day', () => {
+  const items = Array.from({ length: 60 }, (_, i) => ({ videoId: `id-${i}` }));
+  const r1 = applyDailyDiscoveryCap(items, { quotaMap: {}, key: 'vcr', ymd: '2026-12-14', maxPerDay: 50 });
+  assert.equal(r1.selected.length, 50);
+  assert.equal(r1.nextCount, 50);
+
+  const r2 = applyDailyDiscoveryCap(items, {
+    quotaMap: { vcr: { '2026-12-14': 45 } },
+    key: 'vcr',
+    ymd: '2026-12-14',
+    maxPerDay: 50,
+  });
+  assert.equal(r2.selected.length, 5);
+  assert.equal(r2.nextCount, 50);
+});
 
 test('shouldIncludeByKeywords excludes Clash Royale and matches VCR STORY variants', () => {
   assert.deepEqual(
