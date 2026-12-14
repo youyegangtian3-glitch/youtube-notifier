@@ -252,7 +252,8 @@ export function buildStreamCatalog({
   for (const [id, prev] of prevById.entries()) {
     if (merged.has(id)) continue;
     const firstSeenMs = Date.parse(prev.firstSeenAt || prev.observedAt || '');
-    if (!Number.isFinite(firstSeenMs) || nowMs - firstSeenMs > RETENTION_MS) {
+    const retentionMs = prev.tabKey === 'vcrstory' ? 24 * 60 * 60 * 1000 : RETENTION_MS;
+    if (!Number.isFinite(firstSeenMs) || nowMs - firstSeenMs > retentionMs) {
       continue;
     }
 

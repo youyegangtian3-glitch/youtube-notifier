@@ -522,6 +522,36 @@ export function isStreamArchiveRenderer(vr) {
 }
 
 /**
+ * 公開時刻テキストが指定時間（例: 24時間）以内かを日英両ロケールで判定する
+ */
+export function isWithinMaxAgeHours(timeText, maxAgeHours) {
+  if (!maxAgeHours || maxAgeHours <= 0) return true;
+  if (!timeText) return false;
+  const text = String(timeText).trim();
+
+  if (/秒前|分前|\bseconds?\s+ago\b|\bminutes?\s+ago\b/i.test(text)) {
+    return true;
+  }
+  const jaHour = text.match(/(\d+)\s*時間前/);
+  if (jaHour) {
+    return parseInt(jaHour[1], 10) <= maxAgeHours;
+  }
+  const enHour = text.match(/\b(\d+)\s*hours?\s+ago\b/i);
+  if (enHour) {
+    return parseInt(enHour[1], 10) <= maxAgeHours;
+  }
+  const jaDay = text.match(/(\d+)\s*日前/);
+  if (jaDay) {
+    return parseInt(jaDay[1], 10) * 24 <= maxAgeHours;
+  }
+  const enDay = text.match(/\b(\d+)\s*days?\s+ago\b/i);
+  if (enDay) {
+    return parseInt(enDay[1], 10) * 24 <= maxAgeHours;
+  }
+  return false;
+}
+
+/**
  * 指定クエリ群の人気横動画（通常動画のみ・Shorts/ライブ/任意でアーカイブ除外・視聴数閾値以上）を検索検知する
  */
 export async function discoverPopularVideos(
@@ -533,9 +563,12 @@ export async function discoverPopularVideos(
     : [config.query || 'VCR STORY'];
   const sortParams = Array.isArray(config.sortParams) && config.sortParams.length > 0
     ? config.sortParams
-    : ['CAMSBAgDEAE%253D', 'EgIIAw%253D%253D']; // 今週・視聴回数順 ＋ 今週・関連度順
+    : config.maxAgeHours && Number(config.maxAgeHours) <= 24
+      ? ['CAMSBAgCEAE%253D', 'EgQIAhAB', 'CAISBAgCEAE%253D'] // 今日(24h)・視聴回数順 / 関連度順 / 新着順
+      : ['CAMSBAgDEAE%253D', 'EgIIAw%253D%253D']; // 今週・視聴回数順 / 関連度順
   const minViews = Number(config.minViews || 10000);
-  const limit = Math.max(1, Math.min(100, Number(maxCandidates || 50)));
+  const maxAgeHours = Number(config.maxAgeHours || 0);
+  const limit = Math.max(1, Math.min(200, Number(maxCandidates || 50)));
 
   console.log(
     `[DISCOVERY-VIDEO] 人気横動画を検索中: ${queries.map((q) => `"${q}"`).join(', ')} (最低視聴数: ${minViews.toLocaleString()}回 / 上限: ${limit}件)`,
@@ -605,6 +638,7 @@ export async function discoverPopularVideos(
     if (views < minViews) continue;
 
     const publishedText = vr.publishedTimeText?.simpleText || '';
+    if (maxAgeHours > 0 && !isWithinMaxAgeHours(publishedText, maxAgeHours)) continue;
     const channelName = vr.ownerText?.runs?.[0]?.text || 'YouTube Channel';
     const navUrl =
       vr.ownerText?.runs?.[0]?.navigationEndpoint?.commandMetadata?.webCommandMetadata?.url;

@@ -18,9 +18,20 @@ import { createDashboardServer } from '../src/serve.mjs';
 import {
   applyDailyDiscoveryCap,
   discoverPopularVideos,
+  isWithinMaxAgeHours,
   normalizeConfig,
   shouldIncludeByKeywords,
 } from '../src/index.mjs';
+
+test('isWithinMaxAgeHours enforces 24h cutoff in JA and EN', () => {
+  assert.equal(isWithinMaxAgeHours('30 分前', 24), true);
+  assert.equal(isWithinMaxAgeHours('23 時間前', 24), true);
+  assert.equal(isWithinMaxAgeHours('1 日前', 24), true);
+  assert.equal(isWithinMaxAgeHours('2 日前', 24), false);
+  assert.equal(isWithinMaxAgeHours('12 hours ago', 24), true);
+  assert.equal(isWithinMaxAgeHours('2 days ago', 24), false);
+  assert.equal(isWithinMaxAgeHours('', 24), false);
+});
 
 test('discoverPopularVideos keeps only horizontal videos >= 10,000 views and excludes live/shorts', async () => {
   const mockData = {
