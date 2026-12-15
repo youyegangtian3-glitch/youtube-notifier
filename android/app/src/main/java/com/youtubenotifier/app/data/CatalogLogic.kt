@@ -38,6 +38,65 @@ object CatalogLogic {
         "yt3.ggpht.com",
     )
 
+    private val jaAgeRegex = Regex("(\\d+)\\s*(秒|分|時間|日|週間|か月|ヶ月|年)前")
+    private val enAgeRegex = Regex("(\\d+)\\s*(second|minute|hour|day|week|month|year)s?\\s+ago", RegexOption.IGNORE_CASE)
+
+    fun extractRelativeAge(timeText: String?): String? {
+        if (timeText.isNullOrBlank()) return null
+        jaAgeRegex.find(timeText)?.let { return it.value }
+        enAgeRegex.find(timeText)?.let { return it.value }
+        return null
+    }
+
+    /**
+     * timeText（「7 時間前」「2 日前」等）と observedAt から推定投稿時刻（epoch millis）を算出する。
+     * 同一巡回で発見された動画同士でも「新着順」で正しく並び替えられるようにするため。
+     */
+    fun estimatedPublishedAtMillis(item: StreamItem): Long {
+        val baseMs = parseInstantOrNull(item.observedAt)?.toEpochMilli()
+            ?: parseInstantOrNull(item.firstSeenAt)?.toEpochMilli()
+            ?: 0L
+        val raw = item.timeText.orEmpty()
+        val ageMs = parseAgeMillis(raw)
+        return if (ageMs != null && baseMs > 0L) {
+            baseMs - ageMs
+        } else {
+            baseMs
+        }
+    }
+
+    private fun parseAgeMillis(text: String): Long? {
+        jaAgeRegex.find(text)?.let { m ->
+            val n = m.groupValues[1].toLongOrNull() ?: return null
+            val unitMs = when (m.groupValues[2]) {
+                "秒" -> 1_000L
+                "分" -> 60_000L
+                "時間" -> 3_600_000L
+                "日" -> 86_400_000L
+                "週間" -> 7 * 86_400_000L
+                "か月", "ヶ月" -> 30 * 86_400_000L
+                "年" -> 365 * 86_400_000L
+                else -> return null
+            }
+            return n * unitMs
+        }
+        enAgeRegex.find(text)?.let { m ->
+            val n = m.groupValues[1].toLongOrNull() ?: return null
+            val unitMs = when (m.groupValues[2].lowercase(Locale.ROOT)) {
+                "second" -> 1_000L
+                "minute" -> 60_000L
+                "hour" -> 3_600_000L
+                "day" -> 86_400_000L
+                "week" -> 7 * 86_400_000L
+                "month" -> 30 * 86_400_000L
+                "year" -> 365 * 86_400_000L
+                else -> return null
+            }
+            return n * unitMs
+        }
+        return null
+    }
+
     fun safeWatchUrl(raw: String?): String? {
         if (raw.isNullOrBlank()) return null
         return try {
@@ -183,11 +242,11 @@ object CatalogLogic {
         val missed = if (sortOrder == SortOrder.VIEWS) {
             missedRaw.sortedWith(
                 compareByDescending<StreamItem> { it.views ?: -1L }
-                    .thenByDescending { parseInstantOrNull(it.firstSeenAt)?.toEpochMilli() ?: 0L }
+                    .thenByDescending { estimatedPublishedAtMillis(it) }
             )
         } else {
             missedRaw.sortedWith(
-                compareByDescending<StreamItem> { parseInstantOrNull(it.firstSeenAt)?.toEpochMilli() ?: 0L }
+                compareByDescending<StreamItem> { estimatedPublishedAtMillis(it) }
                     .thenByDescending { it.views ?: -1L }
             )
         }

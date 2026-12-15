@@ -143,4 +143,53 @@ class CatalogLogicTest {
             CatalogLogic.thumbnailCandidates(item),
         )
     }
+
+    @Test
+    fun recentSortUsesRelativeAgeEvenWhenFirstSeenAtMatches() {
+        val sameSeen = "2026-12-14T12:36:46.060Z"
+        val catalog = StreamCatalog(
+            items = listOf(
+                StreamItem(
+                    videoId = "oldHighView",
+                    title = "古いけど高再生",
+                    streamState = "video",
+                    views = 400_000,
+                    timeText = "👁️ 400,000 回視聴 · 18 時間前",
+                    tabKey = "vcrstory",
+                    firstSeenAt = sameSeen,
+                    observedAt = sameSeen,
+                ),
+                StreamItem(
+                    videoId = "newLowView1",
+                    title = "新しい切り抜き",
+                    streamState = "video",
+                    views = 25_000,
+                    timeText = "👁️ 25,000 回視聴 · 2 時間前",
+                    tabKey = "vcrstory",
+                    firstSeenAt = sameSeen,
+                    observedAt = sameSeen,
+                ),
+            ),
+        )
+
+        val byRecent = CatalogLogic.buildSections(
+            catalog = catalog,
+            filter = CategoryFilter.VCR_STORY,
+            sortOrder = SortOrder.RECENT,
+            unwatchedOnly = false,
+            watchedIds = emptySet(),
+            searchQuery = "",
+        )
+        assertEquals(listOf("newLowView1", "oldHighView"), byRecent.missed.map { it.videoId })
+
+        val byViews = CatalogLogic.buildSections(
+            catalog = catalog,
+            filter = CategoryFilter.VCR_STORY,
+            sortOrder = SortOrder.VIEWS,
+            unwatchedOnly = false,
+            watchedIds = emptySet(),
+            searchQuery = "",
+        )
+        assertEquals(listOf("oldHighView", "newLowView1"), byViews.missed.map { it.videoId })
+    }
 }

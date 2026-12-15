@@ -64,9 +64,13 @@ class CatalogRepository(
                     .build()
             }
             SourceMode.DIRECT_URL -> {
+                val base = config.directUrl.trim()
+                val sep = if ('?' in base) '&' else '?'
+                val bustedUrl = "$base${sep}_=${System.currentTimeMillis()}"
                 builder
-                    .url(config.directUrl.trim())
+                    .url(bustedUrl)
                     .header("Accept", "application/json")
+                    .header("Cache-Control", "no-cache")
                     .build()
             }
         }

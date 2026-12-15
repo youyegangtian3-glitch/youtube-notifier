@@ -38,6 +38,7 @@ data class BoardUiState(
     val sourceConfig: SourceConfig = SourceConfig(),
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
+    val statusMessage: String? = null,
 )
 
 class BoardViewModel(application: Application) : AndroidViewModel(application) {
@@ -133,7 +134,11 @@ class BoardViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun refresh() {
+    fun clearStatusMessage() {
+        _uiState.update { it.copy(statusMessage = null) }
+    }
+
+    fun refresh(userInitiated: Boolean = false) {
         val config = _uiState.value.sourceConfig
         if (!config.isConfigured()) {
             _uiState.update {
@@ -152,11 +157,17 @@ class BoardViewModel(application: Application) : AndroidViewModel(application) {
             }.onSuccess { (catalog, rawJson) ->
                 prefs.saveCachedCatalog(rawJson)
                 StreamBoardWidgetProvider.requestUpdate(getApplication())
+                val updatedLabel = CatalogLogic.formatJstDateTime(catalog.generatedAt)
                 updateStateAndRebuild {
                     it.copy(
                         catalog = catalog,
                         isLoading = false,
                         errorMessage = null,
+                        statusMessage = if (userInitiated) {
+                            "最新データを確認しました（巡回: $updatedLabel / ${catalog.items.size}件）"
+                        } else {
+                            null
+                        },
                     )
                 }
             }.onFailure { err ->

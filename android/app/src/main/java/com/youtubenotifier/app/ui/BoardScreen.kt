@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -44,6 +45,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -51,6 +53,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -58,6 +62,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -94,6 +99,20 @@ fun BoardScreen(viewModel: BoardViewModel) {
     var showSearch by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
     var showStatusDialog by remember { mutableStateOf(false) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val listState = rememberLazyListState()
+
+    LaunchedEffect(state.statusMessage) {
+        val msg = state.statusMessage
+        if (!msg.isNullOrBlank()) {
+            snackbarHostState.showSnackbar(msg)
+            viewModel.clearStatusMessage()
+        }
+    }
+
+    LaunchedEffect(state.filter, state.sortOrder) {
+        listState.scrollToItem(0)
+    }
 
     val openYouTube: (StreamItem) -> Unit = { item ->
         val safeUrl = CatalogLogic.safeWatchUrl(item.url)
@@ -104,6 +123,7 @@ fun BoardScreen(viewModel: BoardViewModel) {
     }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = {
@@ -136,7 +156,7 @@ fun BoardScreen(viewModel: BoardViewModel) {
                     IconButton(onClick = { showStatusDialog = true }) {
                         Icon(Icons.Default.Info, contentDescription = "巡回状況")
                     }
-                    IconButton(onClick = { viewModel.refresh() }) {
+                    IconButton(onClick = { viewModel.refresh(userInitiated = true) }) {
                         Icon(Icons.Default.Refresh, contentDescription = "再読込")
                     }
                     IconButton(onClick = { showSettings = true }) {
@@ -244,17 +264,22 @@ fun BoardScreen(viewModel: BoardViewModel) {
                 )
             }
 
-            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
+            if (state.isLoading) {
+                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            } else {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
+            }
 
             PullToRefreshBox(
                 isRefreshing = state.isLoading,
-                onRefresh = { viewModel.refresh() },
+                onRefresh = { viewModel.refresh(userInitiated = true) },
                 modifier = Modifier.fillMaxSize(),
             ) {
                 val isVcrTab = state.filter == CategoryFilter.VCR_STORY
                 val sections = state.sections
 
                 LazyColumn(
+                    state = listState,
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -578,11 +603,14 @@ private fun StreamCard(
                     overflow = TextOverflow.Ellipsis,
                 )
 
+                val relAge = remember(item.timeText) { CatalogLogic.extractRelativeAge(item.timeText) }
                 val metaParts = buildList {
                     add(item.channelName)
                     item.viewers?.let { add("約${nf.format(it)}人") }
                     item.views?.let { add("${nf.format(it)}回視聴") }
-                    if (!item.timeText.isNullOrBlank() && item.streamState != "live" && item.views == null) {
+                    if (relAge != null) {
+                        add(relAge)
+                    } else if (!item.timeText.isNullOrBlank() && item.streamState != "live" && item.views == null) {
                         add(item.timeText)
                     }
                     item.observedAt?.let { add("確認 ${CatalogLogic.formatJstDateTime(it)}") }
