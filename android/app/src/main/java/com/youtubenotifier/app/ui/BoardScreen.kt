@@ -31,7 +31,9 @@ import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
@@ -193,13 +195,14 @@ fun BoardScreen(viewModel: BoardViewModel) {
                 }
             }
 
-            // 並び替え & 未視聴のみ
+            // 並び替え & 未視聴・お気に入りフィルタ
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
                     .padding(horizontal = 12.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 SingleChoiceSegmentedButtonRow {
                     SortOrder.entries.forEachIndexed { index, order ->
@@ -224,6 +227,20 @@ fun BoardScreen(viewModel: BoardViewModel) {
                     selected = state.unwatchedOnly,
                     onClick = { viewModel.toggleUnwatchedOnly() },
                     label = { Text("未視聴のみ") },
+                )
+
+                FilterChip(
+                    selected = state.favoritesOnly,
+                    onClick = { viewModel.toggleFavoritesOnly() },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = if (state.favoritesOnly) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp),
+                            tint = if (state.favoritesOnly) Color(0xFFF59E0B) else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    },
+                    label = { Text("お気に入り (${state.favoriteIds.size})") },
                 )
             }
 
@@ -279,9 +296,11 @@ fun BoardScreen(viewModel: BoardViewModel) {
                                 StreamCard(
                                     item = item,
                                     isWatched = item.videoId in state.watchedIds,
+                                    isFavorite = item.videoId in state.favoriteIds,
                                     showWatchedToggle = false,
                                     onOpen = { openYouTube(item) },
                                     onToggleWatched = { viewModel.toggleWatched(item.videoId) },
+                                    onToggleFavorite = { viewModel.toggleFavorite(item.videoId) },
                                 )
                             }
                         }
@@ -311,9 +330,11 @@ fun BoardScreen(viewModel: BoardViewModel) {
                                     StreamCard(
                                         item = item,
                                         isWatched = item.videoId in state.watchedIds,
+                                        isFavorite = item.videoId in state.favoriteIds,
                                         showWatchedToggle = false,
                                         onOpen = { openYouTube(item) },
                                         onToggleWatched = { viewModel.toggleWatched(item.videoId) },
+                                        onToggleFavorite = { viewModel.toggleFavorite(item.videoId) },
                                     )
                                 }
                             }
@@ -331,9 +352,11 @@ fun BoardScreen(viewModel: BoardViewModel) {
                                 StreamCard(
                                     item = item,
                                     isWatched = item.videoId in state.watchedIds,
+                                    isFavorite = item.videoId in state.favoriteIds,
                                     showWatchedToggle = false,
                                     onOpen = { openYouTube(item) },
                                     onToggleWatched = { viewModel.toggleWatched(item.videoId) },
+                                    onToggleFavorite = { viewModel.toggleFavorite(item.videoId) },
                                 )
                             }
                         }
@@ -355,9 +378,11 @@ fun BoardScreen(viewModel: BoardViewModel) {
                             StreamCard(
                                 item = item,
                                 isWatched = item.videoId in state.watchedIds,
+                                isFavorite = item.videoId in state.favoriteIds,
                                 showWatchedToggle = true,
                                 onOpen = { openYouTube(item) },
                                 onToggleWatched = { viewModel.toggleWatched(item.videoId) },
+                                onToggleFavorite = { viewModel.toggleFavorite(item.videoId) },
                             )
                         }
                     }
@@ -459,9 +484,11 @@ private fun EmptyHint(message: String) {
 private fun StreamCard(
     item: StreamItem,
     isWatched: Boolean,
+    isFavorite: Boolean,
     showWatchedToggle: Boolean,
     onOpen: () -> Unit,
     onToggleWatched: () -> Unit,
+    onToggleFavorite: () -> Unit,
 ) {
     val nf = remember { NumberFormat.getNumberInstance(Locale.JAPAN) }
     val thumbUrl = remember(item.thumbnail) { CatalogLogic.safeThumbUrl(item.thumbnail) }
@@ -589,6 +616,14 @@ private fun StreamCard(
                                 style = MaterialTheme.typography.labelMedium,
                             )
                         }
+                    }
+                    Spacer(modifier = Modifier.weight(1f))
+                    IconButton(onClick = onToggleFavorite) {
+                        Icon(
+                            imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                            contentDescription = if (isFavorite) "お気に入り解除" else "お気に入りに追加",
+                            tint = if (isFavorite) Color(0xFFF59E0B) else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }

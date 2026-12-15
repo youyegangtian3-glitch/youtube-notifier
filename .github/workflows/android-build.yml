@@ -28,8 +28,20 @@ jobs:
         with:
           gradle-version: 8.10.2
 
+      - name: Decode fixed signing keystore (if configured)
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "${RUNNER_TEMP}/streamboard.p12"
+          echo "ANDROID_KEYSTORE_PATH=${RUNNER_TEMP}/streamboard.p12" >> "$GITHUB_ENV"
+
       - name: Run unit tests & build Debug APK
         working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: gradle testDebugUnitTest assembleDebug --no-daemon
 
       - name: Upload APK artifact

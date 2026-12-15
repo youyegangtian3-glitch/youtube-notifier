@@ -11,6 +11,7 @@ import com.youtubenotifier.app.data.CategoryFilter
 import com.youtubenotifier.app.data.SortOrder
 import com.youtubenotifier.app.data.SourceConfig
 import com.youtubenotifier.app.data.StreamCatalog
+import com.youtubenotifier.app.widget.StreamBoardWidgetProvider
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -30,8 +31,10 @@ data class BoardUiState(
     val filter: CategoryFilter = CategoryFilter.ALL,
     val sortOrder: SortOrder = SortOrder.RECENT,
     val unwatchedOnly: Boolean = false,
+    val favoritesOnly: Boolean = false,
     val searchQuery: String = "",
     val watchedIds: Set<String> = emptySet(),
+    val favoriteIds: Set<String> = emptySet(),
     val sourceConfig: SourceConfig = SourceConfig(),
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
@@ -58,6 +61,12 @@ class BoardViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             prefs.watchedIdsFlow.collect { ids ->
                 updateStateAndRebuild { it.copy(watchedIds = ids.toSet()) }
+            }
+        }
+
+        viewModelScope.launch {
+            prefs.favoriteIdsFlow.collect { ids ->
+                updateStateAndRebuild { it.copy(favoriteIds = ids.toSet()) }
             }
         }
 
@@ -94,6 +103,10 @@ class BoardViewModel(application: Application) : AndroidViewModel(application) {
         updateStateAndRebuild { it.copy(unwatchedOnly = !it.unwatchedOnly) }
     }
 
+    fun toggleFavoritesOnly() {
+        updateStateAndRebuild { it.copy(favoritesOnly = !it.favoritesOnly) }
+    }
+
     fun updateSearchQuery(query: String) {
         updateStateAndRebuild { it.copy(searchQuery = query) }
     }
@@ -101,6 +114,12 @@ class BoardViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleWatched(videoId: String) {
         viewModelScope.launch {
             prefs.toggleWatched(videoId)
+        }
+    }
+
+    fun toggleFavorite(videoId: String) {
+        viewModelScope.launch {
+            prefs.toggleFavorite(videoId)
         }
     }
 
@@ -132,6 +151,7 @@ class BoardViewModel(application: Application) : AndroidViewModel(application) {
                 repository.fetchCatalog(config)
             }.onSuccess { (catalog, rawJson) ->
                 prefs.saveCachedCatalog(rawJson)
+                StreamBoardWidgetProvider.requestUpdate(getApplication())
                 updateStateAndRebuild {
                     it.copy(
                         catalog = catalog,
@@ -160,6 +180,8 @@ class BoardViewModel(application: Application) : AndroidViewModel(application) {
                 unwatchedOnly = next.unwatchedOnly,
                 watchedIds = next.watchedIds,
                 searchQuery = next.searchQuery,
+                favoritesOnly = next.favoritesOnly,
+                favoriteIds = next.favoriteIds,
             )
             next.copy(sections = sections)
         }

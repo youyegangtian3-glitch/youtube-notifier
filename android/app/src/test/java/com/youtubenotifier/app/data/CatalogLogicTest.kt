@@ -100,4 +100,31 @@ class CatalogLogicTest {
         assertNull(CatalogLogic.safeThumbUrl("http://i.ytimg.com/vi/Hs0GFbvlE5k/hq720.jpg"))
         assertNull(CatalogLogic.safeThumbUrl("https://evil.example/a.jpg"))
     }
+
+    @Test
+    fun favoritesFilterShowsBookmarkedVcrAndLiveAcrossAllTab() {
+        val catalog = StreamCatalog(
+            items = listOf(
+                StreamItem(videoId = "vcr11111111", title = "VCR1", streamState = "video", views = 50_000, tabKey = "vcrstory"),
+                StreamItem(videoId = "vcr22222222", title = "VCR2", streamState = "video", views = 90_000, tabKey = "vcrstory"),
+                StreamItem(videoId = "liv11111111", title = "LIVE1", streamState = "live", viewers = 120),
+            ),
+        )
+
+        val favAll = CatalogLogic.buildSections(
+            catalog = catalog,
+            filter = CategoryFilter.ALL,
+            sortOrder = SortOrder.VIEWS,
+            unwatchedOnly = false,
+            watchedIds = emptySet(),
+            searchQuery = "",
+            favoritesOnly = true,
+            favoriteIds = setOf("vcr22222222", "liv11111111"),
+        )
+        assertEquals(listOf("liv11111111"), favAll.live.map { it.videoId })
+        assertEquals(listOf("vcr22222222"), favAll.missed.map { it.videoId })
+
+        val highlights = CatalogLogic.pickWidgetHighlights(catalog, limit = 3)
+        assertEquals(listOf("liv11111111", "vcr22222222", "vcr11111111"), highlights.map { it.videoId })
+    }
 }

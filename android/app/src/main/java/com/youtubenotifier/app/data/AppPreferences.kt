@@ -16,6 +16,7 @@ class AppPreferences(private val context: Context) {
 
     private object Keys {
         val WATCHED_IDS = stringPreferencesKey("watched_ids_json")
+        val FAVORITE_IDS = stringPreferencesKey("favorite_ids_json")
         val SOURCE_MODE = stringPreferencesKey("source_mode")
         val GITHUB_OWNER = stringPreferencesKey("github_owner")
         val GITHUB_REPO = stringPreferencesKey("github_repo")
@@ -28,6 +29,15 @@ class AppPreferences(private val context: Context) {
 
     val watchedIdsFlow: Flow<List<String>> = context.dataStore.data.map { prefs ->
         val raw = prefs[Keys.WATCHED_IDS].orEmpty()
+        if (raw.isBlank()) {
+            emptyList()
+        } else {
+            runCatching { json.decodeFromString<List<String>>(raw) }.getOrDefault(emptyList())
+        }
+    }
+
+    val favoriteIdsFlow: Flow<List<String>> = context.dataStore.data.map { prefs ->
+        val raw = prefs[Keys.FAVORITE_IDS].orEmpty()
         if (raw.isBlank()) {
             emptyList()
         } else {
@@ -57,9 +67,20 @@ class AppPreferences(private val context: Context) {
     }
 
     suspend fun toggleWatched(videoId: String) {
+        toggleIdInList(Keys.WATCHED_IDS, videoId)
+    }
+
+    suspend fun toggleFavorite(videoId: String) {
+        toggleIdInList(Keys.FAVORITE_IDS, videoId)
+    }
+
+    private suspend fun toggleIdInList(
+        key: androidx.datastore.preferences.core.Preferences.Key<String>,
+        videoId: String,
+    ) {
         context.dataStore.edit { prefs ->
             val current = runCatching {
-                val raw = prefs[Keys.WATCHED_IDS].orEmpty()
+                val raw = prefs[key].orEmpty()
                 if (raw.isBlank()) emptyList() else json.decodeFromString<List<String>>(raw)
             }.getOrDefault(emptyList()).toMutableList()
 
@@ -69,7 +90,7 @@ class AppPreferences(private val context: Context) {
                 current.add(videoId)
             }
             val trimmed = if (current.size > 500) current.takeLast(500) else current
-            prefs[Keys.WATCHED_IDS] = json.encodeToString(trimmed)
+            prefs[key] = json.encodeToString(trimmed)
         }
     }
 

@@ -97,8 +97,11 @@ object CatalogLogic {
         unwatchedOnly: Boolean,
         watchedIds: Set<String>,
         searchQuery: String,
+        favoritesOnly: Boolean = false,
+        favoriteIds: Set<String> = emptySet(),
     ): Boolean {
         if (unwatchedOnly && item.videoId in watchedIds) return false
+        if (favoritesOnly && item.videoId !in favoriteIds) return false
 
         val query = searchQuery.trim()
         if (query.isNotEmpty()) {
@@ -110,8 +113,10 @@ object CatalogLogic {
         if (filter == CategoryFilter.VCR_STORY) {
             return item.tabKey == "vcrstory"
         }
-        // 別タブ（VCR STORY）専用の大容量枠は他タブを埋めないよう分離する
-        if (item.tabKey == "vcrstory") return false
+        // 「すべて」＋「お気に入りのみ」のときは VCR STORY のお気に入りも横断表示する
+        if (item.tabKey == "vcrstory" && !(favoritesOnly && filter == CategoryFilter.ALL)) {
+            return false
+        }
 
         return when (filter) {
             CategoryFilter.ALL -> true
@@ -129,12 +134,22 @@ object CatalogLogic {
         unwatchedOnly: Boolean,
         watchedIds: Set<String>,
         searchQuery: String,
+        favoritesOnly: Boolean = false,
+        favoriteIds: Set<String> = emptySet(),
         now: Instant = Instant.now(),
     ): BoardSections {
         val allItems = catalog?.items.orEmpty()
         val vcrCount = allItems.count { it.tabKey == "vcrstory" }
         val filtered = allItems.filter {
-            matchesFilter(it, filter, unwatchedOnly, watchedIds, searchQuery)
+            matchesFilter(
+                item = it,
+                filter = filter,
+                unwatchedOnly = unwatchedOnly,
+                watchedIds = watchedIds,
+                searchQuery = searchQuery,
+                favoritesOnly = favoritesOnly,
+                favoriteIds = favoriteIds,
+            )
         }
 
         val liveRaw = filtered.filter { it.streamState == "live" }
@@ -193,5 +208,41 @@ object CatalogLogic {
             missed = missed,
             vcrCount = vcrCount,
         )
+    }
+
+    /**
+     * ホーム画面ウィジェット用：配信中（同接順）を最大2件、残りを VCR STORY 人気切り抜き（視聴数順）で埋める。
+     */
+    fun pickWidgetHighlights(catalog: StreamCatalog?, limit: Int = 4): List<StreamItem> {
+        val items = catalog?.items.orEmpty()
+        if (items.isEmpty() || limit <= 0) return emptyList()
+
+        val liveTop = items
+            .filter { it.streamState == "live" }
+            .sortedByDescending { it.viewers ?: -1L }
+            .take(minOf(2, limit))
+
+        val vcrTop = items
+            .filter { it.tabKey == "vcrstory" }
+            .sortedByDescending { it.views ?: -1L }
+
+        val result = mutableListOf<StreamItem>()
+        result.addAll(liveTop)
+        for (vcr in vcrTop) {
+            if (result.size >= limit) break
+            if (result.none { it.videoId == vcr.videoId }) {
+                result.add(vcr)
+            }
+        }
+        if (result.size < limit) {
+            val rest = items
+                .filter { item -> result.none { it.videoId == item.videoId } }
+                .sortedByDescending { it.views ?: it.viewers ?: -1L }
+            for (item in rest) {
+                if (result.size >= limit) break
+                result.add(item)
+            }
+        }
+        return result
     }
 }
