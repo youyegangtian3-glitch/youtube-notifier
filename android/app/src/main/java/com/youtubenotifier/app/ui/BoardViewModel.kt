@@ -115,6 +115,7 @@ class BoardViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleWatched(videoId: String) {
         viewModelScope.launch {
             prefs.toggleWatched(videoId)
+            StreamBoardWidgetProvider.requestUpdate(getApplication())
         }
     }
 

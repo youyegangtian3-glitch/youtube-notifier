@@ -322,4 +322,37 @@ object CatalogLogic {
         }
         return result
     }
+
+    /**
+     * 2x2 ウィジェット用：おすすめ動画（VCR STORY / discovery 動画）から未視聴の上位1件を選ぶ。
+     * すべて視聴済みなら全体1位、動画が無ければ配信中へフォールバック。
+     */
+    fun pickWidgetRecommended(
+        catalog: StreamCatalog?,
+        watchedIds: Set<String> = emptySet(),
+    ): StreamItem? {
+        val items = catalog?.items.orEmpty()
+        if (items.isEmpty()) return null
+
+        val recommendedVideos = items
+            .filter {
+                (it.streamState == "video" || it.streamState == "archive") &&
+                    (it.tabKey == "vcrstory" || "discovery" in it.sources)
+            }
+            .sortedWith(
+                compareByDescending<StreamItem> { it.views ?: -1L }
+                    .thenByDescending { estimatedPublishedAtMillis(it) }
+            )
+
+        recommendedVideos.firstOrNull { it.videoId !in watchedIds }?.let { return it }
+        recommendedVideos.firstOrNull()?.let { return it }
+
+        val anyVideos = items
+            .filter { it.streamState == "video" || it.streamState == "archive" }
+            .sortedByDescending { it.views ?: -1L }
+        anyVideos.firstOrNull { it.videoId !in watchedIds }?.let { return it }
+        anyVideos.firstOrNull()?.let { return it }
+
+        return items.maxByOrNull { it.viewers ?: -1L }
+    }
 }

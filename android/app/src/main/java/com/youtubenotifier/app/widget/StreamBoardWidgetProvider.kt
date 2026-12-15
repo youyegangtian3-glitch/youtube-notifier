@@ -6,6 +6,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.view.View
 import android.widget.RemoteViews
@@ -21,8 +23,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
+import okhttp3.Request
 import java.text.NumberFormat
 import java.util.Locale
+import java.util.concurrent.TimeUnit
 
 class StreamBoardWidgetProvider : AppWidgetProvider() {
 
@@ -59,15 +64,11 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
             try {
                 val prefs = AppPreferences(context)
                 val repo = CatalogRepository()
+                val watchedIds = prefs.watchedIdsFlow.first().toSet()
 
-                // まずキャッシュがあれば即描画
                 var catalog: StreamCatalog? = prefs.cachedCatalogFlow.first()
                     ?.takeIf { it.isNotBlank() }
                     ?.let { runCatching { repo.decodeCatalog(it) }.getOrNull() }
-
-                if (catalog != null) {
-                    renderAll(context, appWidgetManager, appWidgetIds, catalog)
-                }
 
                 if (forceNetwork) {
                     val config = prefs.sourceConfigFlow.first()
@@ -80,37 +81,71 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
                     }
                 }
 
-                renderAll(context, appWidgetManager, appWidgetIds, catalog)
+                val item = CatalogLogic.pickWidgetRecommended(catalog, watchedIds)
+                val thumbBitmap = item?.let { fetchThumbnailBitmap(it) }
+
+                renderAll(context, appWidgetManager, appWidgetIds, item, thumbBitmap)
             } finally {
                 pendingResult.finish()
             }
         }
     }
 
+    private fun fetchThumbnailBitmap(item: StreamItem): Bitmap? {
+        val candidates = CatalogLogic.thumbnailCandidates(item)
+        if (candidates.isEmpty()) return null
+
+        val client = OkHttpClient.Builder()
+            .connectTimeout(10, TimeUnit.SECONDS)
+            .readTimeout(10, TimeUnit.SECONDS)
+            .build()
+
+        for (url in candidates) {
+            val bitmap = runCatching {
+                val req = Request.Builder()
+                    .url(url)
+                    .header("User-Agent", "YouTubeStreamBoard-Android/1.2")
+                    .build()
+                client.newCall(req).execute().use { res ->
+                    if (!res.isSuccessful) return@use null
+                    val bytes = res.body?.bytes() ?: return@use null
+                    val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@use null
+                    scaleForWidget(decoded, maxWidth = 480)
+                }
+            }.getOrNull()
+            if (bitmap != null) return bitmap
+        }
+        return null
+    }
+
+    private fun scaleForWidget(src: Bitmap, maxWidth: Int): Bitmap {
+        if (src.width <= maxWidth) return src
+        val ratio = maxWidth.toFloat() / src.width.toFloat()
+        val targetH = (src.height * ratio).toInt().coerceAtLeast(1)
+        val scaled = Bitmap.createScaledBitmap(src, maxWidth, targetH, true)
+        if (scaled !== src) src.recycle()
+        return scaled
+    }
+
     private fun renderAll(
         context: Context,
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray,
-        catalog: StreamCatalog?,
+        item: StreamItem?,
+        thumbBitmap: Bitmap?,
     ) {
-        val highlights = CatalogLogic.pickWidgetHighlights(catalog, limit = 4)
-        val subtitle = catalog?.generatedAt?.let {
-            "更新 ${CatalogLogic.formatJstDateTime(it)} · 配信中/VCR人気"
-        } ?: "タップしてアプリを開く"
-
         for (widgetId in appWidgetIds) {
-            val views = buildRemoteViews(context, subtitle, highlights)
+            val views = buildRemoteViews(context, item, thumbBitmap)
             appWidgetManager.updateAppWidget(widgetId, views)
         }
     }
 
     private fun buildRemoteViews(
         context: Context,
-        subtitle: String,
-        items: List<StreamItem>,
+        item: StreamItem?,
+        thumbBitmap: Bitmap?,
     ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_stream_board)
-        views.setTextViewText(R.id.widget_subtitle, subtitle)
 
         val openAppIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -121,7 +156,7 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
             openAppIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        views.setOnClickPendingIntent(R.id.widget_header, openAppPending)
+        views.setOnClickPendingIntent(R.id.widget_badge, openAppPending)
 
         val refreshIntent = Intent(context, StreamBoardWidgetProvider::class.java).apply {
             action = ACTION_REFRESH
@@ -134,59 +169,58 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
         )
         views.setOnClickPendingIntent(R.id.widget_refresh_btn, refreshPending)
 
-        val rows = listOf(
-            Triple(R.id.widget_row_1, R.id.widget_row_1_title, R.id.widget_row_1_meta),
-            Triple(R.id.widget_row_2, R.id.widget_row_2_title, R.id.widget_row_2_meta),
-            Triple(R.id.widget_row_3, R.id.widget_row_3_title, R.id.widget_row_3_meta),
-            Triple(R.id.widget_row_4, R.id.widget_row_4_title, R.id.widget_row_4_meta),
-        )
-
-        if (items.isEmpty()) {
+        if (item == null) {
+            views.setTextViewText(R.id.widget_badge, "🎬 おすすめ動画")
             views.setViewVisibility(R.id.widget_empty, View.VISIBLE)
-            rows.forEach { (rowId, _, _) -> views.setViewVisibility(rowId, View.GONE) }
+            views.setTextViewText(R.id.widget_empty, "動画なし（↻で更新）")
+            views.setViewVisibility(R.id.widget_card, View.GONE)
+            views.setOnClickPendingIntent(R.id.widget_empty, openAppPending)
             return views
         }
 
         views.setViewVisibility(R.id.widget_empty, View.GONE)
-        val nf = NumberFormat.getNumberInstance(Locale.JAPAN)
+        views.setViewVisibility(R.id.widget_card, View.VISIBLE)
 
-        rows.forEachIndexed { index, (rowId, titleId, metaId) ->
-            val item = items.getOrNull(index)
-            if (item == null) {
-                views.setViewVisibility(rowId, View.GONE)
-            } else {
-                views.setViewVisibility(rowId, View.VISIBLE)
-                val prefix = when {
-                    item.streamState == "live" -> "🔴 "
-                    item.tabKey == "vcrstory" -> "🎬 "
-                    else -> "▶ "
-                }
-                views.setTextViewText(titleId, "$prefix${item.title}")
-
-                val meta = buildList {
-                    add(item.channelName)
-                    item.viewers?.let { add("約${nf.format(it)}人") }
-                    item.views?.let { add("${nf.format(it)}回") }
-                }.joinToString(" · ")
-                views.setTextViewText(metaId, meta)
-
-                val safeUrl = CatalogLogic.safeWatchUrl(item.url)
-                val rowPending = if (safeUrl != null) {
-                    val ytIntent = Intent(Intent.ACTION_VIEW, Uri.parse(safeUrl)).apply {
-                        flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                    }
-                    PendingIntent.getActivity(
-                        context,
-                        100 + index,
-                        ytIntent,
-                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-                    )
-                } else {
-                    openAppPending
-                }
-                views.setOnClickPendingIntent(rowId, rowPending)
-            }
+        val badgeText = when {
+            item.streamState == "live" -> "🔴 配信中"
+            item.tabKey == "vcrstory" -> "🎬 VCRおすすめ"
+            else -> "🎬 おすすめ動画"
         }
+        views.setTextViewText(R.id.widget_badge, badgeText)
+        views.setTextViewText(R.id.widget_item_title, item.title)
+
+        val nf = NumberFormat.getNumberInstance(Locale.JAPAN)
+        val relAge = CatalogLogic.extractRelativeAge(item.timeText)
+        val meta = buildList {
+            add(item.channelName)
+            item.views?.let { add("${nf.format(it)}回") }
+            item.viewers?.let { add("約${nf.format(it)}人") }
+            if (relAge != null) add(relAge)
+        }.joinToString(" · ")
+        views.setTextViewText(R.id.widget_item_meta, meta)
+
+        if (thumbBitmap != null) {
+            views.setImageViewBitmap(R.id.widget_thumb, thumbBitmap)
+            views.setViewVisibility(R.id.widget_thumb, View.VISIBLE)
+        } else {
+            views.setViewVisibility(R.id.widget_thumb, View.GONE)
+        }
+
+        val safeUrl = CatalogLogic.safeWatchUrl(item.url)
+        val cardPending = if (safeUrl != null) {
+            val ytIntent = Intent(Intent.ACTION_VIEW, Uri.parse(safeUrl)).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            PendingIntent.getActivity(
+                context,
+                100,
+                ytIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+        } else {
+            openAppPending
+        }
+        views.setOnClickPendingIntent(R.id.widget_card, cardPending)
 
         return views
     }

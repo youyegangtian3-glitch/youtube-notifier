@@ -1,4 +1,4 @@
 <resources>
     <string name="app_name">YouTube 配信ボード</string>
-    <string name="widget_description">配信中・VCR STORY 人気切り抜きをホーム画面に表示</string>
+    <string name="widget_description">おすすめ動画を1件サムネイル付きで表示（2×2）</string>
 </resources>

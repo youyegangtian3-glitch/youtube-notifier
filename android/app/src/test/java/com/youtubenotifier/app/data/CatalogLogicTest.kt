@@ -191,5 +191,8 @@ class CatalogLogicTest {
             searchQuery = "",
         )
         assertEquals(listOf("oldHighView", "newLowView1"), byViews.missed.map { it.videoId })
+
+        assertEquals("oldHighView", CatalogLogic.pickWidgetRecommended(catalog, emptySet())?.videoId)
+        assertEquals("newLowView1", CatalogLogic.pickWidgetRecommended(catalog, setOf("oldHighView"))?.videoId)
     }
 }
