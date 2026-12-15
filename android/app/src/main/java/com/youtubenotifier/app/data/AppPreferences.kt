@@ -37,8 +37,8 @@ class AppPreferences(private val context: Context) {
 
     val sourceConfigFlow: Flow<SourceConfig> = context.dataStore.data.map { prefs ->
         val mode = when (prefs[Keys.SOURCE_MODE]) {
-            SourceMode.DIRECT_URL.name -> SourceMode.DIRECT_URL
-            else -> SourceMode.GITHUB_PRIVATE
+            SourceMode.GITHUB_PRIVATE.name -> SourceMode.GITHUB_PRIVATE
+            else -> SourceMode.DIRECT_URL
         }
         SourceConfig(
             mode = mode,
@@ -47,7 +47,8 @@ class AppPreferences(private val context: Context) {
             githubBranch = prefs[Keys.GITHUB_BRANCH] ?: "main",
             githubPath = prefs[Keys.GITHUB_PATH] ?: "docs/data/streams.json",
             githubToken = prefs[Keys.GITHUB_TOKEN] ?: "",
-            directUrl = prefs[Keys.DIRECT_URL] ?: "",
+            directUrl = prefs[Keys.DIRECT_URL]?.ifBlank { DEFAULT_PUBLIC_CATALOG_URL }
+                ?: DEFAULT_PUBLIC_CATALOG_URL,
         )
     }
 

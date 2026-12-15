@@ -58,14 +58,17 @@ enum class SourceMode {
     DIRECT_URL,
 }
 
+const val DEFAULT_PUBLIC_CATALOG_URL =
+    "https://youyegangtian3-glitch.github.io/youtube-notifier/data/streams.json"
+
 data class SourceConfig(
-    val mode: SourceMode = SourceMode.GITHUB_PRIVATE,
+    val mode: SourceMode = SourceMode.DIRECT_URL,
     val githubOwner: String = "youyegangtian3-glitch",
     val githubRepo: String = "youtube-notifier",
     val githubBranch: String = "main",
     val githubPath: String = "docs/data/streams.json",
     val githubToken: String = "",
-    val directUrl: String = "",
+    val directUrl: String = DEFAULT_PUBLIC_CATALOG_URL,
 ) {
     fun isConfigured(): Boolean = when (mode) {
         SourceMode.GITHUB_PRIVATE ->
