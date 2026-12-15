@@ -27,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Refresh
@@ -133,13 +134,18 @@ fun BoardScreen(viewModel: BoardViewModel) {
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
-                        val updatedText = state.catalog?.generatedAt?.let {
-                            "最終巡回: ${CatalogLogic.formatJstDateTime(it)} JST"
-                        } ?: "未読み込み"
+                        val updatedText = state.crawlStatusText
+                            ?: state.catalog?.generatedAt?.let {
+                                "最終巡回: ${CatalogLogic.formatJstDateTime(it)} JST"
+                            } ?: "未読み込み"
                         Text(
                             text = updatedText,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = if (state.isCrawling) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
                         )
                     }
                 },
@@ -155,6 +161,26 @@ fun BoardScreen(viewModel: BoardViewModel) {
                     }
                     IconButton(onClick = { showStatusDialog = true }) {
                         Icon(Icons.Default.Info, contentDescription = "巡回状況")
+                    }
+                    IconButton(
+                        enabled = !state.isCrawling,
+                        onClick = {
+                            if (state.sourceConfig.canTriggerCrawl()) {
+                                viewModel.triggerYouTubeCrawl()
+                            } else {
+                                showSettings = true
+                            }
+                        },
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.CloudSync,
+                            contentDescription = "YouTube 巡回を今すぐ実行",
+                            tint = if (state.sourceConfig.canTriggerCrawl()) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                        )
                     }
                     IconButton(onClick = { viewModel.refresh(userInitiated = true) }) {
                         Icon(Icons.Default.Refresh, contentDescription = "再読込")
@@ -264,7 +290,7 @@ fun BoardScreen(viewModel: BoardViewModel) {
                 )
             }
 
-            if (state.isLoading) {
+            if (state.isLoading || state.isCrawling) {
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
             } else {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
@@ -834,6 +860,20 @@ private fun SettingsDialog(
                         onValueChange = { directUrl = it },
                         label = { Text("streams.json URL") },
                         placeholder = { Text("https://.../data/streams.json") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                    Text(
+                        text = "アプリから YouTube 巡回（GitHub Actions）を今すぐ手動実行したい場合のみ、Fine-grained PAT（対象: youtube-notifier / 権限: Actions Read and write）を入力してください。",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    OutlinedTextField(
+                        value = token,
+                        onValueChange = { token = it },
+                        label = { Text("YouTube 巡回用 GitHub PAT (任意)") },
+                        visualTransformation = PasswordVisualTransformation(),
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )

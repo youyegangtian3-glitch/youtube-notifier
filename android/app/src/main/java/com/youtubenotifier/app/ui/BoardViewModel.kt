@@ -12,6 +12,7 @@ import com.youtubenotifier.app.data.SortOrder
 import com.youtubenotifier.app.data.SourceConfig
 import com.youtubenotifier.app.data.StreamCatalog
 import com.youtubenotifier.app.widget.StreamBoardWidgetProvider
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,6 +38,8 @@ data class BoardUiState(
     val favoriteIds: Set<String> = emptySet(),
     val sourceConfig: SourceConfig = SourceConfig(),
     val isLoading: Boolean = false,
+    val isCrawling: Boolean = false,
+    val crawlStatusText: String? = null,
     val errorMessage: String? = null,
     val statusMessage: String? = null,
 )
@@ -137,6 +140,122 @@ class BoardViewModel(application: Application) : AndroidViewModel(application) {
 
     fun clearStatusMessage() {
         _uiState.update { it.copy(statusMessage = null) }
+    }
+
+    fun triggerYouTubeCrawl() {
+        val config = _uiState.value.sourceConfig
+        if (_uiState.value.isCrawling) return
+        if (!config.canTriggerCrawl()) {
+            _uiState.update {
+                it.copy(
+                    statusMessage = "設定（⚙）で GitHub トークン（Actions: Read & write）を入力すると即時巡回できます。"
+                )
+            }
+            return
+        }
+
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isCrawling = true,
+                    crawlStatusText = "YouTube 巡回をリクエスト中…",
+                    errorMessage = null,
+                )
+            }
+
+            val prevRunId = runCatching { repository.fetchLatestCrawlRun(config)?.id }.getOrNull()
+
+            val dispatchResult = runCatching { repository.triggerCrawlWorkflow(config) }
+            if (dispatchResult.isFailure) {
+                _uiState.update {
+                    it.copy(
+                        isCrawling = false,
+                        crawlStatusText = null,
+                        errorMessage = "巡回リクエスト失敗: ${dispatchResult.exceptionOrNull()?.message ?: "エラー"}",
+                    )
+                }
+                return@launch
+            }
+
+            _uiState.update {
+                it.copy(
+                    crawlStatusText = "YouTube 巡回を実行中（完了を待っています…）",
+                    statusMessage = "GitHub Actions で YouTube 巡回を開始しました！完了後に自動更新します。",
+                )
+            }
+
+            // 最大約2分半ポーリングして完了を待つ
+            var completedSuccess = false
+            var completedFailure: String? = null
+            for (attempt in 1..30) {
+                delay(5_000L)
+                val latest = runCatching { repository.fetchLatestCrawlRun(config) }.getOrNull()
+                if (latest != null && latest.id != prevRunId) {
+                    if (latest.status == "completed") {
+                        if (latest.conclusion == "success") {
+                            completedSuccess = true
+                        } else {
+                            completedFailure = latest.conclusion ?: "failed"
+                        }
+                        break
+                    } else {
+                        _uiState.update {
+                            it.copy(crawlStatusText = "YouTube 巡回中（${latest.status} / ${attempt * 5}秒）…")
+                        }
+                    }
+                }
+            }
+
+            if (completedFailure != null) {
+                _uiState.update {
+                    it.copy(
+                        isCrawling = false,
+                        crawlStatusText = null,
+                        errorMessage = "YouTube 巡回が失敗しました（$completedFailure）",
+                    )
+                }
+                return@launch
+            }
+
+            // 完了直後は GitHub Pages より速い raw.githubusercontent.com から即時取得を試みる
+            _uiState.update { it.copy(crawlStatusText = "最新データを読み込み中…") }
+            val fetchRes = runCatching {
+                if (config.mode == com.youtubenotifier.app.data.SourceMode.DIRECT_URL) {
+                    repository.fetchRawGitHubCatalog(config)
+                } else {
+                    repository.fetchCatalog(config)
+                }
+            }.recoverCatching {
+                repository.fetchCatalog(config)
+            }
+
+            fetchRes.onSuccess { (catalog, rawJson) ->
+                prefs.saveCachedCatalog(rawJson)
+                StreamBoardWidgetProvider.requestUpdate(getApplication())
+                val updatedLabel = CatalogLogic.formatJstDateTime(catalog.generatedAt)
+                updateStateAndRebuild {
+                    it.copy(
+                        catalog = catalog,
+                        isCrawling = false,
+                        crawlStatusText = null,
+                        errorMessage = null,
+                        statusMessage = if (completedSuccess) {
+                            "YouTube 巡回完了！最新データ反映済み（$updatedLabel / ${catalog.items.size}件）"
+                        } else {
+                            "巡回を確認し最新データを読み込みました（$updatedLabel / ${catalog.items.size}件）"
+                        },
+                    )
+                }
+            }.onFailure { err ->
+                _uiState.update {
+                    it.copy(
+                        isCrawling = false,
+                        crawlStatusText = null,
+                        errorMessage = "巡回後の再読込に失敗: ${err.message ?: "ネットワークエラー"}",
+                    )
+                }
+            }
+        }
     }
 
     fun refresh(userInitiated: Boolean = false) {

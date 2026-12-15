@@ -76,4 +76,20 @@ data class SourceConfig(
         SourceMode.DIRECT_URL ->
             directUrl.isNotBlank()
     }
+
+    fun canTriggerCrawl(): Boolean =
+        githubOwner.isNotBlank() && githubRepo.isNotBlank() && githubToken.isNotBlank()
 }
+
+@Serializable
+data class WorkflowRunsResponse(
+    val workflow_runs: List<WorkflowRunInfo> = emptyList(),
+)
+
+@Serializable
+data class WorkflowRunInfo(
+    val id: Long = 0L,
+    val status: String = "",
+    val conclusion: String? = null,
+    val created_at: String? = null,
+)
