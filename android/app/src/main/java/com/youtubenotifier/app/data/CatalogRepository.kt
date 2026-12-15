@@ -75,13 +75,15 @@ class CatalogRepository(
             val branch = config.githubBranch.trim().ifBlank { "main" }
             val url =
                 "https://api.github.com/repos/${config.githubOwner.trim()}/${config.githubRepo.trim()}/actions/workflows/notify.yml/dispatches"
-            val payload = """{"ref":"$branch"}"""
-                .toRequestBody("application/json; charset=utf-8".toMediaType())
+            val payload = json.encodeToString(
+                DispatchPayload.serializer(),
+                DispatchPayload(ref = branch),
+            ).toRequestBody("application/json; charset=utf-8".toMediaType())
 
             val request = Request.Builder()
                 .url(url)
                 .post(payload)
-                .header("User-Agent", "YouTubeStreamBoard-Android/1.3")
+                .header("User-Agent", "YouTubeStreamBoard-Android/1.4")
                 .header("Accept", "application/vnd.github+json")
                 .header("X-GitHub-Api-Version", "2022-11-28")
                 .header("Authorization", "Bearer $token")
@@ -128,7 +130,7 @@ class CatalogRepository(
     private fun buildRequest(config: SourceConfig): Request {
         val builder = Request.Builder()
             .cacheControl(CacheControl.FORCE_NETWORK)
-            .header("User-Agent", "YouTubeStreamBoard-Android/1.0")
+            .header("User-Agent", "YouTubeStreamBoard-Android/1.4")
 
         return when (config.mode) {
             SourceMode.GITHUB_PRIVATE -> {

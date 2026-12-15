@@ -53,6 +53,7 @@ class BoardViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         viewModelScope.launch {
+            runCatching { prefs.migratePlaintextTokenIfNeeded() }
             val cached = prefs.cachedCatalogFlow.first()
             if (!cached.isNullOrBlank()) {
                 runCatching { repository.decodeCatalog(cached) }

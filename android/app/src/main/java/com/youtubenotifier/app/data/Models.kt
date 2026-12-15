@@ -58,8 +58,11 @@ enum class SourceMode {
     DIRECT_URL,
 }
 
-const val DEFAULT_PUBLIC_CATALOG_URL =
+const val LEGACY_PAGES_CATALOG_URL =
     "https://youyegangtian3-glitch.github.io/youtube-notifier/data/streams.json"
+
+const val DEFAULT_PUBLIC_CATALOG_URL =
+    "https://raw.githubusercontent.com/youyegangtian3-glitch/youtube-notifier/main/docs/data/streams.json"
 
 data class SourceConfig(
     val mode: SourceMode = SourceMode.DIRECT_URL,
@@ -80,6 +83,11 @@ data class SourceConfig(
     fun canTriggerCrawl(): Boolean =
         githubOwner.isNotBlank() && githubRepo.isNotBlank() && githubToken.isNotBlank()
 }
+
+@Serializable
+data class DispatchPayload(
+    val ref: String,
+)
 
 @Serializable
 data class WorkflowRunsResponse(

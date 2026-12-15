@@ -63,7 +63,7 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
         scope.launch {
             try {
                 val prefs = AppPreferences(context)
-                val repo = CatalogRepository()
+                val repo = CatalogRepository(widgetHttpClient)
                 val watchedIds = prefs.watchedIdsFlow.first().toSet()
 
                 var catalog: StreamCatalog? = prefs.cachedCatalogFlow.first()
@@ -95,18 +95,13 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
         val candidates = CatalogLogic.thumbnailCandidates(item)
         if (candidates.isEmpty()) return null
 
-        val client = OkHttpClient.Builder()
-            .connectTimeout(10, TimeUnit.SECONDS)
-            .readTimeout(10, TimeUnit.SECONDS)
-            .build()
-
         for (url in candidates) {
             val bitmap = runCatching {
                 val req = Request.Builder()
                     .url(url)
-                    .header("User-Agent", "YouTubeStreamBoard-Android/1.2")
+                    .header("User-Agent", "YouTubeStreamBoard-Android/1.4")
                     .build()
-                client.newCall(req).execute().use { res ->
+                widgetHttpClient.newCall(req).execute().use { res ->
                     if (!res.isSuccessful) return@use null
                     val bytes = res.body?.bytes() ?: return@use null
                     val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@use null
@@ -227,6 +222,14 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
 
     companion object {
         const val ACTION_REFRESH = "com.youtubenotifier.app.widget.ACTION_REFRESH"
+
+        private val widgetHttpClient: OkHttpClient by lazy {
+            OkHttpClient.Builder()
+                .connectTimeout(4, TimeUnit.SECONDS)
+                .readTimeout(4, TimeUnit.SECONDS)
+                .callTimeout(6, TimeUnit.SECONDS)
+                .build()
+        }
 
         fun requestUpdate(context: Context) {
             val intent = Intent(context, StreamBoardWidgetProvider::class.java).apply {

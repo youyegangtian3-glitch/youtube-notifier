@@ -56,10 +56,29 @@ class AppPreferences(private val context: Context) {
             githubRepo = prefs[Keys.GITHUB_REPO] ?: "youtube-notifier",
             githubBranch = prefs[Keys.GITHUB_BRANCH] ?: "main",
             githubPath = prefs[Keys.GITHUB_PATH] ?: "docs/data/streams.json",
-            githubToken = prefs[Keys.GITHUB_TOKEN] ?: "",
-            directUrl = prefs[Keys.DIRECT_URL]?.ifBlank { DEFAULT_PUBLIC_CATALOG_URL }
-                ?: DEFAULT_PUBLIC_CATALOG_URL,
+            githubToken = TokenCrypto.decrypt(prefs[Keys.GITHUB_TOKEN].orEmpty()),
+            directUrl = normalizeDirectUrl(prefs[Keys.DIRECT_URL]),
         )
+    }
+
+    private fun normalizeDirectUrl(stored: String?): String {
+        val trimmed = stored?.trim().orEmpty()
+        if (trimmed.isBlank() || trimmed == LEGACY_PAGES_CATALOG_URL) {
+            return DEFAULT_PUBLIC_CATALOG_URL
+        }
+        return trimmed
+    }
+
+    /**
+     * 旧バージョンで平文保存されていた PAT があれば、Keystore 暗号化形式へ透過マイグレーションする。
+     */
+    suspend fun migratePlaintextTokenIfNeeded() {
+        context.dataStore.edit { prefs ->
+            val raw = prefs[Keys.GITHUB_TOKEN].orEmpty()
+            if (raw.isNotBlank() && !TokenCrypto.isEncrypted(raw)) {
+                prefs[Keys.GITHUB_TOKEN] = TokenCrypto.encrypt(raw)
+            }
+        }
     }
 
     val cachedCatalogFlow: Flow<String?> = context.dataStore.data.map { prefs ->
@@ -101,7 +120,7 @@ class AppPreferences(private val context: Context) {
             prefs[Keys.GITHUB_REPO] = config.githubRepo.trim()
             prefs[Keys.GITHUB_BRANCH] = config.githubBranch.trim().ifBlank { "main" }
             prefs[Keys.GITHUB_PATH] = config.githubPath.trim().ifBlank { "docs/data/streams.json" }
-            prefs[Keys.GITHUB_TOKEN] = config.githubToken.trim()
+            prefs[Keys.GITHUB_TOKEN] = TokenCrypto.encrypt(config.githubToken)
             prefs[Keys.DIRECT_URL] = config.directUrl.trim()
         }
     }
