@@ -77,6 +77,24 @@ object CatalogLogic {
         }
     }
 
+    /**
+     * サムネイル取得候補（優先順）。
+     * YouTube の A/B テスト用 `_custom_` サムネイルや署名期限切れで 404 になった場合も
+     * 自動的に安定URL（hq720.jpg → hqdefault.jpg）へフォールバックする。
+     */
+    fun thumbnailCandidates(item: StreamItem): List<String> {
+        val list = linkedSetOf<String>()
+        val original = safeThumbUrl(item.thumbnail)
+        if (original != null) {
+            list.add(original)
+        }
+        if (videoIdRegex.matches(item.videoId)) {
+            list.add("https://i.ytimg.com/vi/${item.videoId}/hq720.jpg")
+            list.add("https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg")
+        }
+        return list.toList()
+    }
+
     fun parseInstantOrNull(iso: String?): Instant? {
         if (iso.isNullOrBlank()) return null
         return try {

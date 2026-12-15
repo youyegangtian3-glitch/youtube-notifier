@@ -127,4 +127,20 @@ class CatalogLogicTest {
         val highlights = CatalogLogic.pickWidgetHighlights(catalog, limit = 3)
         assertEquals(listOf("liv11111111", "vcr22222222", "vcr11111111"), highlights.map { it.videoId })
     }
+
+    @Test
+    fun thumbnailCandidatesAlwaysIncludeStableFallbacks() {
+        val item = StreamItem(
+            videoId = "Hs0GFbvlE5k",
+            thumbnail = "https://i.ytimg.com/vi/Hs0GFbvlE5k/hq720_custom_1.jpg?sqp=abc",
+        )
+        assertEquals(
+            listOf(
+                "https://i.ytimg.com/vi/Hs0GFbvlE5k/hq720_custom_1.jpg?sqp=abc",
+                "https://i.ytimg.com/vi/Hs0GFbvlE5k/hq720.jpg",
+                "https://i.ytimg.com/vi/Hs0GFbvlE5k/hqdefault.jpg",
+            ),
+            CatalogLogic.thumbnailCandidates(item),
+        )
+    }
 }

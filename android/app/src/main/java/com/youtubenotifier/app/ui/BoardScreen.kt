@@ -491,7 +491,11 @@ private fun StreamCard(
     onToggleFavorite: () -> Unit,
 ) {
     val nf = remember { NumberFormat.getNumberInstance(Locale.JAPAN) }
-    val thumbUrl = remember(item.thumbnail) { CatalogLogic.safeThumbUrl(item.thumbnail) }
+    val thumbCandidates = remember(item.videoId, item.thumbnail) {
+        CatalogLogic.thumbnailCandidates(item)
+    }
+    var thumbIndex by remember(item.videoId, item.thumbnail) { mutableStateOf(0) }
+    val currentThumbUrl = thumbCandidates.getOrNull(thumbIndex)
 
     Card(
         modifier = Modifier
@@ -505,17 +509,22 @@ private fun StreamCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
         Column {
-            if (thumbUrl != null) {
+            if (currentThumbUrl != null) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(16f / 9f)
-                        .background(Color.Black),
+                        .background(MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     AsyncImage(
-                        model = thumbUrl,
+                        model = currentThumbUrl,
                         contentDescription = item.title,
                         contentScale = ContentScale.Crop,
+                        onError = {
+                            if (thumbIndex + 1 < thumbCandidates.size) {
+                                thumbIndex += 1
+                            }
+                        },
                         modifier = Modifier.fillMaxSize(),
                     )
                     if (item.streamState == "live") {

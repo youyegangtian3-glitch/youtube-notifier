@@ -105,12 +105,20 @@ function buildCard(item, { showWatchedToggle = false } = {}) {
   article.className = state.watchedIds.has(item.videoId) ? 'card watched' : 'card';
 
   const thumbUrl = safeThumbUrl(item.thumbnail);
-  if (thumbUrl) {
+  const stableFallback = /^[A-Za-z0-9_-]{11}$/.test(item.videoId || '')
+    ? `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`
+    : null;
+  if (thumbUrl || stableFallback) {
     const img = document.createElement('img');
     img.className = 'thumb';
-    img.src = thumbUrl;
+    img.src = thumbUrl || stableFallback;
     img.alt = '';
     img.loading = 'lazy';
+    if (stableFallback && img.src !== stableFallback) {
+      img.addEventListener('error', () => {
+        if (img.src !== stableFallback) img.src = stableFallback;
+      }, { once: true });
+    }
     article.append(img);
   }
 
