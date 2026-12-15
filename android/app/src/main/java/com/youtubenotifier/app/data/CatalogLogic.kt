@@ -1,0 +1,197 @@
+package com.youtubenotifier.app.data
+
+import java.net.URI
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+data class DayScheduleGroup(
+    val dayKey: String,
+    val label: String,
+    val items: List<StreamItem>,
+)
+
+data class BoardSections(
+    val live: List<StreamItem>,
+    val weekGroups: List<DayScheduleGroup>,
+    val tbdUpcoming: List<StreamItem>,
+    val missed: List<StreamItem>,
+    val vcrCount: Int,
+)
+
+object CatalogLogic {
+    private val jstZone: ZoneId = ZoneId.of("Asia/Tokyo")
+    private val dateTimeFormatter: DateTimeFormatter =
+        DateTimeFormatter.ofPattern("M/d(E) HH:mm", Locale.JAPANESE).withZone(jstZone)
+    private val dayLabelFormatter: DateTimeFormatter =
+        DateTimeFormatter.ofPattern("M/d(E)", Locale.JAPANESE).withZone(jstZone)
+    private val videoIdRegex = Regex("^[A-Za-z0-9_-]{11}$")
+    private val allowedThumbHosts = setOf(
+        "i.ytimg.com",
+        "i1.ytimg.com",
+        "i2.ytimg.com",
+        "i3.ytimg.com",
+        "i4.ytimg.com",
+        "i9.ytimg.com",
+        "yt3.ggpht.com",
+    )
+
+    fun safeWatchUrl(raw: String?): String? {
+        if (raw.isNullOrBlank()) return null
+        return try {
+            val uri = URI(raw)
+            if (uri.scheme != "https" || uri.host != "www.youtube.com" || uri.path != "/watch") {
+                return null
+            }
+            val v = uri.rawQuery
+                ?.split("&")
+                ?.mapNotNull { part ->
+                    val idx = part.indexOf('=')
+                    if (idx > 0) part.substring(0, idx) to part.substring(idx + 1) else null
+                }
+                ?.firstOrNull { it.first == "v" }
+                ?.second
+            if (v != null && videoIdRegex.matches(v)) {
+                "https://www.youtube.com/watch?v=$v"
+            } else {
+                null
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    fun safeThumbUrl(raw: String?): String? {
+        if (raw.isNullOrBlank()) return null
+        return try {
+            val uri = URI(raw)
+            if (uri.scheme == "https" && uri.host?.lowercase(Locale.ROOT) in allowedThumbHosts) {
+                uri.toString()
+            } else {
+                null
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    fun parseInstantOrNull(iso: String?): Instant? {
+        if (iso.isNullOrBlank()) return null
+        return try {
+            Instant.parse(iso)
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    fun formatJstDateTime(iso: String?): String {
+        val instant = parseInstantOrNull(iso) ?: return "時刻不明"
+        return dateTimeFormatter.format(instant)
+    }
+
+    fun matchesFilter(
+        item: StreamItem,
+        filter: CategoryFilter,
+        unwatchedOnly: Boolean,
+        watchedIds: Set<String>,
+        searchQuery: String,
+    ): Boolean {
+        if (unwatchedOnly && item.videoId in watchedIds) return false
+
+        val query = searchQuery.trim()
+        if (query.isNotEmpty()) {
+            val hitTitle = item.title.contains(query, ignoreCase = true)
+            val hitChannel = item.channelName.contains(query, ignoreCase = true)
+            if (!hitTitle && !hitChannel) return false
+        }
+
+        if (filter == CategoryFilter.VCR_STORY) {
+            return item.tabKey == "vcrstory"
+        }
+        // 別タブ（VCR STORY）専用の大容量枠は他タブを埋めないよう分離する
+        if (item.tabKey == "vcrstory") return false
+
+        return when (filter) {
+            CategoryFilter.ALL -> true
+            CategoryFilter.RECOMMENDED -> "discovery" in item.sources
+            CategoryFilter.OSHI -> "oshi" in item.tags
+            CategoryFilter.GAME -> "game" in item.tags
+            CategoryFilter.VCR_STORY -> true
+        }
+    }
+
+    fun buildSections(
+        catalog: StreamCatalog?,
+        filter: CategoryFilter,
+        sortOrder: SortOrder,
+        unwatchedOnly: Boolean,
+        watchedIds: Set<String>,
+        searchQuery: String,
+        now: Instant = Instant.now(),
+    ): BoardSections {
+        val allItems = catalog?.items.orEmpty()
+        val vcrCount = allItems.count { it.tabKey == "vcrstory" }
+        val filtered = allItems.filter {
+            matchesFilter(it, filter, unwatchedOnly, watchedIds, searchQuery)
+        }
+
+        val liveRaw = filtered.filter { it.streamState == "live" }
+        val upcomingRaw = filtered.filter { it.streamState == "upcoming" }
+        val missedRaw = filtered.filter { it.streamState == "archive" || it.streamState == "video" }
+
+        val live = if (sortOrder == SortOrder.VIEWS) {
+            liveRaw.sortedByDescending { it.viewers ?: -1L }
+        } else {
+            liveRaw
+        }
+
+        val missed = if (sortOrder == SortOrder.VIEWS) {
+            missedRaw.sortedWith(
+                compareByDescending<StreamItem> { it.views ?: -1L }
+                    .thenByDescending { parseInstantOrNull(it.firstSeenAt)?.toEpochMilli() ?: 0L }
+            )
+        } else {
+            missedRaw.sortedWith(
+                compareByDescending<StreamItem> { parseInstantOrNull(it.firstSeenAt)?.toEpochMilli() ?: 0L }
+                    .thenByDescending { it.views ?: -1L }
+            )
+        }
+
+        val todayJst: LocalDate = now.atZone(jstZone).toLocalDate()
+        val startInstant = todayJst.atStartOfDay(jstZone).toInstant()
+        val endInstant = todayJst.plusDays(7).atStartOfDay(jstZone).toInstant().minusMillis(1)
+
+        val scheduledWeek = upcomingRaw.filter { item ->
+            val ts = parseInstantOrNull(item.scheduledStartAt)
+            ts != null && !ts.isBefore(startInstant) && !ts.isAfter(endInstant)
+        }.sortedBy { parseInstantOrNull(it.scheduledStartAt)?.toEpochMilli() ?: Long.MAX_VALUE }
+
+        val tbdUpcoming = upcomingRaw.filter { parseInstantOrNull(it.scheduledStartAt) == null }
+
+        val grouped = linkedMapOf<String, MutableList<StreamItem>>()
+        for (item in scheduledWeek) {
+            val ts = parseInstantOrNull(item.scheduledStartAt) ?: continue
+            val dayKey = ts.atZone(jstZone).toLocalDate().toString()
+            grouped.getOrPut(dayKey) { mutableListOf() }.add(item)
+        }
+
+        val weekGroups = grouped.map { (dayKey, items) ->
+            val firstTs = parseInstantOrNull(items.first().scheduledStartAt)!!
+            DayScheduleGroup(
+                dayKey = dayKey,
+                label = dayLabelFormatter.format(firstTs),
+                items = items,
+            )
+        }
+
+        return BoardSections(
+            live = live,
+            weekGroups = weekGroups,
+            tbdUpcoming = tbdUpcoming,
+            missed = missed,
+            vcrCount = vcrCount,
+        )
+    }
+}
