@@ -23,11 +23,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.text.NumberFormat
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 
 class StreamBoardWidgetProvider : AppWidgetProvider() {
 
@@ -58,6 +62,7 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
         appWidgetIds: IntArray,
         forceNetwork: Boolean,
     ) {
+        if (!refreshInFlight.compareAndSet(false, true)) return
         val pendingResult = goAsync()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         scope.launch {
@@ -70,29 +75,41 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
                     ?.takeIf { it.isNotBlank() }
                     ?.let { runCatching { repo.decodeCatalog(it) }.getOrNull() }
 
-                if (forceNetwork) {
-                    val config = prefs.sourceConfigFlow.first()
-                    if (config.isConfigured()) {
-                        runCatching { repo.fetchCatalog(config) }
-                            .onSuccess { (fresh, rawJson) ->
-                                prefs.saveCachedCatalog(rawJson)
-                                catalog = fresh
-                            }
+                var networkFailed = false
+                val workCompleted = withTimeoutOrNull(7_500L) {
+                    if (forceNetwork) {
+                        val config = prefs.sourceConfigFlow.first()
+                        if (config.isConfigured()) {
+                            runCatching { repo.fetchCatalog(config) }
+                                .onSuccess { (fresh, rawJson) ->
+                                    prefs.saveCachedCatalog(rawJson)
+                                    catalog = fresh
+                                }
+                                .onFailure {
+                                    networkFailed = true
+                                }
+                        }
                     }
+
+                    val item = CatalogLogic.pickWidgetRecommended(catalog, watchedIds)
+                    val thumbBitmap = item?.let { fetchThumbnailBitmap(it) }
+                    renderAll(context, appWidgetManager, appWidgetIds, item, thumbBitmap, networkFailed)
+                    true
                 }
 
-                val item = CatalogLogic.pickWidgetRecommended(catalog, watchedIds)
-                val thumbBitmap = item?.let { fetchThumbnailBitmap(it) }
-
-                renderAll(context, appWidgetManager, appWidgetIds, item, thumbBitmap)
+                if (workCompleted == null) {
+                    val fallbackItem = CatalogLogic.pickWidgetRecommended(catalog, watchedIds)
+                    renderAll(context, appWidgetManager, appWidgetIds, fallbackItem, null, networkFailed = true)
+                }
             } finally {
+                refreshInFlight.set(false)
                 pendingResult.finish()
             }
         }
     }
 
     private fun fetchThumbnailBitmap(item: StreamItem): Bitmap? {
-        val candidates = CatalogLogic.thumbnailCandidates(item)
+        val candidates = CatalogLogic.thumbnailCandidates(item).take(2)
         if (candidates.isEmpty()) return null
 
         for (url in candidates) {
@@ -104,13 +121,29 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
                 widgetHttpClient.newCall(req).execute().use { res ->
                     if (!res.isSuccessful) return@use null
                     val bytes = res.body?.bytes() ?: return@use null
-                    val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@use null
-                    scaleForWidget(decoded, maxWidth = 480)
+                    decodeDownsampled(bytes, maxWidth = 360)
                 }
             }.getOrNull()
             if (bitmap != null) return bitmap
         }
         return null
+    }
+
+    private fun decodeDownsampled(bytes: ByteArray, maxWidth: Int): Bitmap? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+
+        var sampleSize = 1
+        while (bounds.outWidth / (sampleSize * 2) >= maxWidth) {
+            sampleSize *= 2
+        }
+        val opts = BitmapFactory.Options().apply {
+            inSampleSize = sampleSize
+            inPreferredConfig = Bitmap.Config.RGB_565
+        }
+        val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts) ?: return null
+        return scaleForWidget(decoded, maxWidth)
     }
 
     private fun scaleForWidget(src: Bitmap, maxWidth: Int): Bitmap {
@@ -128,9 +161,11 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
         appWidgetIds: IntArray,
         item: StreamItem?,
         thumbBitmap: Bitmap?,
+        networkFailed: Boolean,
     ) {
+        val stamp = SimpleDateFormat("HH:mm", Locale.JAPAN).format(Date())
         for (widgetId in appWidgetIds) {
-            val views = buildRemoteViews(context, item, thumbBitmap)
+            val views = buildRemoteViews(context, item, thumbBitmap, stamp, networkFailed)
             appWidgetManager.updateAppWidget(widgetId, views)
         }
     }
@@ -139,6 +174,8 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
         context: Context,
         item: StreamItem?,
         thumbBitmap: Bitmap?,
+        updatedStamp: String,
+        networkFailed: Boolean,
     ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_stream_board)
 
@@ -165,9 +202,13 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
         views.setOnClickPendingIntent(R.id.widget_refresh_btn, refreshPending)
 
         if (item == null) {
-            views.setTextViewText(R.id.widget_badge, "🎬 おすすめ動画")
+            val emptyBadge = if (networkFailed) "⚠ 更新失敗" else "🎬 おすすめ動画 · $updatedStamp"
+            views.setTextViewText(R.id.widget_badge, emptyBadge)
             views.setViewVisibility(R.id.widget_empty, View.VISIBLE)
-            views.setTextViewText(R.id.widget_empty, "動画なし（↻で更新）")
+            views.setTextViewText(
+                R.id.widget_empty,
+                if (networkFailed) "取得に失敗しました（↻で再試行）" else "動画なし（↻で更新）",
+            )
             views.setViewVisibility(R.id.widget_card, View.GONE)
             views.setOnClickPendingIntent(R.id.widget_empty, openAppPending)
             return views
@@ -176,11 +217,12 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
         views.setViewVisibility(R.id.widget_empty, View.GONE)
         views.setViewVisibility(R.id.widget_card, View.VISIBLE)
 
-        val badgeText = when {
+        val baseBadge = when {
             item.streamState == "live" -> "🔴 配信中"
             item.tabKey == "vcrstory" -> "🎬 VCRおすすめ"
             else -> "🎬 おすすめ動画"
         }
+        val badgeText = if (networkFailed) "⚠ $baseBadge（キャッシュ）" else "$baseBadge · $updatedStamp"
         views.setTextViewText(R.id.widget_badge, badgeText)
         views.setTextViewText(R.id.widget_item_title, item.title)
 
@@ -222,12 +264,13 @@ class StreamBoardWidgetProvider : AppWidgetProvider() {
 
     companion object {
         const val ACTION_REFRESH = "com.youtubenotifier.app.widget.ACTION_REFRESH"
+        private val refreshInFlight = AtomicBoolean(false)
 
         private val widgetHttpClient: OkHttpClient by lazy {
             OkHttpClient.Builder()
-                .connectTimeout(4, TimeUnit.SECONDS)
-                .readTimeout(4, TimeUnit.SECONDS)
-                .callTimeout(6, TimeUnit.SECONDS)
+                .connectTimeout(3, TimeUnit.SECONDS)
+                .readTimeout(3, TimeUnit.SECONDS)
+                .callTimeout(4, TimeUnit.SECONDS)
                 .build()
         }
 
