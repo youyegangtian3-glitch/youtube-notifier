@@ -1,66 +1,66 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T00:33:45.227Z",
+  "generatedAt": "2026-12-16T00:34:59.926Z",
   "retentionPolicy": {
     "missedDays": 7,
     "missedDateBasis": "firstSeenAt (終了日時不明時の代替基準)",
     "liveStaleMinutes": 120
   },
   "counts": {
-    "total": 98,
+    "total": 103,
     "live": 0,
     "upcoming": 0,
     "upcomingWeek": 0,
-    "missed": 98
+    "missed": 103
   },
   "channelStatuses": {
     "@masui99": {
       "name": "麻酔 (崩壊スターレイル配信)",
-      "status": "fetch_error",
-      "lastCheckedAt": "2026-12-16T00:33:45.227Z",
-      "lastSucceededAt": "2026-12-15T14:45:51.190Z"
+      "status": "ok",
+      "lastCheckedAt": "2026-12-16T00:34:59.926Z",
+      "lastSucceededAt": "2026-12-16T00:34:59.926Z"
     },
     "@KENTSUMESHI1030": {
       "name": "けんつめし",
       "status": "ok",
-      "lastCheckedAt": "2026-12-16T00:33:45.227Z",
-      "lastSucceededAt": "2026-12-16T00:33:45.227Z"
+      "lastCheckedAt": "2026-12-16T00:34:59.926Z",
+      "lastSucceededAt": "2026-12-16T00:34:59.926Z"
     },
     "@けんつめしストグラ": {
       "name": "けんつめしと飯田けんつ【ストグラ】",
       "status": "ok",
-      "lastCheckedAt": "2026-12-16T00:33:45.227Z",
-      "lastSucceededAt": "2026-12-16T00:33:45.227Z"
+      "lastCheckedAt": "2026-12-16T00:34:59.926Z",
+      "lastSucceededAt": "2026-12-16T00:34:59.926Z"
     },
     "@Nichijo_Gumi": {
       "name": "日常組",
       "status": "ok",
-      "lastCheckedAt": "2026-12-16T00:33:45.227Z",
-      "lastSucceededAt": "2026-12-16T00:33:45.227Z"
+      "lastCheckedAt": "2026-12-16T00:34:59.926Z",
+      "lastSucceededAt": "2026-12-16T00:34:59.926Z"
     },
     "@ごちゃマイの日常切り抜きch": {
       "name": "ごちゃマイの日常(切り抜きch)",
       "status": "ok",
-      "lastCheckedAt": "2026-12-16T00:33:45.227Z",
-      "lastSucceededAt": "2026-12-16T00:33:45.227Z"
+      "lastCheckedAt": "2026-12-16T00:34:59.926Z",
+      "lastSucceededAt": "2026-12-16T00:34:59.926Z"
     },
     "@Houkaistarrail_jp": {
       "name": "崩壊：スターレイル 公式",
       "status": "ok",
-      "lastCheckedAt": "2026-12-16T00:33:45.227Z",
-      "lastSucceededAt": "2026-12-16T00:33:45.227Z"
+      "lastCheckedAt": "2026-12-16T00:34:59.926Z",
+      "lastSucceededAt": "2026-12-16T00:34:59.926Z"
     },
     "__discovery__:崩壊スターレイル": {
       "name": "崩壊スターレイル 人気配信検知",
       "status": "ok",
-      "lastCheckedAt": "2026-12-16T00:33:45.227Z",
-      "lastSucceededAt": "2026-12-16T00:33:45.227Z"
+      "lastCheckedAt": "2026-12-16T00:34:59.926Z",
+      "lastSucceededAt": "2026-12-16T00:34:59.926Z"
     },
     "__discovery__:vcrstory": {
       "name": "VCR STORY 人気横動画検知",
       "status": "ok",
-      "lastCheckedAt": "2026-12-16T00:33:45.227Z",
-      "lastSucceededAt": "2026-12-16T00:33:45.227Z"
+      "lastCheckedAt": "2026-12-16T00:34:59.926Z",
+      "lastSucceededAt": "2026-12-16T00:34:59.926Z"
     }
   },
   "items": [
@@ -71,10 +71,10 @@
       "channelName": "麻酔 (崩壊スターレイル配信)",
       "channelUrl": "https://www.youtube.com/@masui99",
       "url": "https://www.youtube.com/watch?v=jUzB4eevTiM",
-      "thumbnail": "https://i.ytimg.com/vi/jUzB4eevTiM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC6Vo_BhEoqwmFdwbLT7tl20jhUGA",
+      "thumbnail": "https://i.ytimg.com/vi/jUzB4eevTiM/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLB9GMtW2dFnkwDxlbIm4w-JRrplRw",
       "streamState": "archive",
       "scheduledStartAt": null,
-      "timeText": "2 時間前 に配信済み",
+      "timeText": "11 時間前 に配信済み",
       "viewers": null,
       "views": null,
       "tabKey": null,
@@ -86,8 +86,8 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-15T07:44:35.086Z",
-      "observedAt": "2026-12-15T14:45:51.190Z",
-      "stale": true
+      "observedAt": "2026-12-16T00:34:59.926Z",
+      "stale": false
     },
     {
       "videoId": "xELH9OZAfjM",
@@ -112,7 +112,127 @@
       ],
       "firstSeenAt": "2026-12-14T12:36:46.060Z",
       "observedAt": "2026-12-15T02:53:23.151Z",
-      "stale": true
+      "stale": false
+    },
+    {
+      "videoId": "k_0Y43ss6l4",
+      "title": "【VCR STORY】3日目にギャング「スノーラビット」を結成し伊波たちとイナイレネタで盛り上がるぶっさん【英リサ/兎咲ミミ/ぶいすぽ/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "ぶいすぽ暮らし",
+      "channelUrl": "https://www.youtube.com/@vfilm_YouTube",
+      "url": "https://www.youtube.com/watch?v=k_0Y43ss6l4",
+      "thumbnail": "https://i.ytimg.com/vi/k_0Y43ss6l4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCQTHeXjN0JSv4DJLR48fxDvbzyKw",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 26,353 回視聴 · 5 時間前",
+      "viewers": null,
+      "views": 26353,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2026-12-16T00:34:59.926Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
+      "stale": false
+    },
+    {
+      "videoId": "KkG1if3DSsU",
+      "title": "「幼女が来る」と聞いた時の反応でハモってしまう英リサとkamito、柊ツルギが自分の悪口を言っていると聞いて確かめるのせさん【VCR STORY/一ノ瀬うるは/ぶいすぽ/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "ぶいすぽ倶楽部【切り抜き】",
+      "channelUrl": "https://www.youtube.com/@VspoClub",
+      "url": "https://www.youtube.com/watch?v=KkG1if3DSsU",
+      "thumbnail": "https://i.ytimg.com/vi/KkG1if3DSsU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBPWDtr27aoHXeH0YzZrRTYIu_itQ",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 25,615 回視聴 · 4 時間前",
+      "viewers": null,
+      "views": 25615,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2026-12-16T00:34:59.926Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
+      "stale": false
+    },
+    {
+      "videoId": "5b5Cx6puaiM",
+      "title": "サイネのヘリ操縦の餌食になるSHAKA【銀城サイネ/VCR STORY/ぶいすぽ/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "Vで生きる猫【Vtuber小ネタ・雑学】",
+      "channelUrl": "https://www.youtube.com/@v_cat_esports",
+      "url": "https://www.youtube.com/watch?v=5b5Cx6puaiM",
+      "thumbnail": "https://i.ytimg.com/vi/5b5Cx6puaiM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBq1xKgq7yyoxz3qdS5xOifCrBy6A",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 23,960 回視聴 · 15 時間前",
+      "viewers": null,
+      "views": 23960,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2026-12-16T00:34:59.926Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
+      "stale": false
+    },
+    {
+      "videoId": "Kmrx6fTubfY",
+      "title": "【まとめ】みみたやギャングに加入する３人（VCRSTORY３日目）【にじさんじ切り抜き/叶/一ノ瀬うるは/白波らむね/英リサ/兎咲ミミ/ぶいすぽ/VCRSTORY】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "白瀬",
+      "channelUrl": "https://www.youtube.com/@kirinuki_001",
+      "url": "https://www.youtube.com/watch?v=Kmrx6fTubfY",
+      "thumbnail": "https://i.ytimg.com/vi/Kmrx6fTubfY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgi4_YbZBhjg6gQg4KgB&rs=AOn4CLCg_Q7WqD34oFR2x2S2PJ1TMzxZHg",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 17,461 回視聴 · 2 時間前",
+      "viewers": null,
+      "views": 17461,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2026-12-16T00:34:59.926Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
+      "stale": false
+    },
+    {
+      "videoId": "Kp2pHw6wd5w",
+      "title": "【VCR STORY 2日目】スーパーで誘ったニート界隈の3人とハンティングに出かけて騒がしい3人に笑うれんくん【如月れん/黒炭酸/乾伸一郎/渡会雲雀/ぐちつぼ/GTA5/ぶいすぽ切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "シフォンのぶいすぽ更新ch",
+      "channelUrl": "https://www.youtube.com/@chiffon_tamani",
+      "url": "https://www.youtube.com/watch?v=Kp2pHw6wd5w",
+      "thumbnail": "https://i.ytimg.com/vi/Kp2pHw6wd5w/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAOpA5EaA9D4lCQ9KCCGH1gAef8vg",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 10,584 回視聴 · 6 時間前",
+      "viewers": null,
+      "views": 10584,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2026-12-16T00:34:59.926Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
+      "stale": false
     },
     {
       "videoId": "lwAszsxhyMY",
@@ -124,9 +244,9 @@
       "thumbnail": "https://i.ytimg.com/vi/lwAszsxhyMY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBfWitNyznPCg4Guqhq7rORNyKnJg",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 361,547 回視聴 · 17 時間前",
+      "timeText": "👁️ 362,310 回視聴 · 17 時間前",
       "viewers": null,
-      "views": 361547,
+      "views": 362310,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -135,7 +255,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -145,7 +265,7 @@
       "channelName": "SHAKAch",
       "channelUrl": "https://www.youtube.com/@SHAKAch",
       "url": "https://www.youtube.com/watch?v=qcCdlGspoH0",
-      "thumbnail": "https://i.ytimg.com/vi/qcCdlGspoH0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBWlccJ6WFPEHj5Iq1q3i0dE2mJiQ",
+      "thumbnail": "https://i.ytimg.com/vi/qcCdlGspoH0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiHw4TZBhjg6gQg4KgB&rs=AOn4CLABOOxv8yg4GTtKLzS1QfMR0if1Og",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 273,277 回視聴 · 13 時間前",
@@ -159,7 +279,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -183,7 +303,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -196,9 +316,9 @@
       "thumbnail": "https://i.ytimg.com/vi/IfrBmuRNyMM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBPr_a_0vHlMphs7pdk8yQaG4zaGQ",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 66,178 回視聴 · 1 日前",
+      "timeText": "👁️ 66,280 回視聴 · 1 日前",
       "viewers": null,
-      "views": 66178,
+      "views": 66280,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -207,7 +327,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -217,7 +337,7 @@
       "channelName": "KAMIto神クリップ【公認】",
       "channelUrl": "https://www.youtube.com/@kamito3536",
       "url": "https://www.youtube.com/watch?v=zCbNSWcOsHM",
-      "thumbnail": "https://i.ytimg.com/vi/zCbNSWcOsHM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiZn4bZBhjg6gQg4KgB&rs=AOn4CLApmU2SuVxccBUkOo8202oJTCct6w",
+      "thumbnail": "https://i.ytimg.com/vi/zCbNSWcOsHM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDY35PeLBzZn3Xj_kdWdEqjr3k0Qg",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 48,783 回視聴 · 5 時間前",
@@ -231,7 +351,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -255,7 +375,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -268,9 +388,9 @@
       "thumbnail": "https://i.ytimg.com/vi/rizsnV82Zo0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAIOIvms5Nc0isACmbRR6bCWpe5PQ",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 35,521 回視聴 · 3 時間前",
+      "timeText": "👁️ 36,786 回視聴 · 3 時間前",
       "viewers": null,
-      "views": 35521,
+      "views": 36786,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -279,7 +399,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -303,7 +423,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -313,7 +433,7 @@
       "channelName": "KAMIto神クリップ【公認】",
       "channelUrl": "https://www.youtube.com/@kamito3536",
       "url": "https://www.youtube.com/watch?v=FrVGwlTx0Vk",
-      "thumbnail": "https://i.ytimg.com/vi/FrVGwlTx0Vk/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDNrINZoRnAJ0aHk6YJQQhqkW_mcQ",
+      "thumbnail": "https://i.ytimg.com/vi/FrVGwlTx0Vk/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgj8sYbZBhjg6gQg4KgB&rs=AOn4CLDN9WCeh7LVjEVfSqrZOI233evXZA",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 30,940 回視聴 · 4 時間前",
@@ -327,7 +447,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -337,7 +457,7 @@
       "channelName": "巫神こん",
       "channelUrl": "https://www.youtube.com/@mikamikon",
       "url": "https://www.youtube.com/watch?v=r89TT68iKcY",
-      "thumbnail": "https://i.ytimg.com/vi/r89TT68iKcY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBySdCYZyZxPn_PcwuaNRmDZm_p5g",
+      "thumbnail": "https://i.ytimg.com/vi/r89TT68iKcY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjD2YLZBhjg6gQg4KgB&rs=AOn4CLDVNTjLQrg9EOdthjO1rVsS49n8yw",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 24,654 回視聴 · 14 時間前",
@@ -351,7 +471,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -361,12 +481,12 @@
       "channelName": "アップルパイ【にじさんじ切り抜き】",
       "channelUrl": "https://www.youtube.com/@apple_pie",
       "url": "https://www.youtube.com/watch?v=_37kdNLwdn8",
-      "thumbnail": "https://i.ytimg.com/vi/_37kdNLwdn8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAByH7RvXkZQ0NgcSrdCpVIT8Au6Q",
+      "thumbnail": "https://i.ytimg.com/vi/_37kdNLwdn8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjE7oPZBhjg6gQg4KgB&rs=AOn4CLCqQIrqxryl-Z4_JklQu5tjNMfXvw",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 24,152 回視聴 · 16 時間前",
+      "timeText": "👁️ 24,287 回視聴 · 16 時間前",
       "viewers": null,
-      "views": 24152,
+      "views": 24287,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -375,7 +495,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -399,7 +519,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -412,9 +532,9 @@
       "thumbnail": "https://i.ytimg.com/vi/Jvm_kOdjhMY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDkgZ6dffYB2lzeT60u2xkY4mSgJQ",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 23,619 回視聴 · 13 時間前",
+      "timeText": "👁️ 23,644 回視聴 · 13 時間前",
       "viewers": null,
-      "views": 23619,
+      "views": 23644,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -423,7 +543,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -436,9 +556,9 @@
       "thumbnail": "https://i.ytimg.com/vi/1alIzNkd79A/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDhG1DnTHRY7Bj3IdTiXXgkvbcPvw",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 12,715 回視聴 · 7 時間前",
+      "timeText": "👁️ 13,041 回視聴 · 7 時間前",
       "viewers": null,
-      "views": 12715,
+      "views": 13041,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -447,7 +567,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -472,7 +592,7 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-16T00:33:45.227Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -482,7 +602,7 @@
       "channelName": "小上和雄-Ogami Kazuo-",
       "channelUrl": "https://www.youtube.com/@ogamikazuo",
       "url": "https://www.youtube.com/watch?v=qx_AlLv8eB8",
-      "thumbnail": "https://i.ytimg.com/vi/qx_AlLv8eB8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC9qP_splGuAvbENuuzf8_k_D2khQ",
+      "thumbnail": "https://i.ytimg.com/vi/qx_AlLv8eB8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgij2__YBhjg6gQg4KgB&rs=AOn4CLDmXWxrHD4IZNTaygQuQBmgsEA8DA",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 125,361 回視聴 · 16 時間前",
@@ -496,7 +616,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T14:45:51.190Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -530,7 +650,7 @@
       "channelName": "Uruca ch /うるか",
       "channelUrl": "https://www.youtube.com/@CR_uruca",
       "url": "https://www.youtube.com/watch?v=D9GyxdHJWEc",
-      "thumbnail": "https://i.ytimg.com/vi/D9GyxdHJWEc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAfK1rz6PTY9QfMei1ZbRnr6qi9Uw",
+      "thumbnail": "https://i.ytimg.com/vi/D9GyxdHJWEc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgj6gIPZBhjg6gQg4KgB&rs=AOn4CLCOlfK7ig77jPiwWhyfjUx47M7LXA",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 87,934 回視聴 · 20 時間前",
@@ -544,7 +664,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T14:45:51.190Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -592,7 +712,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T14:45:51.190Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -602,7 +722,7 @@
       "channelName": "YY channel",
       "channelUrl": "https://www.youtube.com/@YYchannel-n4s",
       "url": "https://www.youtube.com/watch?v=VAXzxIRUTWM",
-      "thumbnail": "https://i.ytimg.com/vi/VAXzxIRUTWM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDzPcPTZkDGqn1MOc4VjgG2-IzSYg",
+      "thumbnail": "https://i.ytimg.com/vi/VAXzxIRUTWM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgi40f3YBhjg6gQg4KgB&rs=AOn4CLBCViTfJrbu3u7wbqna_-R7cV9Bag",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 45,821 回視聴 · 15 時間前",
@@ -616,7 +736,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T14:45:51.190Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -640,7 +760,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T14:45:51.190Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -653,9 +773,9 @@
       "thumbnail": "https://i.ytimg.com/vi/M-Wpa2BKzM0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCUH4nFcD5inYBG2QAjdCKakkdEuA",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 22,579 回視聴 · 10 時間前",
+      "timeText": "👁️ 30,717 回視聴 · 19 時間前",
       "viewers": null,
-      "views": 22579,
+      "views": 30717,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -664,7 +784,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T14:45:51.190Z",
-      "observedAt": "2026-12-15T14:45:51.190Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -689,6 +809,30 @@
       ],
       "firstSeenAt": "2026-12-15T14:45:51.190Z",
       "observedAt": "2026-12-15T14:45:51.190Z",
+      "stale": false
+    },
+    {
+      "videoId": "GU3Sq9ij9M4",
+      "title": "Saine Drives A Helicopter, But Hinano Is Riding A Roller Coaster  (VCR STORY / VSPO!) [Eng Subs]",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "hakdog subs",
+      "channelUrl": "https://www.youtube.com/@hakdogsubs",
+      "url": "https://www.youtube.com/watch?v=GU3Sq9ij9M4",
+      "thumbnail": "https://i.ytimg.com/vi/GU3Sq9ij9M4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBLwd8e2PLdre6DEQsI_b1uPzAV-w",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 15,130 回視聴 · 20 時間前",
+      "viewers": null,
+      "views": 15130,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2026-12-15T14:45:51.190Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -722,7 +866,7 @@
       "channelName": "おさめ。",
       "channelUrl": "https://www.youtube.com/@%E3%81%8A%E3%81%95%E3%82%81-poe",
       "url": "https://www.youtube.com/watch?v=dGktxii8MWg",
-      "thumbnail": "https://i.ytimg.com/vi/dGktxii8MWg/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBDa8vAVxCokA-LC9GFjV-fByTx5Q",
+      "thumbnail": "https://i.ytimg.com/vi/dGktxii8MWg/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjDp4PZBhjg6gQg4KgB&rs=AOn4CLCOdCvwMkgyI5OhkzEXVEAGwJv6QQ",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 14,058 回視聴 · 18 時間前",
@@ -736,31 +880,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T14:45:51.190Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
-      "stale": false
-    },
-    {
-      "videoId": "GU3Sq9ij9M4",
-      "title": "Saine Drives A Helicopter, But Hinano Is Riding A Roller Coaster  (VCR STORY / VSPO!) [Eng Subs]",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "hakdog subs",
-      "channelUrl": "https://www.youtube.com/@hakdogsubs",
-      "url": "https://www.youtube.com/watch?v=GU3Sq9ij9M4",
-      "thumbnail": "https://i.ytimg.com/vi/GU3Sq9ij9M4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBLwd8e2PLdre6DEQsI_b1uPzAV-w",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 10,188 回視聴 · 10 時間前",
-      "viewers": null,
-      "views": 10188,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-15T14:45:51.190Z",
-      "observedAt": "2026-12-15T14:45:51.190Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -773,7 +893,7 @@
       "thumbnail": "https://i.ytimg.com/vi/hCkeP5urHWg/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAEs7tQrjTDOjdVxdaOIGSbeY8YAw",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "12 時間前",
+      "timeText": "13 時間前",
       "viewers": null,
       "views": null,
       "tabKey": null,
@@ -785,7 +905,7 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-15T14:45:51.190Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -795,7 +915,7 @@
       "channelName": "ハセシン / HASESHIN",
       "channelUrl": "https://www.youtube.com/@XxHASESHINxX",
       "url": "https://www.youtube.com/watch?v=pdaW7BBFSH4",
-      "thumbnail": "https://i.ytimg.com/vi/pdaW7BBFSH4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD9muW6qrFtr9VT7ANcgal08X5nlA",
+      "thumbnail": "https://i.ytimg.com/vi/pdaW7BBFSH4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiLh4bZBhjg6gQg4KgB&rs=AOn4CLBUSe1bveiCFG4uoJ3Azbpgham5iQ",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 107,182 回視聴 · 22 時間前",
@@ -809,7 +929,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T11:01:44.395Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -833,7 +953,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T11:01:44.395Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -843,12 +963,12 @@
       "channelName": "柊ツルギ / Hiiragi Tsurugi",
       "channelUrl": "https://www.youtube.com/@HiiragiTsurugi",
       "url": "https://www.youtube.com/watch?v=yDLwP7xfXsA",
-      "thumbnail": "https://i.ytimg.com/vi/yDLwP7xfXsA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA24-33kGK5Eg1Srn49UT_HlmdLug",
+      "thumbnail": "https://i.ytimg.com/vi/yDLwP7xfXsA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiivILZBhjg6gQg4KgB&rs=AOn4CLBnm2cV6myrnZT6oe8kpwj1WGLmqw",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 281,489 回視聴 · 22 時間前",
+      "timeText": "👁️ 282,001 回視聴 · 22 時間前",
       "viewers": null,
-      "views": 281489,
+      "views": 282001,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -857,7 +977,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T10:51:47.794Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -881,7 +1001,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T10:51:47.794Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -891,7 +1011,7 @@
       "channelName": "そらぽしch(宙星ぱる)―Soraphoshi―",
       "channelUrl": "https://www.youtube.com/@SoraphoshiCH",
       "url": "https://www.youtube.com/watch?v=n_1HIncjt18",
-      "thumbnail": "https://i.ytimg.com/vi/n_1HIncjt18/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAeYSi0A9vTNnApZqs8dvpkTIx5Rg",
+      "thumbnail": "https://i.ytimg.com/vi/n_1HIncjt18/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjT_f_YBhjg6gQg4KgB&rs=AOn4CLCgm6kbxdAejLlJidkTtrrVj573jQ",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 48,061 回視聴 · 21 時間前",
@@ -905,7 +1025,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T10:51:47.794Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -929,7 +1049,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T10:51:47.794Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -942,9 +1062,9 @@
       "thumbnail": "https://i.ytimg.com/vi/kKhmx4RYJKI/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD9ySt__A7dUZ9bngBEiUQ5XhfRdw",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 44,185 回視聴 · 18 時間前",
+      "timeText": "👁️ 44,242 回視聴 · 18 時間前",
       "viewers": null,
-      "views": 44185,
+      "views": 44242,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -953,7 +1073,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T10:51:47.794Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -966,9 +1086,9 @@
       "thumbnail": "https://i.ytimg.com/vi/ktNmV8b0R2A/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDVytdwU2XmHtsN9FYUWBMiptuOMQ",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 30,950 回視聴 · 17 時間前",
+      "timeText": "👁️ 31,106 回視聴 · 17 時間前",
       "viewers": null,
-      "views": 30950,
+      "views": 31106,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -977,7 +1097,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T10:51:47.794Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -987,12 +1107,12 @@
       "channelName": "バーチャル債務者youtuber天開司",
       "channelUrl": "https://www.youtube.com/@tenkaitsukasa",
       "url": "https://www.youtube.com/watch?v=z9EMPWX4Vpg",
-      "thumbnail": "https://i.ytimg.com/vi/z9EMPWX4Vpg/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCf5dUpqPWx_GpOhvunYIlo-4m7dw",
+      "thumbnail": "https://i.ytimg.com/vi/z9EMPWX4Vpg/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgju34LZBhjg6gQg4KgB&rs=AOn4CLAFvmSAg4WXt7XM5HkUL8XJ8HSnIQ",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 28,764 回視聴 · 21 時間前",
+      "timeText": "👁️ 28,817 回視聴 · 21 時間前",
       "viewers": null,
-      "views": 28764,
+      "views": 28817,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -1001,7 +1121,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T10:51:47.794Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -1011,7 +1131,7 @@
       "channelName": "Selly Apex",
       "channelUrl": "https://www.youtube.com/@Selly_o55",
       "url": "https://www.youtube.com/watch?v=ppBDlieKieE",
-      "thumbnail": "https://i.ytimg.com/vi/ppBDlieKieE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBmfNSbmFt5L6m43Fh7iKhA41TEwQ",
+      "thumbnail": "https://i.ytimg.com/vi/ppBDlieKieE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgi504PZBhjg6gQg4KgB&rs=AOn4CLA9xLJnY1UIAERdUuGUhFoRSIiKWg",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 25,546 回視聴 · 17 時間前",
@@ -1025,7 +1145,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T10:51:47.794Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -1107,12 +1227,12 @@
       "channelName": "VTuver切り抜き隊",
       "channelUrl": "https://www.youtube.com/@vtuverkiri",
       "url": "https://www.youtube.com/watch?v=OAJtwUIR-H4",
-      "thumbnail": "https://i.ytimg.com/vi/OAJtwUIR-H4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBd2sHywasquNkxG5lqwW7jr_Ijiw",
+      "thumbnail": "https://i.ytimg.com/vi/OAJtwUIR-H4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgj3kILZBhjg6gQg4KgB&rs=AOn4CLAo5WGs886rKG-5NLA3jSFq_AzsCw",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 368,684 回視聴 · 1 日前",
+      "timeText": "👁️ 369,031 回視聴 · 1 日前",
       "viewers": null,
-      "views": 368684,
+      "views": 369031,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -1121,7 +1241,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T07:44:35.086Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -1131,7 +1251,7 @@
       "channelName": "Mondo",
       "channelUrl": "https://www.youtube.com/@Mondo2233",
       "url": "https://www.youtube.com/watch?v=Ag-85gzjYWo",
-      "thumbnail": "https://i.ytimg.com/vi/Ag-85gzjYWo/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAqY4io6WlPyTPMrtCveivkHgSZ5Q",
+      "thumbnail": "https://i.ytimg.com/vi/Ag-85gzjYWo/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgi3voLZBhjg6gQg4KgB&rs=AOn4CLB178t3EpNa_Uo_hKnbcYSF2S5rog",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 177,835 回視聴 · 22 時間前",
@@ -1145,7 +1265,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T07:44:35.086Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -1265,7 +1385,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T07:44:35.086Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -1275,7 +1395,7 @@
       "channelName": "たかやスペシャル",
       "channelUrl": "https://www.youtube.com/@takayaspecial",
       "url": "https://www.youtube.com/watch?v=4W36VJG6uAA",
-      "thumbnail": "https://i.ytimg.com/vi/4W36VJG6uAA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAM2qI6IESRGtixaS_M_7KoDitaHQ",
+      "thumbnail": "https://i.ytimg.com/vi/4W36VJG6uAA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgifk4PZBhjg6gQg4KgB&rs=AOn4CLDO3ErRgaOoInUanNJknvKuaX77Ag",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 65,839 回視聴 · 19 時間前",
@@ -1289,7 +1409,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T07:44:35.086Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -1323,7 +1443,7 @@
       "channelName": "ぶいの切り抜き集",
       "channelUrl": "https://www.youtube.com/@%E3%81%B6%E3%81%84%E5%88%87%E3%82%8A%E6%8A%9C%E3%81%8D%E9%9B%86",
       "url": "https://www.youtube.com/watch?v=m-zNmp2AL7g",
-      "thumbnail": "https://i.ytimg.com/vi/m-zNmp2AL7g/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDWYDT2oqbjg20BN3IyG42PZSU3SQ",
+      "thumbnail": "https://i.ytimg.com/vi/m-zNmp2AL7g/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjrp4TZBhjg6gQg4KgB&rs=AOn4CLC29z-h_c6kkr8ZtrxV9IM0SUF5tg",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "👁️ 35,250 回視聴 · 23 時間前",
@@ -1337,7 +1457,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T07:44:35.086Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -1395,12 +1515,12 @@
       "channelName": "かに",
       "channelUrl": "https://www.youtube.com/@ikaikairuka",
       "url": "https://www.youtube.com/watch?v=xfsWN9ozbJM",
-      "thumbnail": "https://i.ytimg.com/vi/xfsWN9ozbJM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAU4CgTv-6joJbezfa4LhRYG7kHQQ",
+      "thumbnail": "https://i.ytimg.com/vi/xfsWN9ozbJM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgj5roLZBhjg6gQg4KgB&rs=AOn4CLDV5fGw41p9DByjZ8lTfRd8h2qVvA",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 28,002 回視聴 · 23 時間前",
+      "timeText": "👁️ 28,031 回視聴 · 23 時間前",
       "viewers": null,
-      "views": 28002,
+      "views": 28031,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -1409,7 +1529,7 @@
         "discovery"
       ],
       "firstSeenAt": "2026-12-15T07:44:35.086Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -1554,7 +1674,7 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-15T07:44:35.086Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -1579,7 +1699,7 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-15T07:44:35.086Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -2228,7 +2348,7 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-14T12:36:46.060Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -2253,7 +2373,7 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-14T12:36:46.060Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -2278,7 +2398,7 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-14T12:36:46.060Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -2303,7 +2423,7 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-14T12:36:46.060Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -2328,7 +2448,7 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-14T12:36:46.060Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
@@ -2353,7 +2473,7 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-14T12:36:46.060Z",
-      "observedAt": "2026-12-16T00:33:45.227Z",
+      "observedAt": "2026-12-16T00:34:59.926Z",
       "stale": false
     },
     {
