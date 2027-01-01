@@ -1,69 +1,814 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T01:57:22.552Z",
+  "generatedAt": "2027-01-01T11:16:04.960Z",
   "retentionPolicy": {
     "missedDays": 7,
     "missedDateBasis": "firstSeenAt (終了日時不明時の代替基準)",
     "liveStaleMinutes": 120
   },
   "counts": {
-    "total": 102,
+    "total": 90,
     "live": 0,
     "upcoming": 0,
     "upcomingWeek": 0,
-    "missed": 102
+    "missed": 90
   },
   "channelStatuses": {
     "@masui99": {
       "name": "麻酔 (崩壊スターレイル配信)",
       "status": "ok",
-      "lastCheckedAt": "2027-01-01T01:57:22.552Z",
-      "lastSucceededAt": "2027-01-01T01:57:22.552Z"
+      "lastCheckedAt": "2027-01-01T11:16:04.960Z",
+      "lastSucceededAt": "2027-01-01T11:16:04.960Z"
     },
     "@KENTSUMESHI1030": {
       "name": "けんつめし",
       "status": "ok",
-      "lastCheckedAt": "2027-01-01T01:57:22.552Z",
-      "lastSucceededAt": "2027-01-01T01:57:22.552Z"
+      "lastCheckedAt": "2027-01-01T11:16:04.960Z",
+      "lastSucceededAt": "2027-01-01T11:16:04.960Z"
     },
     "@けんつめしストグラ": {
       "name": "けんつめしと飯田けんつ【ストグラ】",
       "status": "ok",
-      "lastCheckedAt": "2027-01-01T01:57:22.552Z",
-      "lastSucceededAt": "2027-01-01T01:57:22.552Z"
+      "lastCheckedAt": "2027-01-01T11:16:04.960Z",
+      "lastSucceededAt": "2027-01-01T11:16:04.960Z"
     },
     "@Nichijo_Gumi": {
       "name": "日常組",
       "status": "ok",
-      "lastCheckedAt": "2027-01-01T01:57:22.552Z",
-      "lastSucceededAt": "2027-01-01T01:57:22.552Z"
+      "lastCheckedAt": "2027-01-01T11:16:04.960Z",
+      "lastSucceededAt": "2027-01-01T11:16:04.960Z"
     },
     "@ごちゃマイの日常切り抜きch": {
       "name": "ごちゃマイの日常(切り抜きch)",
       "status": "ok",
-      "lastCheckedAt": "2027-01-01T01:57:22.552Z",
-      "lastSucceededAt": "2027-01-01T01:57:22.552Z"
+      "lastCheckedAt": "2027-01-01T11:16:04.960Z",
+      "lastSucceededAt": "2027-01-01T11:16:04.960Z"
     },
     "@Houkaistarrail_jp": {
       "name": "崩壊：スターレイル 公式",
       "status": "ok",
-      "lastCheckedAt": "2027-01-01T01:57:22.552Z",
-      "lastSucceededAt": "2027-01-01T01:57:22.552Z"
+      "lastCheckedAt": "2027-01-01T11:16:04.960Z",
+      "lastSucceededAt": "2027-01-01T11:16:04.960Z"
     },
     "__discovery__:崩壊スターレイル": {
       "name": "崩壊スターレイル 人気配信検知",
       "status": "ok",
-      "lastCheckedAt": "2027-01-01T01:57:22.552Z",
-      "lastSucceededAt": "2027-01-01T01:57:22.552Z"
+      "lastCheckedAt": "2027-01-01T11:16:04.960Z",
+      "lastSucceededAt": "2027-01-01T11:16:04.960Z"
     },
     "__discovery__:vcrstory": {
       "name": "VCR STORY 人気横動画検知",
       "status": "ok",
-      "lastCheckedAt": "2027-01-01T01:57:22.552Z",
-      "lastSucceededAt": "2027-01-01T01:57:22.552Z"
+      "lastCheckedAt": "2027-01-01T11:16:04.960Z",
+      "lastSucceededAt": "2027-01-01T11:16:04.960Z"
     }
   },
   "items": [
+    {
+      "videoId": "FU6-GnG8vwc",
+      "title": "【VCR STORY】葛葉の車をバンダナ柄に塗って、次の日に本人が来たら姿を隠す紫宮るな｜初対面から最終日までの絡みまとめ【ぶいすぽっ！/切り抜き/紫宮るな/葛葉】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "ぶいとこどり【切り抜き】",
+      "channelUrl": "https://www.youtube.com/@Vtokodori",
+      "url": "https://www.youtube.com/watch?v=FU6-GnG8vwc",
+      "thumbnail": "https://i.ytimg.com/vi/FU6-GnG8vwc/hq720_custom_3.jpg?sqp=CLSV3tkG-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDau-aS5bIBnYblVIK-pIx6O4L60w",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 155,677 回視聴 · 11 時間前",
+      "viewers": null,
+      "views": 155677,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "NTwcmtNT1Rk",
+      "title": "【メロちょま視点】リモーネ先生 VS ルンルン まとめ【VCR STORY】 #shorts #ルンルン #メロコ #リモーネ先生 #るんちょま #にじさんじ #切り抜き",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "ルンルンのぽんぽん",
+      "channelUrl": "https://www.youtube.com/@%E3%83%AB%E3%83%B3%E3%83%AB%E3%83%B3%E3%81%AE%E3%81%BD%E3%82%93%E3%81%BD%E3%82%93",
+      "url": "https://www.youtube.com/watch?v=NTwcmtNT1Rk",
+      "thumbnail": "https://i.ytimg.com/vi/NTwcmtNT1Rk/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCrL0HfJzXdSyHUeAgGBszx4aZXvA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 66,865 回視聴 · 13 時間前",
+      "viewers": null,
+      "views": 66865,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "qRLbcD6Czi4",
+      "title": "【VCR STORY】稲荷いろはをイジってたらオレンジvs紫の全面戦争に発展して笑いが止まらなくなるローレン【にじさんじ / 切り抜き / アマル / ボドカ / 柊ツルギ】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "白だし【にじさんじ切り抜き】",
+      "channelUrl": "https://www.youtube.com/@shirodashi",
+      "url": "https://www.youtube.com/watch?v=qRLbcD6Czi4",
+      "thumbnail": "https://i.ytimg.com/vi/qRLbcD6Czi4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAFken725657ggB7sL9_kGSVcRJeQ",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 51,591 回視聴 · 13 時間前",
+      "viewers": null,
+      "views": 51591,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "9TfAD-yoR5Y",
+      "title": "ゆらぎから涙のお礼電話がくるも、カードゲームの手を止めずに爆笑するけんき【VCR STORY / けんき切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "けんき",
+      "channelUrl": "https://www.youtube.com/@Kenki521",
+      "url": "https://www.youtube.com/watch?v=9TfAD-yoR5Y",
+      "thumbnail": "https://i.ytimg.com/vi/9TfAD-yoR5Y/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCIhUy17fh5ko_RNVWZnskE-WIOGQ",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 47,121 回視聴 · 5 時間前",
+      "viewers": null,
+      "views": 47121,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "vk_KIXWWrlk",
+      "title": "【VCR STORY】一日でハイクオリティの脱出部屋を完成させ、ズズをデスゲームへ招待する山黒音玄【山黒音玄/あおぎり高校/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "あおぎり高校きりぬき部【切り抜き】",
+      "channelUrl": "https://www.youtube.com/@%E3%81%8D%E3%82%8A%E3%81%AC%E3%81%8D%E9%83%A8",
+      "url": "https://www.youtube.com/watch?v=vk_KIXWWrlk",
+      "thumbnail": "https://i.ytimg.com/vi/vk_KIXWWrlk/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB4ZfgtnYPeCxhP_0Km-ef0kDSfPA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 44,561 回視聴 · 13 時間前",
+      "viewers": null,
+      "views": 44561,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "dqYTp91Rrq0",
+      "title": "【VCR STORY15日目】轢かれてしまったコナンの周りで大合唱する怪盗キッドたち【ぶいすぽっ！/ 藍沢エマ】#VCRSTORY #SHENRIR",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "藍沢エマ / Aizawa Ema",
+      "channelUrl": "https://www.youtube.com/@AizawaEma",
+      "url": "https://www.youtube.com/watch?v=dqYTp91Rrq0",
+      "thumbnail": "https://i.ytimg.com/vi/dqYTp91Rrq0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAj9ejTRfN991BwO0FxAp-MIiIvkw",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 42,221 回視聴 · 8 時間前",
+      "viewers": null,
+      "views": 42221,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "L91KtP_GxIw",
+      "title": "【 VCR STORY 】塚原大地の決断に感動するうのらび【 卯埜らび切り抜き / 天鬼ぷるる / 塚原大地 / dtto. / けんき 】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "卯埜らび / Rabi Uno",
+      "channelUrl": "https://www.youtube.com/@UnoRabi",
+      "url": "https://www.youtube.com/watch?v=L91KtP_GxIw",
+      "thumbnail": "https://i.ytimg.com/vi/L91KtP_GxIw/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBpbhlnQiNc17kXjdOPnPKgGnrv_Q",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 34,202 回視聴 · 8 時間前",
+      "viewers": null,
+      "views": 34202,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "gX2GfhJrMj4",
+      "title": "【VCRSTORY】ノーリミ忘年会があったことをけっつんに伝える宙星ぱるwww",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "そらぽしch(宙星ぱる)―Soraphoshi―",
+      "channelUrl": "https://www.youtube.com/@SoraphoshiCH",
+      "url": "https://www.youtube.com/watch?v=gX2GfhJrMj4",
+      "thumbnail": "https://i.ytimg.com/vi/gX2GfhJrMj4/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBB6hWWuJakJ6s4H9fRh7aVfvWKkQ",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 30,028 回視聴 · 8 時間前",
+      "viewers": null,
+      "views": 30028,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "RQwdAxb8pLA",
+      "title": "【VCR STORY】完成度が高すぎるマイケルジャクソンに大爆笑するメカニック店員一同/人生初スロットに挑戦した結果、わけも分からないまま勝ち続ける夕刻ロベル【夕刻ロベル/ホロスターズ】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "ホロホロ劇場【切り抜き】",
+      "channelUrl": "https://www.youtube.com/@holohologekijyo",
+      "url": "https://www.youtube.com/watch?v=RQwdAxb8pLA",
+      "thumbnail": "https://i.ytimg.com/vi/RQwdAxb8pLA/hq720_custom_2.jpg?sqp=CLSV3tkG-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAg_n8vSsRDyyh9e6OzWYVEpnoXyQ",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 25,190 回視聴 · 16 時間前",
+      "viewers": null,
+      "views": 25190,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "IjHXe2k1zrs",
+      "title": "【VCRSTORY10日目】クリスマスに一人で花摘みをしようとしてる薬師寺メイに困惑する小鈴りあん【小鈴りあん/薬師寺メイ/卯埜らび/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "【私の推し】切り抜きch",
+      "channelUrl": "https://www.youtube.com/@watasinoosi_Kirinuki",
+      "url": "https://www.youtube.com/watch?v=IjHXe2k1zrs",
+      "thumbnail": "https://i.ytimg.com/vi/IjHXe2k1zrs/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDiMlBzVtH7mArkfrn2sxi1AgvkPw",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 25,144 回視聴 · 8 時間前",
+      "viewers": null,
+      "views": 25144,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "u8FyrpE6MEM",
+      "title": "【VCR STORY】最強格の素質を感じた初心者と成長を感じたメンバーについて語るエイム【千凛あゆむ/小柳ロウ/rpr/莉犬/ボブサップエイム/BobSappAim/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "BobSappAim公式切り抜き",
+      "channelUrl": "https://www.youtube.com/@bobsappaim6615",
+      "url": "https://www.youtube.com/watch?v=u8FyrpE6MEM",
+      "thumbnail": "https://i.ytimg.com/vi/u8FyrpE6MEM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDzsdgS2k5dlUtVoFoP6e-OubCsig",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 23,152 回視聴 · 8 時間前",
+      "viewers": null,
+      "views": 23152,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "m34WXWVTnII",
+      "title": "中村悠一さんと内田雄馬さんに会って限界化したり日本語を褒められるリコ【Riko Solari/緋月ゆい/群青ロマン/ぶいすぽ/切り抜き】【VCR STORY】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "さもまるのアニメと音楽部【翻訳学習】",
+      "channelUrl": "https://www.youtube.com/@%E3%81%95%E3%82%82%E3%81%BE%E3%82%8B%E3%81%AE%E3%82%A2%E3%83%8B%E3%83%A1%E9%83%A8",
+      "url": "https://www.youtube.com/watch?v=m34WXWVTnII",
+      "thumbnail": "https://i.ytimg.com/vi/m34WXWVTnII/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBbT8FJ0pTjxm9P8zhw8x4Tkjg89w",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 16,091 回視聴 · 19 時間前",
+      "viewers": null,
+      "views": 16091,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "2uBEMyJFJkU",
+      "title": "SakuYui Pretend to Be Voice Actors to HoneyTrap a Streamer in VCR [Nijisanji ENG Sub - Shiina Yuika]",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "Virtualyzm",
+      "channelUrl": "https://www.youtube.com/@Virtualyzm",
+      "url": "https://www.youtube.com/watch?v=2uBEMyJFJkU",
+      "thumbnail": "https://i.ytimg.com/vi/2uBEMyJFJkU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCcKg9K18-3hXh8Qk6zlIaHXmVMwg",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 15,648 回視聴 · 12 時間前",
+      "viewers": null,
+      "views": 15648,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "7kr6ToDWwEw",
+      "title": "【#VCRSTORY】最恐のバグ発生/深海を喫煙所にする【寧々丸/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "寧々丸",
+      "channelUrl": "https://www.youtube.com/@nenemaru220",
+      "url": "https://www.youtube.com/watch?v=7kr6ToDWwEw",
+      "thumbnail": "https://i.ytimg.com/vi/7kr6ToDWwEw/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBUT_6-yGPV_D7y4329pZbu4NNCZQ",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 15,561 回視聴 · 8 時間前",
+      "viewers": null,
+      "views": 15561,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "HleSxpJHYQE",
+      "title": "真顔だったのに途中からちょけだすえいむ君とボスからの手紙で最終日を締めるCapella 【小柳ロウ/千凛あゆむ/Bobsappaim/Capella/VCR STORY/にじさんじ切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "にじとろう",
+      "channelUrl": "https://www.youtube.com/@nijitorou",
+      "url": "https://www.youtube.com/watch?v=HleSxpJHYQE",
+      "thumbnail": "https://i.ytimg.com/vi/HleSxpJHYQE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDGPFciNPMBb1YQvRaVkwgx93GCrw",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 15,365 回視聴 · 1 日前",
+      "viewers": null,
+      "views": 15365,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "W6Ejj4bQCNI",
+      "title": "【VCR STORY】にじさんじだけの合言葉（？）でぺいんとを恐怖に陥れるエビオと葛葉 / 怪盗キッドになりきって大チョケをかますエビオたち【にじさんじ切り抜き/エクス・アルビオ】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "おれんじ【にじさんじ切り抜き】",
+      "channelUrl": "https://www.youtube.com/@orange_2434",
+      "url": "https://www.youtube.com/watch?v=W6Ejj4bQCNI",
+      "thumbnail": "https://i.ytimg.com/vi/W6Ejj4bQCNI/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAoggTvQgJlNroDV6ItEsFwTXSXSg",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 13,246 回視聴 · 9 時間前",
+      "viewers": null,
+      "views": 13246,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "htme1bx2oc8",
+      "title": "【VCR STORY】最終日にサーバールーム攻略リベンジを目指す一ノ瀬うるは達【ぶいすぽっ！/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "ぶいすぽ増刊号",
+      "channelUrl": "https://www.youtube.com/@vspo_zoukango",
+      "url": "https://www.youtube.com/watch?v=htme1bx2oc8",
+      "thumbnail": "https://i.ytimg.com/vi/htme1bx2oc8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAZutVGcSEdDwARfgTFROXFqas4zA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 13,164 回視聴 · 18 時間前",
+      "viewers": null,
+      "views": 13164,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "uYyo3Q0LPZQ",
+      "title": "They're fighting over Meloco so we brought the whole gang to watch [VCR STORY / Eng Sub]",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "Translaughter",
+      "channelUrl": "https://www.youtube.com/@Translaughter",
+      "url": "https://www.youtube.com/watch?v=uYyo3Q0LPZQ",
+      "thumbnail": "https://i.ytimg.com/vi/uYyo3Q0LPZQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAbeBRVdfOSZ-vCT4BY-UivJDnqkw",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 13,029 回視聴 · 21 時間前",
+      "viewers": null,
+      "views": 13029,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "d53u3AysROs",
+      "title": "【VCR STORY】ミニオンズ完結。相棒のいない最終日にあじゃが語る2週間の思い出【あじゃ/きなこ/GTA5/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "あじゃ",
+      "channelUrl": "https://www.youtube.com/@ajak0n",
+      "url": "https://www.youtube.com/watch?v=d53u3AysROs",
+      "thumbnail": "https://i.ytimg.com/vi/d53u3AysROs/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLBpoKi5ZFJpXrlRoDIRcRO4ic7yFQ",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 12,754 回視聴 · 23 時間前",
+      "viewers": null,
+      "views": 12754,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "JqYZAPqjz_w",
+      "title": "【VCR STORY】カペラ全員に手書きの手紙を用意したあゆゆと、泣きながら帰ってきたえでんにツッコむ小柳ロウ【千凛あゆむ／莉犬／たちばな／にじさんじ切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "わらびもち【にじさんじ切り抜き】",
+      "channelUrl": "https://www.youtube.com/@warabimochi_clips",
+      "url": "https://www.youtube.com/watch?v=JqYZAPqjz_w",
+      "thumbnail": "https://i.ytimg.com/vi/JqYZAPqjz_w/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCZl8pfXpSYob31OtS7h2EKqxdDIA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 11,999 回視聴 · 21 時間前",
+      "viewers": null,
+      "views": 11999,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "v6En3vPeA08",
+      "title": "GTA最終日の結婚式、四股がバレた瞬間のぶいすぽメンバー10人の反応まとめｗｗ【VCR STORY】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "すぽっとっ!",
+      "channelUrl": "https://www.youtube.com/@%E3%81%99%E3%81%BD%E3%81%A3%E3%81%A8%E3%81%A3",
+      "url": "https://www.youtube.com/watch?v=v6En3vPeA08",
+      "thumbnail": "https://i.ytimg.com/vi/v6En3vPeA08/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA8Yqi0ROrFkll_Zfbp2j81OhmF_w",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 11,980 回視聴 · 8 時間前",
+      "viewers": null,
+      "views": 11980,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "0Kh9j8khWQM",
+      "title": "Yoichi Yoru finally passes the police exam alongside Ars Almal [VCR STORY]",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "夜よいち",
+      "channelUrl": "https://www.youtube.com/@yoruyoichi_",
+      "url": "https://www.youtube.com/watch?v=0Kh9j8khWQM",
+      "thumbnail": "https://i.ytimg.com/vi/0Kh9j8khWQM/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLAR4K4PMjlRsmz_K2bA-KiUKUNrFA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 11,960 回視聴 · 4 時間前",
+      "viewers": null,
+      "views": 11960,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "fLWDlwsa_28",
+      "title": "【VCR STORY】サーバー初のパシフィック銀行強盗で利確しみんなにクリスマスプレゼントを配るあっとサンタ【にじさんじ/ぶいすぽ/STPR/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "あっと【AMPTAK】",
+      "channelUrl": "https://www.youtube.com/@AtToKun",
+      "url": "https://www.youtube.com/watch?v=fLWDlwsa_28",
+      "thumbnail": "https://i.ytimg.com/vi/fLWDlwsa_28/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBjBvi1EASaj8t26D08-7KyQuHqIw",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 11,806 回視聴 · 1 日前",
+      "viewers": null,
+      "views": 11806,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "qD8NlrxOylo",
+      "title": "【VCR STORY】狼の周りに集まる犬/えでん犬まとめ【小柳ロウ/にじさんじ/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "柊.【切り抜きch】",
+      "channelUrl": "https://www.youtube.com/@0517shuuu.",
+      "url": "https://www.youtube.com/watch?v=qD8NlrxOylo",
+      "thumbnail": "https://i.ytimg.com/vi/qD8NlrxOylo/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBB_uTJPLKTMdpBMZ12MIdf6g7C9w",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 11,530 回視聴 · 15 時間前",
+      "viewers": null,
+      "views": 11530,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "A7jEPQ1ci-g",
+      "title": "【 #vcrstory  】二股デートからまさかの親子誕生！？職場に息子を連れて行く天唄サウｗｗｗｗ【天唄サウ／宙星ぱる／レオスヴィンセント／関優太／ヘンディー】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "天唄サウ / amauta sau",
+      "channelUrl": "https://www.youtube.com/@amautasau",
+      "url": "https://www.youtube.com/watch?v=A7jEPQ1ci-g",
+      "thumbnail": "https://i.ytimg.com/vi/A7jEPQ1ci-g/hq720_custom_3.jpg?sqp=CLSV3tkG-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDUaXxs6JxF7hEOnoevz3Qs89DurA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 10,896 回視聴 · 8 時間前",
+      "viewers": null,
+      "views": 10896,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "tlsilLfyDJg",
+      "title": "「僕がリモ先で、リモ先はリモ先」叶と影武者を増やした一ノ瀬うるは、作戦会議で名前が渋滞するw【VCR STORY／ぶいすぽっ！切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "ぶいすぽの庭",
+      "channelUrl": "https://www.youtube.com/@vspo-garden",
+      "url": "https://www.youtube.com/watch?v=tlsilLfyDJg",
+      "thumbnail": "https://i.ytimg.com/vi/tlsilLfyDJg/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBnrGagepzIEJ_ebWlMf5eLBsn3gQ",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 10,741 回視聴 · 16 時間前",
+      "viewers": null,
+      "views": 10741,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "rPmeOENrUhQ",
+      "title": "【#vcrstory】柊ツルギの失言に大爆笑するおなつのにびたし【SHAKA/ローレン・イロアス/ボドカ/なるせ/寧々丸/小鈴りあん/ふぁんきぃ/marunnn/しろまんた/個人勢VTuber】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "おなつのにびたし / Onatsu no Nibitashi",
+      "channelUrl": "https://www.youtube.com/@o72nonibitashi",
+      "url": "https://www.youtube.com/watch?v=rPmeOENrUhQ",
+      "thumbnail": "https://i.ytimg.com/vi/rPmeOENrUhQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDdbhE-mNPOiIdrQAu_7FVoPmJMqA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 10,662 回視聴 · 8 時間前",
+      "viewers": null,
+      "views": 10662,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "nUiWnkOy6u4",
+      "title": "【#VCRSTORY】3回目の貨物列車強盗を爆速回収作戦で完全利確を成功させる紫ギャング”ポローニア クレイン”【寧々丸/柊ツルギ/らっだぁ/わきを/AlphaAzur/marunnn】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "marunnn【まるーんチャンネル】",
+      "channelUrl": "https://www.youtube.com/@marunnn",
+      "url": "https://www.youtube.com/watch?v=nUiWnkOy6u4",
+      "thumbnail": "https://i.ytimg.com/vi/nUiWnkOy6u4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD9WXZRhrYtSavo7ZPrZDDn6U8rFw",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 10,275 回視聴 · 8 時間前",
+      "viewers": null,
+      "views": 10275,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "McDvr6F-hig",
+      "title": "【ストグラ2】市が作ったおみくじが格安販売されることを知って激怒するお結びメンバーと飯田けんつ【けんつめし/ジョアンナ町田/ほのぼの山すごす/天羽よつは/惑朽ルーシー/音姫みつお】",
+      "channelKey": "@けんつめしストグラ",
+      "channelName": "けんつめしと飯田けんつ【ストグラ】",
+      "channelUrl": "https://www.youtube.com/@%E3%81%91%E3%82%93%E3%81%A4%E3%82%81%E3%81%97%E3%82%B9%E3%83%88%E3%82%B0%E3%83%A9",
+      "url": "https://www.youtube.com/watch?v=McDvr6F-hig",
+      "thumbnail": "https://i.ytimg.com/vi/McDvr6F-hig/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCt1GZKrJiC1cpKErJPlMCY1qcvWQ",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "3 時間前",
+      "viewers": null,
+      "views": null,
+      "tabKey": null,
+      "tags": [
+        "oshi",
+        "game"
+      ],
+      "sources": [
+        "channel"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "_ys8uyEFBy0",
+      "title": "【マインクラフト】この世界では自分達で考えた法律に違反すると即逮捕されます【日常組】",
+      "channelKey": "@Nichijo_Gumi",
+      "channelName": "日常組",
+      "channelUrl": "https://www.youtube.com/@Nichijo_Gumi",
+      "url": "https://www.youtube.com/watch?v=_ys8uyEFBy0",
+      "thumbnail": "https://i.ytimg.com/vi/_ys8uyEFBy0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDdNGrH0WzNMZQkDmFwN3689svFRQ",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "3 時間前",
+      "viewers": null,
+      "views": null,
+      "tabKey": null,
+      "tags": [
+        "oshi"
+      ],
+      "sources": [
+        "channel"
+      ],
+      "firstSeenAt": "2027-01-01T11:16:04.960Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "2He7eLjecF0",
+      "title": "【夫婦】SHAKA ×ごりら(川上とと)の絡みまとめ【VCR STORY GTA】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "【切り抜き】SHAKAファンの作業部屋　",
+      "channelUrl": "https://www.youtube.com/@SHAKAch_CLIPS",
+      "url": "https://www.youtube.com/watch?v=2He7eLjecF0",
+      "thumbnail": "https://i.ytimg.com/vi/2He7eLjecF0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBrV9Da-dE1je4O1TaM04klzTGeSg",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 116,954 回視聴 · 12 時間前",
+      "viewers": null,
+      "views": 116954,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
     {
       "videoId": "UmbjA7p2nww",
       "title": "バケモノ×ト×バケモノ【 VCR STORY 】【 SqLA 】",
@@ -98,9 +843,9 @@
       "thumbnail": "https://i.ytimg.com/vi/nzicEVaB5MA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDEDRfhxRWYDJzHkeMOEYpIfUbneA",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 50,397 回視聴 · 9 時間前",
+      "timeText": "👁️ 79,340 回視聴 · 19 時間前",
       "viewers": null,
-      "views": 50397,
+      "views": 79340,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -109,7 +854,7 @@
         "discovery"
       ],
       "firstSeenAt": "2027-01-01T01:57:22.552Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
       "stale": false
     },
     {
@@ -119,12 +864,12 @@
       "channelName": "ぶいすぽの庭",
       "channelUrl": "https://www.youtube.com/@vspo-garden",
       "url": "https://www.youtube.com/watch?v=E-WeYcxwXBE",
-      "thumbnail": "https://i.ytimg.com/vi/E-WeYcxwXBE/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLBOu2UpSR2_Y2au4Vjomfd3f_pEjQ",
+      "thumbnail": "https://i.ytimg.com/vi/E-WeYcxwXBE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAwiGbPhB3SSfzWn43tz8-wgGl7pQ",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "👁️ 44,365 回視聴 · 15 時間前",
+      "timeText": "👁️ 73,185 回視聴 · 1 日前",
       "viewers": null,
-      "views": 44365,
+      "views": 73185,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -133,7 +878,31 @@
         "discovery"
       ],
       "firstSeenAt": "2027-01-01T01:57:22.552Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "vkl11legi5s",
+      "title": "【VCR STORY】\"まみむめう\"と邂逅する、シリアスなちょまとメロちを覗きながらガヤをしちゃうれんくん【如月れん/ルンルン/狂蘭メロコ/リモーネ先生/わいわい/GTA5/ぶいすぽ切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "シフォンのぶいすぽ更新ch",
+      "channelUrl": "https://www.youtube.com/@chiffon_tamani",
+      "url": "https://www.youtube.com/watch?v=vkl11legi5s",
+      "thumbnail": "https://i.ytimg.com/vi/vkl11legi5s/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA-g9NbPhTIAAYTuYvNpA8enLIoDA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 64,815 回視聴 · 12 時間前",
+      "viewers": null,
+      "views": 64815,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
       "stale": false
     },
     {
@@ -158,6 +927,30 @@
       ],
       "firstSeenAt": "2027-01-01T01:57:22.552Z",
       "observedAt": "2027-01-01T01:57:22.552Z",
+      "stale": false
+    },
+    {
+      "videoId": "gfJFjlhjzRQ",
+      "title": "【#VCRSTORY】総集編／赤ギャング加入から最終日まで、SHENRIRの軌跡【Middleeetv】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "Middleeetv",
+      "channelUrl": "https://www.youtube.com/@Middleeetv",
+      "url": "https://www.youtube.com/watch?v=gfJFjlhjzRQ",
+      "thumbnail": "https://i.ytimg.com/vi/gfJFjlhjzRQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDSqWWVd91jjcfVoB8jbWxk9pfViA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 37,713 回視聴 · 18 時間前",
+      "viewers": null,
+      "views": 37713,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
       "stale": false
     },
     {
@@ -281,6 +1074,30 @@
       "stale": false
     },
     {
+      "videoId": "1oS6p0a8S9s",
+      "title": "【VCR STORY 最終日】VCRSTORY最終日にめあたむと全部語り合うあかりん【夢野あかり/ぶいすぽ切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "あかりん伝説永久保存版【ぶいすぽ切り抜き】",
+      "channelUrl": "https://www.youtube.com/@akarindensetu",
+      "url": "https://www.youtube.com/watch?v=1oS6p0a8S9s",
+      "thumbnail": "https://i.ytimg.com/vi/1oS6p0a8S9s/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDG_e9oNG7YwMAWMIRvOD8Ya6XY9w",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 23,279 回視聴 · 17 時間前",
+      "viewers": null,
+      "views": 23279,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
       "videoId": "qcjz0kuPWrk",
       "title": "【VCR STORY】上手すぎるサックス生演奏で閉店アナウンスをするパチスロ店員わきをに爆笑する歌衣メイカたち 【歌衣メイカ】",
       "channelKey": "__discovery__:vcrstory",
@@ -329,6 +1146,30 @@
       "stale": false
     },
     {
+      "videoId": "fpR_IE2a5k0",
+      "title": "【 VCRSTORY 】ポポ主催！！賞金10億円のデスゲーム！！負け犬たちに待っていたのは地獄の一発芸！？【家入ポポ/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "ポポのぽぽぽ切り抜き",
+      "channelUrl": "https://www.youtube.com/@%E3%83%9D%E3%83%9D%E3%81%AE%E3%81%BD%E3%81%BD%E3%81%BD%E5%88%87%E3%82%8A%E6%8A%9C%E3%81%8D",
+      "url": "https://www.youtube.com/watch?v=fpR_IE2a5k0",
+      "thumbnail": "https://i.ytimg.com/vi/fpR_IE2a5k0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDykNpdNAVSsH3xt5Uu7anC7lIazw",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 20,406 回視聴 · 21 時間前",
+      "viewers": null,
+      "views": 20406,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
       "videoId": "4W6YYuuAIxQ",
       "title": "【VCRSTORY】VCR最終日、釈迦を道連れにして自らも飛び降りるととみっくす【ととみっくす切り抜き】",
       "channelKey": "__discovery__:vcrstory",
@@ -350,6 +1191,54 @@
       ],
       "firstSeenAt": "2027-01-01T01:57:22.552Z",
       "observedAt": "2027-01-01T01:57:22.552Z",
+      "stale": false
+    },
+    {
+      "videoId": "ZnNHtqbUltI",
+      "title": "【VCRSTORY】Mondoにアタック成功!?友達料金!?めちゃくちゃ元気なスタンミ!ちゃんと食べてるかみんなに心配されるとおこ",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "とおこ",
+      "channelUrl": "https://www.youtube.com/@urs-no.1005",
+      "url": "https://www.youtube.com/watch?v=ZnNHtqbUltI",
+      "thumbnail": "https://i.ytimg.com/vi/ZnNHtqbUltI/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLCZb239rpW32xnR_AcEdV8-s1X6jQ",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 19,827 回視聴 · 1 日前",
+      "viewers": null,
+      "views": 19827,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "ovNxO2Da1lQ",
+      "title": "一人でオレンジギャングに喧嘩を売ったら案の定全員から追いかけられるCpt【VCR STORY/GTA5/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "Cpt",
+      "channelUrl": "https://www.youtube.com/@CR_Cpt",
+      "url": "https://www.youtube.com/watch?v=ovNxO2Da1lQ",
+      "thumbnail": "https://i.ytimg.com/vi/ovNxO2Da1lQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCUzotvj_KQmJznITCWitNu39XQwA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 18,542 回視聴 · 1 日前",
+      "viewers": null,
+      "views": 18542,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
       "stale": false
     },
     {
@@ -377,6 +1266,54 @@
       "stale": false
     },
     {
+      "videoId": "V9W5EkUbOqw",
+      "title": "hinano應援團 & 因kamito的飛天掃帚而興奮不已的hinano 等【VCR STORY/ぶいすぽ/橘ひなの/神楽めあ/花芽なずな/麻倉シノ/kamito】【VSPO中文】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "亀切_KameKiri",
+      "channelUrl": "https://www.youtube.com/@kamekiri-yxy",
+      "url": "https://www.youtube.com/watch?v=V9W5EkUbOqw",
+      "thumbnail": "https://i.ytimg.com/vi/V9W5EkUbOqw/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA8F8k2H61eKhR0227c5iAaUlGk_A",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 17,289 回視聴 · 23 時間前",
+      "viewers": null,
+      "views": 17289,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "Bhy7oM8CRw0",
+      "title": "Wuwu Teaches \"Arupi Urepi\" to Riko 【VCR STORY】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "Kochi Kocha",
+      "channelUrl": "https://www.youtube.com/@KochiKochaDayo",
+      "url": "https://www.youtube.com/watch?v=Bhy7oM8CRw0",
+      "thumbnail": "https://i.ytimg.com/vi/Bhy7oM8CRw0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD_m9dcyIE_bJbKHtbrlpl7Tcf7FA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 16,582 回視聴 · 22 時間前",
+      "viewers": null,
+      "views": 16582,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
       "videoId": "FFyvh3JyrNI",
       "title": "涙、爆笑、大抗争！これが俺らの土井ストーリー【VCR STORY】",
       "channelKey": "__discovery__:vcrstory",
@@ -401,54 +1338,6 @@
       "stale": false
     },
     {
-      "videoId": "ovNxO2Da1lQ",
-      "title": "一人でオレンジギャングに喧嘩を売ったら案の定全員から追いかけられるCpt【VCR STORY/GTA5/切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "Cpt",
-      "channelUrl": "https://www.youtube.com/@CR_Cpt",
-      "url": "https://www.youtube.com/watch?v=ovNxO2Da1lQ",
-      "thumbnail": "https://i.ytimg.com/vi/ovNxO2Da1lQ/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLBFgCibyVoEhxEVbp-JMsKXvrVj9w",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 15,183 回視聴 · 15 時間前",
-      "viewers": null,
-      "views": 15183,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2027-01-01T01:57:22.552Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "ZnNHtqbUltI",
-      "title": "【VCRSTORY】Mondoにアタック成功!?友達料金!?めちゃくちゃ元気なスタンミ!ちゃんと食べてるかみんなに心配されるとおこ",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "とおこ",
-      "channelUrl": "https://www.youtube.com/@urs-no.1005",
-      "url": "https://www.youtube.com/watch?v=ZnNHtqbUltI",
-      "thumbnail": "https://i.ytimg.com/vi/ZnNHtqbUltI/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAqoruZWfim9j3kEWBbMkeoNyUV-g",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 14,383 回視聴 · 15 時間前",
-      "viewers": null,
-      "views": 14383,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2027-01-01T01:57:22.552Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
       "videoId": "f5k_bFYu9RY",
       "title": "「めちゃくちゃ余る」50億当てて10億返すと豪語した英リサ、残高の桁を見直して急に弱気になるw【VCR STORY／ぶいすぽっ！切り抜き】",
       "channelKey": "__discovery__:vcrstory",
@@ -461,126 +1350,6 @@
       "timeText": "👁️ 13,967 回視聴 · 19 時間前",
       "viewers": null,
       "views": 13967,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2027-01-01T01:57:22.552Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "V9W5EkUbOqw",
-      "title": "hinano應援團 & 因kamito的飛天掃帚而興奮不已的hinano 等【VCR STORY/ぶいすぽ/橘ひなの/神楽めあ/花芽なずな/麻倉シノ/kamito】【VSPO中文】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "亀切_KameKiri",
-      "channelUrl": "https://www.youtube.com/@kamekiri-yxy",
-      "url": "https://www.youtube.com/watch?v=V9W5EkUbOqw",
-      "thumbnail": "https://i.ytimg.com/vi/V9W5EkUbOqw/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA8F8k2H61eKhR0227c5iAaUlGk_A",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 13,805 回視聴 · 14 時間前",
-      "viewers": null,
-      "views": 13805,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2027-01-01T01:57:22.552Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "Bhy7oM8CRw0",
-      "title": "Wuwu Teaches \"Arupi Urepi\" to Riko 【VCR STORY】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "Kochi Kocha",
-      "channelUrl": "https://www.youtube.com/@KochiKochaDayo",
-      "url": "https://www.youtube.com/watch?v=Bhy7oM8CRw0",
-      "thumbnail": "https://i.ytimg.com/vi/Bhy7oM8CRw0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD_m9dcyIE_bJbKHtbrlpl7Tcf7FA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 13,365 回視聴 · 12 時間前",
-      "viewers": null,
-      "views": 13365,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2027-01-01T01:57:22.552Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "fpR_IE2a5k0",
-      "title": "【 VCRSTORY 】ポポ主催！！賞金10億円のデスゲーム！！負け犬たちに待っていたのは地獄の一発芸！？【家入ポポ/切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ポポのぽぽぽ切り抜き",
-      "channelUrl": "https://www.youtube.com/@%E3%83%9D%E3%83%9D%E3%81%AE%E3%81%BD%E3%81%BD%E3%81%BD%E5%88%87%E3%82%8A%E6%8A%9C%E3%81%8D",
-      "url": "https://www.youtube.com/watch?v=fpR_IE2a5k0",
-      "thumbnail": "https://i.ytimg.com/vi/fpR_IE2a5k0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDykNpdNAVSsH3xt5Uu7anC7lIazw",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 13,040 回視聴 · 12 時間前",
-      "viewers": null,
-      "views": 13040,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2027-01-01T01:57:22.552Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "gfJFjlhjzRQ",
-      "title": "【#VCRSTORY】総集編／赤ギャング加入から最終日まで、SHENRIRの軌跡【Middleeetv】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "Middleeetv",
-      "channelUrl": "https://www.youtube.com/@Middleeetv",
-      "url": "https://www.youtube.com/watch?v=gfJFjlhjzRQ",
-      "thumbnail": "https://i.ytimg.com/vi/gfJFjlhjzRQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDSqWWVd91jjcfVoB8jbWxk9pfViA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 12,586 回視聴 · 8 時間前",
-      "viewers": null,
-      "views": 12586,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2027-01-01T01:57:22.552Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "1oS6p0a8S9s",
-      "title": "【VCR STORY 最終日】VCRSTORY最終日にめあたむと全部語り合うあかりん【夢野あかり/ぶいすぽ切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "あかりん伝説永久保存版【ぶいすぽ切り抜き】",
-      "channelUrl": "https://www.youtube.com/@akarindensetu",
-      "url": "https://www.youtube.com/watch?v=1oS6p0a8S9s",
-      "thumbnail": "https://i.ytimg.com/vi/1oS6p0a8S9s/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLDqHP6OWuxMTnAJBtSiRITlJzrDUw",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 12,403 回視聴 · 7 時間前",
-      "viewers": null,
-      "views": 12403,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -665,54 +1434,6 @@
       "stale": false
     },
     {
-      "videoId": "2He7eLjecF0",
-      "title": "【夫婦】SHAKA ×ごりら(川上とと)の絡みまとめ【VCR STORY GTA】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "【切り抜き】SHAKAファンの作業部屋　",
-      "channelUrl": "https://www.youtube.com/@SHAKAch_CLIPS",
-      "url": "https://www.youtube.com/watch?v=2He7eLjecF0",
-      "thumbnail": "https://i.ytimg.com/vi/2He7eLjecF0/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLCx5g_Wh_rcCu-bnSvMq1khuyKq1w",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 10,386 回視聴 · 2 時間前",
-      "viewers": null,
-      "views": 10386,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2027-01-01T01:57:22.552Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "vkl11legi5s",
-      "title": "【VCR STORY】\"まみむめう\"と邂逅する、シリアスなちょまとメロちを覗きながらガヤをしちゃうれんくん【如月れん/ルンルン/狂蘭メロコ/リモーネ先生/わいわい/GTA5/ぶいすぽ切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "シフォンのぶいすぽ更新ch",
-      "channelUrl": "https://www.youtube.com/@chiffon_tamani",
-      "url": "https://www.youtube.com/watch?v=vkl11legi5s",
-      "thumbnail": "https://i.ytimg.com/vi/vkl11legi5s/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA-g9NbPhTIAAYTuYvNpA8enLIoDA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 10,346 回視聴 · 3 時間前",
-      "viewers": null,
-      "views": 10346,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2027-01-01T01:57:22.552Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
       "videoId": "gpofX9aqddk",
       "title": "酢酸かのんと真面目なお話、兄弟すぎるRalph、まみむめう再びetc. 感動のフィナーレを迎えるVCR STORY遂に完結！サプライズゲストも登場！Last",
       "channelKey": "__discovery__:vcrstory",
@@ -746,7 +1467,7 @@
       "thumbnail": "https://i.ytimg.com/vi/mY4fKSITzTU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDH4o9kS4JVO6_86i1KObYyg9Ki8g",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "29 分前",
+      "timeText": "9 時間前",
       "viewers": null,
       "views": null,
       "tabKey": null,
@@ -758,7 +1479,7 @@
         "channel"
       ],
       "firstSeenAt": "2027-01-01T01:57:22.552Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
       "stale": false
     },
     {
@@ -834,6 +1555,30 @@
       "stale": false
     },
     {
+      "videoId": "0TA-kVjQq40",
+      "title": "Day 1 Digest of the Guy Who Joined the VCR 3 Days Before the Server Ends【VCR STORY】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "恭一郎のゲーム放送局",
+      "channelUrl": "https://www.youtube.com/@%E6%81%AD%E4%B8%80%E9%83%8E%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E6%94%BE%E9%80%81%E5%B1%80",
+      "url": "https://www.youtube.com/watch?v=0TA-kVjQq40",
+      "thumbnail": "https://i.ytimg.com/vi/0TA-kVjQq40/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAb8NxwyELLxwMfeANU97JL7KscsA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 135,689 回視聴 · 1 日前",
+      "viewers": null,
+      "views": 135689,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2026-12-31T19:56:34.753Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
       "videoId": "4LLjDe1B5fo",
       "title": "【VCR最終日】ぷー卍/チキってる奴いるぅ!?終了で男泣きする大地【塚原大地/天鬼ぷるる/セイブル/卯埜らび/小鈴りあん/乾伸一郎切り抜き】",
       "channelKey": "__discovery__:vcrstory",
@@ -870,30 +1615,6 @@
       "timeText": "👁️ 113,716 回視聴 · 1 日前",
       "viewers": null,
       "views": 113716,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T19:56:34.753Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "0TA-kVjQq40",
-      "title": "Day 1 Digest of the Guy Who Joined the VCR 3 Days Before the Server Ends【VCR STORY】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "恭一郎のゲーム放送局",
-      "channelUrl": "https://www.youtube.com/@%E6%81%AD%E4%B8%80%E9%83%8E%E3%81%AE%E3%82%B2%E3%83%BC%E3%83%A0%E6%94%BE%E9%80%81%E5%B1%80",
-      "url": "https://www.youtube.com/watch?v=0TA-kVjQq40",
-      "thumbnail": "https://i.ytimg.com/vi/0TA-kVjQq40/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAb8NxwyELLxwMfeANU97JL7KscsA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 83,300 回視聴 · 15 時間前",
-      "viewers": null,
-      "views": 83300,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -1026,6 +1747,54 @@
       "stale": false
     },
     {
+      "videoId": "VX9vC-n0DwU",
+      "title": "【VCR STORY】最高のギャングを作った巫神こん【石狩あかり/秋雪こはく/ミラン・ケストレル/とっぴー/切嘛/dtto./VanilLa/稲荷いろは/ハユン/アマル/うぉっか/おおはらMEN】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "巫神こん",
+      "channelUrl": "https://www.youtube.com/@mikamikon",
+      "url": "https://www.youtube.com/watch?v=VX9vC-n0DwU",
+      "thumbnail": "https://i.ytimg.com/vi/VX9vC-n0DwU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCVXOPK1LoVQ4wYLGapXvkmuSOlpA",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 22,061 回視聴 · 1 日前",
+      "viewers": null,
+      "views": 22061,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2026-12-31T19:56:34.753Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
+      "videoId": "-mrkfmN1AWM",
+      "title": "【VCR STORY】決意表明のエモートで出迎えようとするも全く締まらないすのらび【渋谷ハル/ネオポルテ/GTAⅤ/切り抜き】",
+      "channelKey": "__discovery__:vcrstory",
+      "channelName": "渋谷ハル",
+      "channelUrl": "https://www.youtube.com/@ShibuyaHAL",
+      "url": "https://www.youtube.com/watch?v=-mrkfmN1AWM",
+      "thumbnail": "https://i.ytimg.com/vi/-mrkfmN1AWM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBeM_kfAfFMDhXGDzpjTiNuhB7AkQ",
+      "streamState": "video",
+      "scheduledStartAt": null,
+      "timeText": "👁️ 21,960 回視聴 · 1 日前",
+      "viewers": null,
+      "views": 21960,
+      "tabKey": "vcrstory",
+      "tags": [
+        "game"
+      ],
+      "sources": [
+        "discovery"
+      ],
+      "firstSeenAt": "2026-12-31T19:56:34.753Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
+      "stale": false
+    },
+    {
       "videoId": "0_e1hi_FTHM",
       "title": "【VCR STORY総集編】推しのズズを「脱出部屋」に閉じ込めて本物の自分を当てさせるも、偽物を選ばれてしまう山黒音玄w（15日間）【あおぎり高校/切り抜き】",
       "channelKey": "__discovery__:vcrstory",
@@ -1110,54 +1879,6 @@
       "timeText": "👁️ 18,176 回視聴 · 18 時間前",
       "viewers": null,
       "views": 18176,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T19:56:34.753Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "VX9vC-n0DwU",
-      "title": "【VCR STORY】最高のギャングを作った巫神こん【石狩あかり/秋雪こはく/ミラン・ケストレル/とっぴー/切嘛/dtto./VanilLa/稲荷いろは/ハユン/アマル/うぉっか/おおはらMEN】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "巫神こん",
-      "channelUrl": "https://www.youtube.com/@mikamikon",
-      "url": "https://www.youtube.com/watch?v=VX9vC-n0DwU",
-      "thumbnail": "https://i.ytimg.com/vi/VX9vC-n0DwU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCVXOPK1LoVQ4wYLGapXvkmuSOlpA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 17,634 回視聴 · 15 時間前",
-      "viewers": null,
-      "views": 17634,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T19:56:34.753Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "-mrkfmN1AWM",
-      "title": "【VCR STORY】決意表明のエモートで出迎えようとするも全く締まらないすのらび【渋谷ハル/ネオポルテ/GTAⅤ/切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "渋谷ハル",
-      "channelUrl": "https://www.youtube.com/@ShibuyaHAL",
-      "url": "https://www.youtube.com/watch?v=-mrkfmN1AWM",
-      "thumbnail": "https://i.ytimg.com/vi/-mrkfmN1AWM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBeM_kfAfFMDhXGDzpjTiNuhB7AkQ",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 17,144 回視聴 · 14 時間前",
-      "viewers": null,
-      "views": 17144,
       "tabKey": "vcrstory",
       "tags": [
         "game"
@@ -1266,989 +1987,28 @@
       "stale": false
     },
     {
-      "videoId": "YifQW4lLp8c",
-      "title": "【VCR STORY】パチスロVCR最終日/1玉100万最大50億当たり台で盛り上がる/不破湊結婚式ウォチパ/店員や運営さん皆に感謝を話すイブラヒム【にじさんじ切り抜き/イブラヒム/GTA】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "VTuver切り抜き隊",
-      "channelUrl": "https://www.youtube.com/@vtuverkiri",
-      "url": "https://www.youtube.com/watch?v=YifQW4lLp8c",
-      "thumbnail": "https://i.ytimg.com/vi/YifQW4lLp8c/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB4H3sGRuOWxXNQP4PFZ9RXXo0dxQ",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 165,765 回視聴 · 23 時間前",
-      "viewers": null,
-      "views": 165765,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "nnLhKClVaxc",
-      "title": "【VCR STORY】ピンクギャングをウォチパ中、急にキレだす一ノ瀬うるはに戸惑うエビオたち/先の展開が読めすぎる作戦が案の定その通りになり爆笑するエビオ【にじさんじ切り抜き/エクス・アルビオ】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "おれんじ【にじさんじ切り抜き】",
-      "channelUrl": "https://www.youtube.com/@orange_2434",
-      "url": "https://www.youtube.com/watch?v=nnLhKClVaxc",
-      "thumbnail": "https://i.ytimg.com/vi/nnLhKClVaxc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC14Xa1bunAEMGduZi9pyJlFtF4Eg",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 143,807 回視聴 · 1 日前",
-      "viewers": null,
-      "views": 143807,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "1ZRGfcY62Rc",
-      "title": "【最終日まとめ】不破湊のカオスすぎる結婚式と打って変わってボスからの感謝の言葉に感動する葛葉のVCRSTORY最終日まとめ【にじさんじ/切り抜き/】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "【吹いたら負け】葛葉先生のしくじり【切り抜き】",
-      "channelUrl": "https://www.youtube.com/@kuzuha_kirinuki",
-      "url": "https://www.youtube.com/watch?v=1ZRGfcY62Rc",
-      "thumbnail": "https://i.ytimg.com/vi/1ZRGfcY62Rc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC2y1k0FTFFfiYpfxAlurmQQ3t8IA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 124,120 回視聴 · 1 日前",
-      "viewers": null,
-      "views": 124120,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T19:56:34.753Z",
-      "stale": false
-    },
-    {
-      "videoId": "h-Nc-tJTF5Q",
-      "title": "【VCR STORY】大女優たちを完璧に手配し不破湊を地獄へいざなう有能すぎる下請け業者【ローレン HYPE5 にじさんじ 切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "FPS切り抜きボット【ローレン・イロアス】",
-      "channelUrl": "https://www.youtube.com/@FPSkirinukiBOT",
-      "url": "https://www.youtube.com/watch?v=h-Nc-tJTF5Q",
-      "thumbnail": "https://i.ytimg.com/vi/h-Nc-tJTF5Q/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBY1IFVM-NFnVRSwaKwI6lpRbxmcA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 118,128 回視聴 · 1 日前",
-      "viewers": null,
-      "views": 118128,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "WyQ2xI6zUIg",
-      "title": "【まとめ】最終日を全力で楽しむ叶（VCRSTORY/スノラビ）【にじさんじ切り抜き/叶/一ノ瀬うるは/白波らむね/ぶいすぽ切り抜き/VCRSTORY】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "白瀬",
-      "channelUrl": "https://www.youtube.com/@kirinuki_001",
-      "url": "https://www.youtube.com/watch?v=WyQ2xI6zUIg",
-      "thumbnail": "https://i.ytimg.com/vi/WyQ2xI6zUIg/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCi-ZbnaUo803NfxsnciTA6lU7lKQ",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 115,776 回視聴 · 18 時間前",
-      "viewers": null,
-      "views": 115776,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "EokaZ0k8dPc",
-      "title": "次の街のプール清掃に燃える\"最高の逸材\"が現れ、おびえるKamito達【シヴァちゃんねる/SHAKA/神楽めあ/薬師寺メイ/ralph】【VCR STORY】【かみと切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "KAMIto神クリップ【公認】",
-      "channelUrl": "https://www.youtube.com/@kamito3536",
-      "url": "https://www.youtube.com/watch?v=EokaZ0k8dPc",
-      "thumbnail": "https://i.ytimg.com/vi/EokaZ0k8dPc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBRvgZTJVGY-1d2tPPbYCTdrZKbcA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 111,243 回視聴 · 1 日前",
-      "viewers": null,
-      "views": 111243,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "BRssshZkUaQ",
-      "title": "小鈴りあんから感謝を伝えられるのせさん、サーバールームで頭脳派を発揮して褒められるのせさん、最後なのに徒歩で逃げる事になるのせさん【VCR STORY/一ノ瀬うるは/ぶいすぽ/切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ぶいすぽ倶楽部【切り抜き】",
-      "channelUrl": "https://www.youtube.com/@VspoClub",
-      "url": "https://www.youtube.com/watch?v=BRssshZkUaQ",
-      "thumbnail": "https://i.ytimg.com/vi/BRssshZkUaQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB4FLGPj8vGcE9aAqjf1JMEGl5O1g",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 109,926 回視聴 · 1 日前",
-      "viewers": null,
-      "views": 109926,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T19:56:34.753Z",
-      "stale": false
-    },
-    {
-      "videoId": "_e-Y01ryfDA",
-      "title": "【#VCRSTORY】＃最終日 今回のVCR STORYを振り返り感想を語る叶【にじさんじ/叶/切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "Kanae Channel",
-      "channelUrl": "https://www.youtube.com/@Kanae",
-      "url": "https://www.youtube.com/watch?v=_e-Y01ryfDA",
-      "thumbnail": "https://i.ytimg.com/vi/_e-Y01ryfDA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB8tZYZrBm8XufRg7Lfeuk0FKQvQA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 102,893 回視聴 · 18 時間前",
-      "viewers": null,
-      "views": 102893,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "j7UX5AbLtuM",
-      "title": "初めての交流サーバーで不安だったけど参加してよかったと涙なからに話すルンルン【VCR STORY /にじさんじ/切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "へちょいるんちょま【ルンルン切り抜き】",
-      "channelUrl": "https://www.youtube.com/@hechoma_lunlun",
-      "url": "https://www.youtube.com/watch?v=j7UX5AbLtuM",
-      "thumbnail": "https://i.ytimg.com/vi/j7UX5AbLtuM/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBzSv96NN1kHel_pi_kJFmdWZKkiw",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 93,132 回視聴 · 21 時間前",
-      "viewers": null,
-      "views": 93132,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T19:56:34.753Z",
-      "stale": false
-    },
-    {
-      "videoId": "hR88BDRbhh4",
-      "title": "【VCR STORY】怪盗キッドの葛葉、警察ヘリの橘ひなのに大爆笑される｜13日目【にじさんじ/ぶいすぽっ！/切り抜き/葛葉/橘ひなの/不破湊/エクス・アルビオ】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ぶいとこどり【切り抜き】",
-      "channelUrl": "https://www.youtube.com/@Vtokodori",
-      "url": "https://www.youtube.com/watch?v=hR88BDRbhh4",
-      "thumbnail": "https://i.ytimg.com/vi/hR88BDRbhh4/hq720_custom_1.jpg?sqp=CJTm2tkG-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAlPnFHEiWCPWf-zfkmgxCaG1_6Tg",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 92,442 回視聴 · 20 時間前",
-      "viewers": null,
-      "views": 92442,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T19:56:34.753Z",
-      "stale": false
-    },
-    {
-      "videoId": "CwuBxYk9H7Q",
-      "title": "[VCR STORY] Gil finds a certain man on the final day [ Gil-kun / GTA5 ]",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ギルくん",
-      "channelUrl": "https://www.youtube.com/@giruru",
-      "url": "https://www.youtube.com/watch?v=CwuBxYk9H7Q",
-      "thumbnail": "https://i.ytimg.com/vi/CwuBxYk9H7Q/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLCm8WJg4YUMC7N_mi91q9BPd_macQ",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 80,886 回視聴 · 22 時間前",
-      "viewers": null,
-      "views": 80886,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "G0uVWrVst20",
-      "title": "【VCR STORY】みんなに慕われるメカニック店長ロベルの最終日まとめ【ホロスターズ切り抜き/夕刻ロベル】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ホロライブ切り抜き隊",
-      "channelUrl": "https://www.youtube.com/@hololive_kirinuki",
-      "url": "https://www.youtube.com/watch?v=G0uVWrVst20",
-      "thumbnail": "https://i.ytimg.com/vi/G0uVWrVst20/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB1DrzWxrsAKAAOofDYgcSLG08jNg",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 77,820 回視聴 · 1 日前",
-      "viewers": null,
-      "views": 77820,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "aByKF_-MPwA",
-      "title": "【ギャングよりギャング】さくゆい悪行集【VCR STORY/笹木咲/椎名唯華/にじさんじ切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "個人的保管庫",
-      "channelUrl": "https://www.youtube.com/@%E5%80%8B%E4%BA%BA%E7%9A%84%E4%BF%9D%E7%AE%A1%E5%BA%AB",
-      "url": "https://www.youtube.com/watch?v=aByKF_-MPwA",
-      "thumbnail": "https://i.ytimg.com/vi/aByKF_-MPwA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBisO36Myrio6UYBmyRupwUBR3c3Q",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 73,069 回視聴 · 19 時間前",
-      "viewers": null,
-      "views": 73069,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
       "videoId": "A5rkm_lb4pw",
       "title": "【VCRSTORY】最推し葛葉くんへのごっちゃんマイキーの推し活まとめ集２【ごっちゃん＠マイキー/切り抜き】",
       "channelKey": "@ごちゃマイの日常切り抜きch",
       "channelName": "ごちゃマイの日常(切り抜きch)",
       "channelUrl": "https://www.youtube.com/@%E3%81%94%E3%81%A1%E3%82%83%E3%83%9E%E3%82%A4%E3%81%AE%E6%97%A5%E5%B8%B8%E5%88%87%E3%82%8A%E6%8A%9C%E3%81%8Dch",
       "url": "https://www.youtube.com/watch?v=A5rkm_lb4pw",
-      "thumbnail": "https://i.ytimg.com/vi/A5rkm_lb4pw/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC8WUTpQlxHQLRdOKNjOmtQmi-_Uw",
+      "thumbnail": "https://i.ytimg.com/vi/A5rkm_lb4pw/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLCdBJSGgcKP3vWQ41v5nLJ_c00KIw",
       "streamState": "video",
       "scheduledStartAt": null,
-      "timeText": "22 時間前",
+      "timeText": "1 日前",
       "viewers": null,
-      "views": 69652,
-      "tabKey": "vcrstory",
+      "views": null,
+      "tabKey": null,
       "tags": [
         "oshi",
         "game"
       ],
       "sources": [
-        "channel",
-        "discovery"
+        "channel"
       ],
       "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "1ky-Ma215n0",
-      "title": "【VCR STORY14日目】フレネミー達の声援【ぶいすぽっ！/ 藍沢エマ】#VCRSTORY #SHENRIR",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "藍沢エマ / Aizawa Ema",
-      "channelUrl": "https://www.youtube.com/@AizawaEma",
-      "url": "https://www.youtube.com/watch?v=1ky-Ma215n0",
-      "thumbnail": "https://i.ytimg.com/vi/1ky-Ma215n0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCxGMgFPLhHd0PdhFM51FcPRYFwGQ",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 64,483 回視聴 · 22 時間前",
-      "viewers": null,
-      "views": 64483,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "YJZF7LPxISk",
-      "title": "ズズ『マイカオス・クリスマス』 Official Music (off vocal loop)【 #vcrstory #gta5 】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ズズちゃんねる!!!",
-      "channelUrl": "https://www.youtube.com/@zuzu_channel",
-      "url": "https://www.youtube.com/watch?v=YJZF7LPxISk",
-      "thumbnail": "https://i.ytimg.com/vi/YJZF7LPxISk/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_g6AArgIigIMCAAQARgTICMofzAP&rs=AOn4CLCbmemcmy-PskXS15j9Qos5xGOQPQ",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 63,841 回視聴 · 18 時間前",
-      "viewers": null,
-      "views": 63841,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T11:09:36.334Z",
-      "stale": false
-    },
-    {
-      "videoId": "7j-37Ewy6BI",
-      "title": "【VCR STORY】泉先生の化け物イラスト反応まとめ【切り抜き/にじさんじ/葛葉/ミン・スゥーハ/アルス/ぶいすぽっ！/神成きゅぴ/ゆらぎゆら/天唄サウ/紫宮るな/おなつのにびたし/GTA】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ホニッキ【にじさんじ切り抜き】",
-      "channelUrl": "https://www.youtube.com/@honikkich",
-      "url": "https://www.youtube.com/watch?v=7j-37Ewy6BI",
-      "thumbnail": "https://i.ytimg.com/vi/7j-37Ewy6BI/hq720_custom_1.jpg?sqp=CPSO3NkG-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDSk0DoIQnZ3wG-_SX1wHy294ElCQ",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 63,433 回視聴 · 1 日前",
-      "viewers": null,
-      "views": 63433,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "jiWSW80T4uU",
-      "title": "【VCR STORY】Day14｜神をも喰らう13人の閉会式 【葛葉/にじさんじ/切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "Kuzuha Channel",
-      "channelUrl": "https://www.youtube.com/@Kuzuha",
-      "url": "https://www.youtube.com/watch?v=jiWSW80T4uU",
-      "thumbnail": "https://i.ytimg.com/vi/jiWSW80T4uU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBa_PmKkXbUUd8hEL1pNJOK7tVqyA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 62,945 回視聴 · 17 時間前",
-      "viewers": null,
-      "views": 62945,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "3FhwAxdwvJE",
-      "title": "【VCR STORY】盛り上がる不破湊結婚式の裏で、中継されてるとも知らずに奔走するぺいんとww赤ギャンアジトでの裏話がヤバい！ #藍沢エマ #ぺいんと",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ミリプロ日記【切り抜き】",
-      "channelUrl": "https://www.youtube.com/@millipro-clip-informal",
-      "url": "https://www.youtube.com/watch?v=3FhwAxdwvJE",
-      "thumbnail": "https://i.ytimg.com/vi/3FhwAxdwvJE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLA7dZDIAcYhtZtnBQg3we7ojxT15g",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 61,473 回視聴 · 22 時間前",
-      "viewers": null,
-      "views": 61473,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T19:56:34.753Z",
-      "stale": false
-    },
-    {
-      "videoId": "tFNm-nxQBy8",
-      "title": "【VCR STORY】「ありがとう」最後は『スヌーピー屋根』に集まって振り返りをするボッファミ、そして迎える最後の瞬間【にじさんじ / 切り抜き / ローレン / ボドカ / 柊ツルギ】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "白だし【にじさんじ切り抜き】",
-      "channelUrl": "https://www.youtube.com/@shirodashi",
-      "url": "https://www.youtube.com/watch?v=tFNm-nxQBy8",
-      "thumbnail": "https://i.ytimg.com/vi/tFNm-nxQBy8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCkbzBEt9PSp5csn_KZU-M1jhxewA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 52,677 回視聴 · 23 時間前",
-      "viewers": null,
-      "views": 52677,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "gyuErVszuU8",
-      "title": "【面白まとめ】爆笑ストーリー連発な葛葉のVCRSTORY総まとめ【にじさんじ/切り抜き/】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "【吹いたら負け】葛葉先生のしくじり【切り抜き】",
-      "channelUrl": "https://www.youtube.com/@kuzuha_kirinuki",
-      "url": "https://www.youtube.com/watch?v=gyuErVszuU8",
-      "thumbnail": "https://i.ytimg.com/vi/gyuErVszuU8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLADFgTKUjWjMHr9Fk0FiV5MBepepg",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 51,809 回視聴 · 22 時間前",
-      "viewers": null,
-      "views": 51809,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "OnX25KqAkMU",
-      "title": "白波らむねから最後の電話。叶が伝えた「仲良くなれて嬉しかったよ」【VCR STORY／にじさんじ切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "裏見草",
-      "channelUrl": "https://www.youtube.com/@nizi-sanzi-utage",
-      "url": "https://www.youtube.com/watch?v=OnX25KqAkMU",
-      "thumbnail": "https://i.ytimg.com/vi/OnX25KqAkMU/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLC338nIq0CV_XdfzfOnXNZUiqBbjQ",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 49,540 回視聴 · 13 時間前",
-      "viewers": null,
-      "views": 49540,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T11:09:36.334Z",
-      "stale": false
-    },
-    {
-      "videoId": "nMslMlah4Nc",
-      "title": "【見える子ちゃん】人気漫画家\"泉朝樹\"のトークに引き込まれるSHAKA 【VCR STORY GTA】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "【切り抜き】SHAKAファンの作業部屋　",
-      "channelUrl": "https://www.youtube.com/@SHAKAch_CLIPS",
-      "url": "https://www.youtube.com/watch?v=nMslMlah4Nc",
-      "thumbnail": "https://i.ytimg.com/vi/nMslMlah4Nc/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLApPxEsrC1pWFauhlxKsptHxUyOKQ",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 47,817 回視聴 · 1 日前",
-      "viewers": null,
-      "views": 47817,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "hq6Ur__ifB8",
-      "title": "【#VCRSTORY】みんながロスになるくらい最高の絆で結ばれたFoxy Tempestの最終日【GTA5/バニラ/切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "VanilLa バニラ",
-      "channelUrl": "https://www.youtube.com/@CR.VanilLa",
-      "url": "https://www.youtube.com/watch?v=hq6Ur__ifB8",
-      "thumbnail": "https://i.ytimg.com/vi/hq6Ur__ifB8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB3d-81YA-QwhzeXDYxs-haUyf9ZQ",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 45,275 回視聴 · 20 時間前",
-      "viewers": null,
-      "views": 45275,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T19:56:34.753Z",
-      "stale": false
-    },
-    {
-      "videoId": "KREm6jg8e6M",
-      "title": "【3視点】夕霧レイのサプライズお手紙中に感極まるエクス【にじさんじ/切り抜き】VCR STORY ",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "Vに沼りまして",
-      "channelUrl": "https://www.youtube.com/@V%E3%81%AB%E6%B2%BC%E3%82%8A%E3%81%BE%E3%81%97%E3%81%A6",
-      "url": "https://www.youtube.com/watch?v=KREm6jg8e6M",
-      "thumbnail": "https://i.ytimg.com/vi/KREm6jg8e6M/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCziRAlMvhu-GlF8E8xdix5xlcjbA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 45,086 回視聴 · 1 日前",
-      "viewers": null,
-      "views": 45086,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "hg0HNo_uQZ4",
-      "title": "VCRSTORY9日目に味方が時間をかけて準備を進めている最中に大爆発を起こし車5台ヘリ1台を全焼させるかるびｗｗ【赤見かるび切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "赤見かるび / Karubi Akami",
-      "channelUrl": "https://www.youtube.com/@AkamiKarubi",
-      "url": "https://www.youtube.com/watch?v=hg0HNo_uQZ4",
-      "thumbnail": "https://i.ytimg.com/vi/hg0HNo_uQZ4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAUy1zf26NFHVHAb2EIb-jBJp4HWg",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 36,436 回視聴 · 19 時間前",
-      "viewers": null,
-      "views": 36436,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "XuHBBnQPALo",
-      "title": "軍資金を得るために2億で車を売ってきた水上蒼太に笑うしかない葛葉【切り抜き にじさんじ】【VCR STORY】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ぶいの切り抜き集",
-      "channelUrl": "https://www.youtube.com/@%E3%81%B6%E3%81%84%E5%88%87%E3%82%8A%E6%8A%9C%E3%81%8D%E9%9B%86",
-      "url": "https://www.youtube.com/watch?v=XuHBBnQPALo",
-      "thumbnail": "https://i.ytimg.com/vi/XuHBBnQPALo/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDyC7rKk90XfRCmP3XGopYNIxDGig",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 35,146 回視聴 · 21 時間前",
-      "viewers": null,
-      "views": 35146,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T19:56:34.753Z",
-      "stale": false
-    },
-    {
-      "videoId": "SfF_lYoF6hw",
-      "title": "【切り抜き/VCR STORY】所々ギャグになるデスゲームに参加する天開司【歌衣メイカ/千燈ゆうひ/家入ポポ/空星きらめ/柚原いづみ/Vtuber】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "バーチャル債務者youtuber天開司",
-      "channelUrl": "https://www.youtube.com/@tenkaitsukasa",
-      "url": "https://www.youtube.com/watch?v=SfF_lYoF6hw",
-      "thumbnail": "https://i.ytimg.com/vi/SfF_lYoF6hw/hqdefault.jpg?sqp=-oaymwEgCOADEI4CSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLC6w-xrpK78N7NDxmexlGWgJDXHTw",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 35,003 回視聴 · 22 時間前",
-      "viewers": null,
-      "views": 35003,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "2RHrUOqCzzQ",
-      "title": "今年を振り返りスペシャルゲストと最後を迎えるわいわい VCR STORY最終日ダイジェスト【わいわい切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ガヤ民のメモ帳【わいわい切り抜き】",
-      "channelUrl": "https://www.youtube.com/@YY-V%E5%88%87%E3%82%8A%E6%8A%9C%E3%81%8D%E5%8B%95%E7%94%BB",
-      "url": "https://www.youtube.com/watch?v=2RHrUOqCzzQ",
-      "thumbnail": "https://i.ytimg.com/vi/2RHrUOqCzzQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCqmLZStcac561rWJhTfYxNmfxGKw",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 34,864 回視聴 · 22 時間前",
-      "viewers": null,
-      "views": 34864,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T19:56:34.753Z",
-      "stale": false
-    },
-    {
-      "videoId": "UVcLTEEx60A",
-      "title": "【#VCRSTORY】#21 / I asked for support, but the Red Gang was full of frenemies [Middleeetv]",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "Middleeetv",
-      "channelUrl": "https://www.youtube.com/@Middleeetv",
-      "url": "https://www.youtube.com/watch?v=UVcLTEEx60A",
-      "thumbnail": "https://i.ytimg.com/vi/UVcLTEEx60A/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCkgaxpds0KX0o3akmB9OAflu_gKA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 34,499 回視聴 · 21 時間前",
-      "viewers": null,
-      "views": 34499,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T19:56:34.753Z",
-      "stale": false
-    },
-    {
-      "videoId": "jXlbLLf863g",
-      "title": "【VCR STORY】次回のギャングで組みたいメンバーについて考えるエイム【千凛あゆむ/小柳ロウ/rpr/莉犬/ボブサップエイム/BobSappAim/切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "BobSappAim公式切り抜き",
-      "channelUrl": "https://www.youtube.com/@bobsappaim6615",
-      "url": "https://www.youtube.com/watch?v=jXlbLLf863g",
-      "thumbnail": "https://i.ytimg.com/vi/jXlbLLf863g/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLB73AFwsdVxE6y0VxSvMBniVCcP5w",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 32,993 回視聴 · 22 時間前",
-      "viewers": null,
-      "views": 32993,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "9DIY3v4tHgo",
-      "title": "【VCR STORY】赤ギャング最終日に色紙を渡す夕霧レイ、涙のはずがところどころ怪しいコメントで感動回が爆笑へww#夕霧レイ #gta #ミリプロ",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ミリプロ日記【切り抜き】",
-      "channelUrl": "https://www.youtube.com/@millipro-clip-informal",
-      "url": "https://www.youtube.com/watch?v=9DIY3v4tHgo",
-      "thumbnail": "https://i.ytimg.com/vi/9DIY3v4tHgo/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC2eTRD5W6zJ491scE-PQrQjjAYlA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 32,866 回視聴 · 20 時間前",
-      "viewers": null,
-      "views": 32866,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T19:56:34.753Z",
-      "stale": false
-    },
-    {
-      "videoId": "eUhZ9YvSssU",
-      "title": "【VCRSTORY】けんきの悩みに真面目に答えてしっかりとメンケアしてしまう宙星ぱるwww",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "そらぽしch(宙星ぱる)―Soraphoshi―",
-      "channelUrl": "https://www.youtube.com/@SoraphoshiCH",
-      "url": "https://www.youtube.com/watch?v=eUhZ9YvSssU",
-      "thumbnail": "https://i.ytimg.com/vi/eUhZ9YvSssU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCRr_Rv2uvFyPhmKtegExr3TlDe5Q",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 25,306 回視聴 · 22 時間前",
-      "viewers": null,
-      "views": 25306,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "eXr2t5VpHEQ",
-      "title": "【VCR STORY】毒と涙と別れの結婚式。ありがとうアマル。そして、さようならw【ミリプロ/切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ミリプロ切り抜き【公式】",
-      "channelUrl": "https://www.youtube.com/@mil_kiri",
-      "url": "https://www.youtube.com/watch?v=eXr2t5VpHEQ",
-      "thumbnail": "https://i.ytimg.com/vi/eXr2t5VpHEQ/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLCMu2lYa1tH0CM18FKPlasNS643kQ",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 22,928 回視聴 · 1 日前",
-      "viewers": null,
-      "views": 22928,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "YDj-2p4KFzY",
-      "title": "【#VCRSTORY】初見の貨物船強盗をヘリ6台の奇策で利確に成功する紫ギャング”ポローニア クレイン”【AlphaAzur/nqrse/わきを/鈴木ノリアキ/Selly/marunnn】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "marunnn【まるーんチャンネル】",
-      "channelUrl": "https://www.youtube.com/@marunnn",
-      "url": "https://www.youtube.com/watch?v=YDj-2p4KFzY",
-      "thumbnail": "https://i.ytimg.com/vi/YDj-2p4KFzY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDRRD0G6nKbt7RoBDPXjuQ2y1K--g",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 21,670 回視聴 · 23 時間前",
-      "viewers": null,
-      "views": 21670,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "VoOugZhipe8",
-      "title": "【#VCRSTORY】『Paulownia Crane』オリジナルイメージソングMV作ってみた【ポロクレ】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "μoN(のん) by Lilac",
-      "channelUrl": "https://www.youtube.com/@non-Lilac",
-      "url": "https://www.youtube.com/watch?v=VoOugZhipe8",
-      "thumbnail": "https://i.ytimg.com/vi/VoOugZhipe8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBzeeaJltqgESXdhh5HvJGEUAN_9g",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 20,358 回視聴 · 17 時間前",
-      "viewers": null,
-      "views": 20358,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T11:09:36.334Z",
-      "stale": false
-    },
-    {
-      "videoId": "Bd_6-hqWF6E",
-      "title": "けんきに集められるニギニギボイス達【VCR STORY 】【天鬼ぷるる/卯埜らび/塚原大地/切り抜き】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "天鬼ぷるる - Amaki Pururu -",
-      "channelUrl": "https://www.youtube.com/@AmakiPururu",
-      "url": "https://www.youtube.com/watch?v=Bd_6-hqWF6E",
-      "thumbnail": "https://i.ytimg.com/vi/Bd_6-hqWF6E/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDjx9mqH4W_zeCVi2O8rZtGffv4JA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 20,047 回視聴 · 22 時間前",
-      "viewers": null,
-      "views": 20047,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T11:09:36.334Z",
-      "stale": false
-    },
-    {
-      "videoId": "dRkDZwtUpZI",
-      "title": "恭ちゃんを誘い大量なすびと鬼ごっこ！わいわいの一切逃げない鬼ごっこ。Day9 #4 【VCR STORY】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "わいわい切り抜きダイジェスト",
-      "channelUrl": "https://www.youtube.com/@YYonunumeKIRINUKI",
-      "url": "https://www.youtube.com/watch?v=dRkDZwtUpZI",
-      "thumbnail": "https://i.ytimg.com/vi/dRkDZwtUpZI/hqdefault.jpg?sqp=-oaymwEcCOADEI4CSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCxYfAYiVSX_bKkbSAJxJ_viJQIqg",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 19,999 回視聴 · 1 日前",
-      "viewers": null,
-      "views": 19999,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
-      "stale": false
-    },
-    {
-      "videoId": "01i6QsIirn4",
-      "title": "【VCR STORY】ボスが考え付いた最高の作戦で飛行場襲撃に挑むきるまたち【 切嘛 / GTA5 】",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "切嘛 / Kiruma",
-      "channelUrl": "https://www.youtube.com/@KirumaCh",
-      "url": "https://www.youtube.com/watch?v=01i6QsIirn4",
-      "thumbnail": "https://i.ytimg.com/vi/01i6QsIirn4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD_MNhgBrMGwh7LvqYcWngjxSXl8Q",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 16,137 回視聴 · 8 時間前",
-      "viewers": null,
-      "views": 16137,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T11:09:36.334Z",
-      "stale": false
-    },
-    {
-      "videoId": "8o_BBHRBqaE",
-      "title": "◤まとめ◢【VCR STORY】 ◤２０２６◢",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "ふせの漫画喫茶、伏田ふせ♂",
-      "channelUrl": null,
-      "url": "https://www.youtube.com/watch?v=8o_BBHRBqaE",
-      "thumbnail": "https://i.ytimg.com/vi/8o_BBHRBqaE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCpJnK48P1ELl2prx3wiUyaOflCxA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 14,882 回視聴 · 23 時間前",
-      "viewers": null,
-      "views": 14882,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T11:09:36.334Z",
-      "stale": false
-    },
-    {
-      "videoId": "3Eo8BSR5O1I",
-      "title": "【NG和解】VCRのおかげで神楽めあと和解？するかみと【kamito/GTA5/切り抜き】【SHAKA/神楽めあ/Civ:a/KENTA/薬師寺メイ/Ralph】#かみとめクリップ #VCRSTORY",
-      "channelKey": "__discovery__:vcrstory",
-      "channelName": "【公認】Kamito / かみと切り抜きch",
-      "channelUrl": "https://www.youtube.com/@kamitokirinukich",
-      "url": "https://www.youtube.com/watch?v=3Eo8BSR5O1I",
-      "thumbnail": "https://i.ytimg.com/vi/3Eo8BSR5O1I/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBkGg6qKHJSYZJR7iazqeLeqOj7vA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "👁️ 13,882 回視聴 · 23 時間前",
-      "viewers": null,
-      "views": 13882,
-      "tabKey": "vcrstory",
-      "tags": [
-        "game"
-      ],
-      "sources": [
-        "discovery"
-      ],
-      "firstSeenAt": "2026-12-31T11:09:36.334Z",
-      "observedAt": "2026-12-31T19:56:34.753Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
       "stale": false
     },
     {
@@ -2273,7 +2033,7 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-31T01:45:38.101Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
       "stale": false
     },
     {
@@ -2283,7 +2043,7 @@
       "channelName": "ごちゃマイの日常(切り抜きch)",
       "channelUrl": "https://www.youtube.com/@%E3%81%94%E3%81%A1%E3%82%83%E3%83%9E%E3%82%A4%E3%81%AE%E6%97%A5%E5%B8%B8%E5%88%87%E3%82%8A%E6%8A%9C%E3%81%8Dch",
       "url": "https://www.youtube.com/watch?v=cnlZRLQZJ5Y",
-      "thumbnail": "https://i.ytimg.com/vi/cnlZRLQZJ5Y/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDsiz3JUzziwcIeoTA9PnkMIGolLw",
+      "thumbnail": "https://i.ytimg.com/vi/cnlZRLQZJ5Y/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLBvvuYCQCbQLxJhAj_s0k4J15Z2cg",
       "streamState": "video",
       "scheduledStartAt": null,
       "timeText": "1 日前",
@@ -2298,7 +2058,7 @@
         "channel"
       ],
       "firstSeenAt": "2026-12-31T01:45:38.101Z",
-      "observedAt": "2027-01-01T01:57:22.552Z",
+      "observedAt": "2027-01-01T11:16:04.960Z",
       "stale": false
     },
     {
@@ -2474,55 +2234,6 @@
       ],
       "firstSeenAt": "2026-12-26T01:16:45.085Z",
       "observedAt": "2026-12-28T11:42:44.023Z",
-      "stale": false
-    },
-    {
-      "videoId": "4LM_57emCUQ",
-      "title": "【ストグラ2】クリスマスデート当日。ペアで協力して運転できる神アプデに悪戦苦闘するすずんつ【けんつめし/飯田けんつ/ボクジュールすずり/帆立ほたる/亀山/コーラボーイ/ほわいとたいが/海上レストラン】",
-      "channelKey": "@けんつめしストグラ",
-      "channelName": "けんつめしと飯田けんつ【ストグラ】",
-      "channelUrl": "https://www.youtube.com/@%E3%81%91%E3%82%93%E3%81%A4%E3%82%81%E3%81%97%E3%82%B9%E3%83%88%E3%82%B0%E3%83%A9",
-      "url": "https://www.youtube.com/watch?v=4LM_57emCUQ",
-      "thumbnail": "https://i.ytimg.com/vi/4LM_57emCUQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCKOwr6DdRaNM5SNnUiWDv7ij86IA",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "2 日前",
-      "viewers": null,
-      "views": null,
-      "tabKey": null,
-      "tags": [
-        "oshi",
-        "game"
-      ],
-      "sources": [
-        "channel"
-      ],
-      "firstSeenAt": "2026-12-25T10:43:02.444Z",
-      "observedAt": "2026-12-28T01:16:27.926Z",
-      "stale": false
-    },
-    {
-      "videoId": "LixeGWwDDL4",
-      "title": "【マインクラフト】相手の思考を読んでだるまを落としてください【日常組】",
-      "channelKey": "@Nichijo_Gumi",
-      "channelName": "日常組",
-      "channelUrl": "https://www.youtube.com/@Nichijo_Gumi",
-      "url": "https://www.youtube.com/watch?v=LixeGWwDDL4",
-      "thumbnail": "https://i.ytimg.com/vi/LixeGWwDDL4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDZk2iVMwr0Vhs88h7pgScHNyr-8g",
-      "streamState": "video",
-      "scheduledStartAt": null,
-      "timeText": "2 日前",
-      "viewers": null,
-      "views": null,
-      "tabKey": null,
-      "tags": [
-        "oshi"
-      ],
-      "sources": [
-        "channel"
-      ],
-      "firstSeenAt": "2026-12-25T10:43:02.444Z",
-      "observedAt": "2026-12-28T01:16:27.926Z",
       "stale": false
     }
   ]
