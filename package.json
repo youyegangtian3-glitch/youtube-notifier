@@ -9,7 +9,7 @@
     "dry-run": "node src/index.mjs --dry-run",
     "build-catalog": "node src/index.mjs --dry-run --write-catalog",
     "serve": "node src/serve.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --import ./test/no-network-guard.mjs --test test/*.test.mjs"
   },
   "dependencies": {
     "dotenv": "^16.4.7"
